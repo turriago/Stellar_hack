@@ -3,10 +3,11 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { ArrowRight, MapPin } from 'lucide-react'
 import type { Campaign, CampaignStatus } from '../../shared/types/campaign'
+import { galapaCampaigns } from '../../shared/mocks/galapa'
 import { FarolLogo } from './FarolLogo'
 
 export interface AtlanticoMapProps {
-  campaigns: Campaign[]
+  campaigns?: Campaign[]
   selectedCampaignId?: string
   onSelectCampaign?: (campaign: Campaign) => void
   onOpenCampaign?: (campaign: Campaign) => void
@@ -92,7 +93,7 @@ function buildPinHtml(campaign: Campaign, isSelected: boolean): string {
 }
 
 export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
-  campaigns,
+  campaigns = galapaCampaigns,
   selectedCampaignId,
   onSelectCampaign,
   onOpenCampaign,
