@@ -1,0 +1,25 @@
+---
+description: Ownership de ramas/carpetas Cursor vs Antigravity — no pisar shared ni App
+alwaysApply: true
+---
+
+# Ownership paralelo
+
+| Rama | Tool | Solo edita |
+|------|------|------------|
+| `feat/01-mapa-atlantico` | Antigravity | `src/features/map/**` |
+| `feat/02-panel-galapa` | Antigravity | `src/features/campaign-panel/**` |
+| `feat/03-flujo-aporte` | uno solo | `src/features/donate-flow/**` |
+| `feat/04-fundacion-veedor` | Cursor | `src/features/role-actions/**` |
+| `feat/05-stellar-ipfs` | Cursor | `src/services/**` |
+| `dev` | integración | `src/shared/**`, `App.tsx`, `package.json` |
+| `main` | demo estable | casi no tocar |
+
+## Reglas de oro
+
+- En ramas `feat/*`: NUNCA editar fuera de tu carpeta; NUNCA tocar `src/shared/**`, `package.json`, `src/App.tsx`
+- No trabajar dos tools a la vez en la misma rama (`dev` incluido)
+- Antes de codear: `git pull` y confirma que estás en tu `feat/...`
+- Antes de commit: `pnpm tsc --noEmit`
+- Integrar a `dev` solo cuando la feat esté lista (un merge a la vez)
+- Cursor worktrees: `C:\Users\Davil\farol-worktrees\feat-04` y `feat-05`

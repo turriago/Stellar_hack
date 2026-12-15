@@ -1,0 +1,27 @@
+---
+description: Contexto maestro Farol — producto, UI ciudadana y demo
+alwaysApply: true
+---
+
+# Farol (Hackathon Stellar)
+
+App cívica móvil-first: entregas de fundaciones en el Atlántico (Colombia) en mapa. Demo estrella: Galapa Villa Olímpica — 60 juguetes / $1.800.000 COP.
+
+## Flujo (3 estados, 2 liberaciones)
+
+1. `recaudando` (amarillo `#E69F00`) — aportes por unidades + propina voluntaria
+2. `resguardo` UI: "En caja segura" (azul `#0D6E7A`) — libera 40% con cotización
+3. `verificado` (verde `#1A7F4B`) — foto+factura + veedor → libera 60%
+
+## UI obligatoria
+
+- Tokens: `src/shared/styles/tokens.css` (fondo `#FAF6EF`, CTA `#D94E28`)
+- Fuentes: Bricolage Grotesque + Plus Jakarta Sans (`tabular-nums`)
+- Diseño `.pen`: solo Antigravity en `design/farol-ui.pen`
+- Prohibido: dark mode, neon Web3, sidebar dashboard
+- Público: español ciudadano (`Cuenta de aporte`, `Caja segura por etapas`). Nunca Wallet/Escrow/Blockchain/Hash/IPFS/Soroban/Gas en UI
+- Menores (Ley 1581): sin rostros identificables de niños en evidencias
+
+## Datos
+
+Fuente de verdad: `src/shared/types/campaign.ts` + `src/shared/mocks/galapa.ts`. Stellar/IPFS con fallback mock si falla la red.
