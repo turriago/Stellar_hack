@@ -1,0 +1,118 @@
+import type { Campaign, CampaignStatus, Evidence, EvidenceKind } from '../../shared/types/campaign'
+
+const STATUS_LABEL: Record<CampaignStatus, string> = {
+  recaudando: 'Recaudando',
+  resguardo: 'En caja segura',
+  verificado: 'Impacto verificado',
+}
+
+export function statusLabel(status: CampaignStatus): string {
+  return STATUS_LABEL[status]
+}
+
+export function cloneCampaign(campaign: Campaign): Campaign {
+  return structuredClone(campaign)
+}
+
+export function formatCop(amount: number): string {
+  return new Intl.NumberFormat('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    maximumFractionDigits: 0,
+  }).format(amount)
+}
+
+function makeEvidenceId(prefix: string): string {
+  return `${prefix}-${Date.now()}`
+}
+
+/** Fundación: adjunta cotización y pasa a caja segura (libera etapa 1 / 40%). */
+export function attachQuote(
+  campaign: Campaign,
+  quoteUrl: string,
+  label = 'Cotización del proveedor',
+): Campaign {
+  const next = cloneCampaign(campaign)
+  const milestone = next.milestones[0]
+  if (!milestone) return next
+
+  const evidence: Evidence = {
+    id: makeEvidenceId('cotizacion'),
+    kind: 'factura',
+    label,
+    url: quoteUrl,
+  }
+
+  milestone.evidence = [evidence, ...milestone.evidence.filter((e) => e.label !== label)]
+  milestone.completed = true
+
+  if (next.raisedCop >= next.goalCop || next.itemCurrent >= next.itemTarget) {
+    next.status = 'resguardo'
+  }
+
+  return next
+}
+
+/** Fundación: sube foto o factura de entrega (sin confirmar aún). */
+export function attachDeliveryEvidence(
+  campaign: Campaign,
+  kind: EvidenceKind,
+  url: string,
+  label: string,
+): Campaign {
+  const next = cloneCampaign(campaign)
+  const milestone = next.milestones[1] ?? next.milestones.at(-1)
+  if (!milestone) return next
+
+  const evidence: Evidence = {
+    id: makeEvidenceId(kind),
+    kind,
+    label,
+    url,
+  }
+
+  const withoutSameLabel = milestone.evidence.filter((e) => e.label !== label)
+  milestone.evidence = [...withoutSameLabel, evidence]
+  return next
+}
+
+function hasDeliveryBundle(campaign: Campaign): boolean {
+  const milestone = campaign.milestones[1] ?? campaign.milestones.at(-1)
+  if (!milestone) return false
+  const hasFoto = milestone.evidence.some((e) => e.kind === 'foto')
+  const hasFactura = milestone.evidence.some((e) => e.kind === 'factura')
+  return hasFoto && hasFactura
+}
+
+/** Veedor: confirma entrega → libera etapa 2 / 60% y marca verificado. */
+export function approveDelivery(campaign: Campaign): { campaign: Campaign; ok: boolean; reason?: string } {
+  if (campaign.status === 'verificado') {
+    return { campaign, ok: false, reason: 'Esta campaña ya está verificada.' }
+  }
+
+  if (campaign.status !== 'resguardo') {
+    return {
+      campaign,
+      ok: false,
+      reason: 'Solo se puede confirmar cuando la campaña está en caja segura.',
+    }
+  }
+
+  if (!hasDeliveryBundle(campaign)) {
+    return {
+      campaign,
+      ok: false,
+      reason: 'Faltan la foto de entrega y la factura antes de confirmar.',
+    }
+  }
+
+  const next = cloneCampaign(campaign)
+  const milestone = next.milestones[1] ?? next.milestones.at(-1)
+  if (milestone) milestone.completed = true
+  next.status = 'verificado'
+  return { campaign: next, ok: true }
+}
+
+export function canApprove(campaign: Campaign): boolean {
+  return campaign.status === 'resguardo' && hasDeliveryBundle(campaign)
+}
