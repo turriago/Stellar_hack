@@ -1,12 +1,15 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { Campaign } from '../../shared/types/campaign'
+import type { LedgerEvent } from '../../shared/types/ledger'
 import { AtlanticoMap } from '../map'
 import { CampaignPanel } from '../campaign-panel'
 import { DonateModal, type DonationPayload } from '../donate-flow'
+import { CajaSeguraLedger } from '../ledger'
 
 export interface CiudadanoWorldProps {
   campaigns: Campaign[]
   selectedId: string
+  ledger: LedgerEvent[]
   onSelectCampaign: (campaign: Campaign) => void
   onConfirmDonation: (payload: DonationPayload) => void | Promise<void>
   onChangeActor: () => void
@@ -17,6 +20,7 @@ type View = 'map' | 'campaign'
 export function CiudadanoWorld({
   campaigns,
   selectedId,
+  ledger,
   onSelectCampaign,
   onConfirmDonation,
   onChangeActor,
@@ -26,6 +30,11 @@ export function CiudadanoWorld({
 
   const selected =
     campaigns.find((c) => c.id === selectedId) ?? campaigns[0] ?? null
+
+  const campaignLedger = useMemo(
+    () => (selected ? ledger.filter((e) => e.campaignId === selected.id) : []),
+    [ledger, selected],
+  )
 
   if (!selected) {
     return (
@@ -63,7 +72,7 @@ export function CiudadanoWorld({
           }}
         />
       ) : (
-        <div className="mx-auto w-full max-w-md">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-3 pb-6">
           <CampaignPanel
             campaign={selected}
             onBack={() => setView('map')}
@@ -72,10 +81,18 @@ export function CiudadanoWorld({
               window.open(url, '_blank', 'noopener,noreferrer')
             }}
           />
-          <p className="farol-world__hint" style={{ padding: '0 1rem' }}>
-            En este modo solo donas y auditas. La fundación y el veedor trabajan
-            en sus propios espacios.
-          </p>
+
+          <div className="px-4">
+            <CajaSeguraLedger
+              events={campaignLedger}
+              title="Tu seguimiento de la caja"
+              emptyHint="Cuando aportes, verás aquí el recibo de la caja segura. Luego aparecerán las liberaciones de etapa."
+            />
+            <p className="farol-world__hint" style={{ marginTop: '0.75rem' }}>
+              En este modo solo donas y auditas. La fundación y el veedor
+              trabajan en sus propios espacios.
+            </p>
+          </div>
         </div>
       )}
 

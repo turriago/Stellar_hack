@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Campaign } from '../../shared/types/campaign'
+import type { LedgerEvent } from '../../shared/types/ledger'
 import {
   attachDeliveryEvidence,
   attachQuote,
@@ -7,13 +8,15 @@ import {
   formatCop,
   statusLabel,
 } from '../role-actions'
+import { CajaSeguraLedger } from '../ledger'
 import './actor-worlds.css'
 
 export interface FundacionWorldProps {
   campaigns: Campaign[]
+  ledger: LedgerEvent[]
   onUpdateCampaign: (campaign: Campaign) => void
   onChangeActor: () => void
-  onAfterStageChange?: (prev: Campaign, next: Campaign) => void
+  onAfterStageChange?: (prev: Campaign, next: Campaign) => void | Promise<void>
 }
 
 type Step = 'list' | 'detail'
@@ -33,6 +36,7 @@ function goalReached(campaign: Campaign): boolean {
 
 export function FundacionWorld({
   campaigns,
+  ledger,
   onUpdateCampaign,
   onChangeActor,
   onAfterStageChange,
@@ -49,6 +53,11 @@ export function FundacionWorld({
     [campaigns, selectedId],
   )
 
+  const campaignLedger = useMemo(
+    () => (selected ? ledger.filter((e) => e.campaignId === selected.id) : []),
+    [ledger, selected],
+  )
+
   const wizard = selected ? currentWizardStep(selected) : 1
 
   async function run(next: Campaign, message: string) {
@@ -56,9 +65,9 @@ export function FundacionWorld({
     setBusy(true)
     setToast(null)
     try {
-      await new Promise((r) => setTimeout(r, 260))
-      onAfterStageChange?.(selected, next)
+      await new Promise((r) => setTimeout(r, 200))
       onUpdateCampaign(next)
+      await onAfterStageChange?.(selected, next)
       setToast({ kind: 'ok', message })
     } finally {
       setBusy(false)
@@ -272,6 +281,14 @@ export function FundacionWorld({
                 {toast.message}
               </div>
             ) : null}
+
+            <div style={{ marginTop: '1rem' }}>
+              <CajaSeguraLedger
+                events={campaignLedger}
+                title="Movimientos de esta campaña"
+                emptyHint="Cuando liberes una etapa o selles evidencia, el movimiento queda aquí para auditar."
+              />
+            </div>
           </div>
         )}
       </div>

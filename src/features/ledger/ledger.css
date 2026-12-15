@@ -1,0 +1,135 @@
+.farol-ledger {
+  border: 1px solid var(--border-piedra, #e6ddd0);
+  background: var(--surface-cal, #fffdf9);
+  border-radius: 14px;
+  padding: 0.9rem 1rem 1rem;
+  text-align: left;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink-cafe, #1c1917);
+}
+
+.farol-ledger__head {
+  margin-bottom: 0.75rem;
+}
+
+.farol-ledger__title {
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.farol-ledger__sub {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-barro, #61584f);
+  line-height: 1.4;
+}
+
+.farol-ledger__empty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-barro, #61584f);
+  line-height: 1.45;
+}
+
+.farol-ledger__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.farol-ledger__item {
+  display: grid;
+  grid-template-columns: 0.65rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+}
+
+.farol-ledger__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  margin-top: 0.35rem;
+  background: var(--border-piedra, #e6ddd0);
+}
+
+.farol-ledger__dot--aporte {
+  background: var(--state-recaudando, #e69f00);
+}
+
+.farol-ledger__dot--e1 {
+  background: var(--state-resguardo, #0d6e7a);
+}
+
+.farol-ledger__dot--ev {
+  background: #8b7355;
+}
+
+.farol-ledger__dot--e2 {
+  background: var(--state-verificado, #1a7f4b);
+}
+
+.farol-ledger__dot--bad {
+  background: var(--brand-cayena, #d94e28);
+}
+
+.farol-ledger__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.farol-ledger__kind {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-barro, #61584f);
+}
+
+.farol-ledger__amount {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.farol-ledger__label {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.farol-ledger__ref {
+  margin: 0.2rem 0 0;
+  font-size: 0.7rem;
+  color: var(--ink-barro, #61584f);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.farol-ledger__tech {
+  margin: 0.15rem 0 0;
+  font-size: 0.65rem;
+  color: var(--ink-barro, #61584f);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.farol-ledger__link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--state-resguardo, #0d6e7a);
+  text-decoration: none;
+}
+
+.farol-ledger__link:hover {
+  text-decoration: underline;
+}

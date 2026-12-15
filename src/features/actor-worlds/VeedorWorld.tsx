@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Campaign } from '../../shared/types/campaign'
+import type { LedgerEvent } from '../../shared/types/ledger'
 import {
   approveDelivery,
   canApprove,
@@ -7,13 +8,16 @@ import {
   reportInconsistency,
   statusLabel,
 } from '../role-actions'
+import { CajaSeguraLedger } from '../ledger'
 import './actor-worlds.css'
 
 export interface VeedorWorldProps {
   campaigns: Campaign[]
+  ledger: LedgerEvent[]
   onUpdateCampaign: (campaign: Campaign) => void
   onChangeActor: () => void
-  onAfterStageChange?: (prev: Campaign, next: Campaign) => void
+  onAfterStageChange?: (prev: Campaign, next: Campaign) => void | Promise<void>
+  onReportInconsistency?: (campaign: Campaign, message: string) => void
 }
 
 type Step = 'inbox' | 'review'
@@ -24,9 +28,11 @@ function needsVeedor(campaign: Campaign): boolean {
 
 export function VeedorWorld({
   campaigns,
+  ledger,
   onUpdateCampaign,
   onChangeActor,
   onAfterStageChange,
+  onReportInconsistency,
 }: VeedorWorldProps) {
   const [step, setStep] = useState<Step>('inbox')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -45,6 +51,11 @@ export function VeedorWorld({
     [campaigns, selectedId],
   )
 
+  const campaignLedger = useMemo(
+    () => (selected ? ledger.filter((e) => e.campaignId === selected.id) : []),
+    [ledger, selected],
+  )
+
   const ready = selected ? canApprove(selected) : false
   const veedorName = selected?.veedorName ?? 'Veedor comunitario'
 
@@ -53,14 +64,14 @@ export function VeedorWorld({
     setBusy(true)
     setToast(null)
     try {
-      await new Promise((r) => setTimeout(r, 280))
+      await new Promise((r) => setTimeout(r, 200))
       const result = approveDelivery(selected)
       if (!result.ok) {
         setToast({ kind: 'error', message: result.reason ?? 'No se pudo confirmar.' })
         return
       }
-      onAfterStageChange?.(selected, result.campaign)
       onUpdateCampaign(result.campaign)
+      await onAfterStageChange?.(selected, result.campaign)
       setToast({
         kind: 'ok',
         message: 'Entrega confirmada. Se libera el pago restante de la caja segura.',
@@ -73,6 +84,7 @@ export function VeedorWorld({
   function report() {
     if (!selected) return
     const result = reportInconsistency(selected)
+    onReportInconsistency?.(selected, result.message)
     setToast({ kind: 'error', message: result.message })
   }
 
@@ -198,6 +210,14 @@ export function VeedorWorld({
                 {toast.message}
               </div>
             ) : null}
+
+            <div style={{ marginTop: '1rem' }}>
+              <CajaSeguraLedger
+                events={campaignLedger}
+                title="Bitácora que estás cerrando"
+                emptyHint="Cuando confirmes, verás aquí la liberación del 60% con comprobante."
+              />
+            </div>
           </div>
         )}
       </div>
