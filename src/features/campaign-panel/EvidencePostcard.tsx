@@ -1,0 +1,77 @@
+import React from 'react'
+import { BadgeCheck, ExternalLink, FileText } from 'lucide-react'
+import type { Campaign } from '../../shared/types/campaign'
+
+export interface EvidencePostcardProps {
+  campaign: Campaign
+  onInspectReceipt?: (url: string) => void
+}
+
+export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
+  campaign,
+  onInspectReceipt,
+}) => {
+  const allEvidence = campaign.milestones.flatMap((m) => m.evidence)
+  const photo = allEvidence.find((e) => e.kind === 'foto')
+  const doc = allEvidence.find((e) => e.kind === 'factura')
+  const isVerified = campaign.status === 'verificado'
+  const receiptUrl = photo?.url ?? doc?.url ?? '#'
+
+  return (
+    <section className="relative overflow-hidden rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-3">
+      <div className="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-[#EFE7D8]">
+        {photo ? (
+          <img
+            src={photo.url}
+            alt={photo.label}
+            className="h-full w-full object-cover"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none'
+            }}
+          />
+        ) : (
+          <div className="flex flex-col items-center gap-1 text-[var(--ink-barro,#61584f)]">
+            <FileText className="h-6 w-6 text-[var(--state-resguardo,#0d6e7a)]" />
+            <span className="text-xs font-semibold">
+              {doc?.label ?? 'Evidencia comunitaria'}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-2.5 pr-20">
+        <p className="text-xs font-bold text-[var(--ink-cafe,#1c1917)]">
+          {doc?.label ?? 'Lote #1 · Juguetería local'}
+        </p>
+        <p className="mt-0.5 text-[11px] text-[var(--ink-barro,#61584f)]">
+          {campaign.itemCurrent} {campaign.itemLabel} registrados ·{' '}
+          {campaign.neighborhood}
+        </p>
+        <button
+          type="button"
+          onClick={() => onInspectReceipt?.(receiptUrl)}
+          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-[var(--state-resguardo,#0d6e7a)] hover:underline"
+        >
+          <span>Comprobar recibo público</span>
+          <ExternalLink className="h-3 w-3" />
+        </button>
+      </div>
+
+      <div
+        className={`absolute bottom-3 right-3 flex h-[74px] w-[74px] -rotate-6 flex-col items-center justify-center rounded-full border-2 text-center ${
+          isVerified
+            ? 'border-[var(--state-verificado,#1a7f4b)] bg-[#E8F5EE] text-[var(--state-verificado,#1a7f4b)]'
+            : 'border-[var(--state-resguardo,#0d6e7a)] bg-[#E3F2F4] text-[var(--state-resguardo,#0d6e7a)]'
+        }`}
+      >
+        <BadgeCheck className="h-3.5 w-3.5" />
+        <span className="mt-0.5 text-[8px] font-extrabold tracking-wide">
+          {isVerified ? 'VERIFICADO' : 'EN CAJA'}
+        </span>
+        <span className="text-[9px] font-bold leading-tight">
+          en {campaign.municipality}
+        </span>
+      </div>
+    </section>
+  )
+}
