@@ -5,6 +5,12 @@ import { annotate } from 'rough-notation'
 import { ArrowRight, MapPin } from 'lucide-react'
 import type { Campaign, CampaignStatus } from '../../shared/types/campaign'
 import { galapaCampaigns } from '../../shared/mocks/galapa'
+import { FarolLogo } from './FarolLogo'
+import {
+  BASEMAPS,
+  MUNICIPIOS_GEOJSON_URL,
+  type BasemapId,
+} from './tileProviders'
 
 export interface AtlanticoMapProps {
   campaigns?: Campaign[]
@@ -100,9 +106,12 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapInstanceRef = useRef<L.Map | null>(null)
   const markersLayerRef = useRef<L.LayerGroup | null>(null)
+  const baseLayerRef = useRef<L.TileLayer | null>(null)
+  const municipiosLayerRef = useRef<L.GeoJSON | null>(null)
   const titleHighlightRef = useRef<HTMLSpanElement | null>(null)
 
   const [statusFilter, setStatusFilter] = useState<'all' | CampaignStatus>('all')
+  const [basemapId, setBasemapId] = useState<BasemapId>('mapa')
   const [internalSelectedId, setInternalSelectedId] = useState<string>(
     selectedCampaignId ?? campaigns[0]?.id ?? '',
   )
@@ -122,6 +131,8 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
     [filteredCampaigns, activeSelectedId, campaigns],
   )
 
+  const selectedMunicipality = selectedCampaign?.municipality ?? ''
+
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return
 
@@ -129,26 +140,95 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
       center: [10.925, -74.815],
       zoom: 12,
       zoomControl: false,
-      attributionControl: false,
+      attributionControl: true,
     })
 
-    L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-      {
-        maxZoom: 16,
-      },
-    ).addTo(map)
+    map.attributionControl.setPrefix(false)
+
+    const initial = BASEMAPS.mapa
+    const base = L.tileLayer(initial.url, initial.options).addTo(map)
+    baseLayerRef.current = base
 
     const layerGroup = L.layerGroup().addTo(map)
     mapInstanceRef.current = map
     markersLayerRef.current = layerGroup
 
+    // Split layout needs a tick so Leaflet measures the pane correctly.
+    requestAnimationFrame(() => {
+      map.invalidateSize()
+    })
+
+    void fetch(MUNICIPIOS_GEOJSON_URL)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((geojson) => {
+        if (!geojson || !mapInstanceRef.current) return
+        const municipios = L.geoJSON(geojson, {
+          style: (feature) => {
+            const name = String(feature?.properties?.municipality ?? '')
+            const fill = String(feature?.properties?.fill ?? '#E69F00')
+            const active = name === selectedMunicipality
+            return {
+              color: fill,
+              weight: active ? 2.5 : 1.25,
+              opacity: active ? 0.95 : 0.55,
+              fillColor: fill,
+              fillOpacity: active ? 0.18 : 0.06,
+            }
+          },
+          interactive: false,
+        })
+        municipios.addTo(map)
+        municipios.bringToBack()
+        municipiosLayerRef.current = municipios
+      })
+      .catch(() => {
+        /* offline / missing asset — pins still work */
+      })
+
     return () => {
       map.remove()
       mapInstanceRef.current = null
       markersLayerRef.current = null
+      baseLayerRef.current = null
+      municipiosLayerRef.current = null
     }
+    // Mount once; municipality highlight updates in a separate effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    const map = mapInstanceRef.current
+    if (!map) return
+
+    const next = BASEMAPS[basemapId]
+    if (baseLayerRef.current) {
+      map.removeLayer(baseLayerRef.current)
+    }
+    const layer = L.tileLayer(next.url, next.options).addTo(map)
+    layer.bringToBack()
+    baseLayerRef.current = layer
+    municipiosLayerRef.current?.bringToBack()
+  }, [basemapId])
+
+  useEffect(() => {
+    const layer = municipiosLayerRef.current
+    if (!layer) return
+    layer.eachLayer((part) => {
+      const feature = (part as L.Layer & { feature?: GeoJSON.Feature }).feature
+      const name = String(feature?.properties?.municipality ?? '')
+      const fill = String(feature?.properties?.fill ?? '#E69F00')
+      const active = name === selectedMunicipality
+      if (part instanceof L.Path) {
+        part.setStyle({
+          color: fill,
+          weight: active ? 2.5 : 1.25,
+          opacity: active ? 0.95 : 0.55,
+          fillColor: fill,
+          fillOpacity: active ? 0.18 : 0.06,
+        })
+      }
+    })
+  }, [selectedMunicipality])
 
   useEffect(() => {
     const layer = markersLayerRef.current
@@ -175,44 +255,19 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
       })
       marker.addTo(layer)
     }
-
-    const map = mapInstanceRef.current
-    if (map && filteredCampaigns.length > 0) {
-      const bounds = L.latLngBounds(
-        filteredCampaigns.map((c) => [c.coordinates.lat, c.coordinates.lng]),
-      )
-      map.fitBounds(bounds, { padding: [52, 92], maxZoom: 12 })
-    }
   }, [filteredCampaigns, selectedCampaign?.id, onSelectCampaign])
 
   useEffect(() => {
-    const el = titleHighlightRef.current
-    if (!el) return
-    let annotation = annotate(el, {
+    if (!titleHighlightRef.current) return
+    const annotation = annotate(titleHighlightRef.current, {
       type: 'underline',
       color: '#D94E28',
       strokeWidth: 2.5,
       padding: 2,
-      animationDuration: 450,
+      animationDuration: 550,
     })
     annotation.show()
-
-    const onResize = () => {
-      annotation.remove()
-      annotation = annotate(el, {
-        type: 'underline',
-        color: '#D94E28',
-        strokeWidth: 2.5,
-        padding: 2,
-        animationDuration: 0,
-      })
-      annotation.show()
-    }
-    window.addEventListener('resize', onResize)
-    return () => {
-      window.removeEventListener('resize', onResize)
-      annotation.remove()
-    }
+    return () => annotation.remove()
   }, [selectedCampaign?.id])
 
   const selectedPct = selectedCampaign
@@ -228,52 +283,56 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
     ? STATUS_META[selectedCampaign.status]
     : STATUS_META.recaudando
 
+  const paperFilter = BASEMAPS[basemapId].paperFilter
+
   return (
     <div
       className="flex w-full flex-col bg-[var(--bg-arena,#faf6ef)] text-[var(--ink-cafe,#1c1917)]"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       <header className="border-b border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)]">
-        <nav
-          aria-label="Filtrar campañas por estado"
-          className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1 sm:px-6"
-        >
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {(
-              [
-                { id: 'all', label: 'Todas', dot: null },
-                { id: 'recaudando', label: 'Recaudando', dot: '#E69F00' },
-                { id: 'resguardo', label: 'Caja segura', dot: '#0D6E7A' },
-                { id: 'verificado', label: 'Verificado', dot: '#1A7F4B' },
-              ] as const
-            ).map((tab) => {
-              const active = statusFilter === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setStatusFilter(tab.id)}
-                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 border-b-2 px-1 text-xs transition ${
-                    active
-                      ? 'border-[var(--ink-cafe,#1c1917)] font-bold text-[var(--ink-cafe,#1c1917)]'
-                      : 'border-transparent font-medium text-[var(--ink-barro,#61584f)] hover:text-[var(--ink-cafe,#1c1917)]'
-                  }`}
-                >
-                  {tab.dot && (
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: tab.dot }}
-                    />
-                  )}
-                  <span>{tab.label}</span>
-                </button>
-              )
-            })}
-          </div>
-          <div className="hidden items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-[var(--ink-barro,#61584f)] sm:flex">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+          <FarolLogo />
+          <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[var(--ink-barro,#61584f)]">
             <MapPin className="h-3.5 w-3.5 text-[var(--brand-cayena,#d94e28)]" />
             <span>ATLÁNTICO · {filteredCampaigns.length} ZONAS</span>
           </div>
+        </div>
+
+        <nav
+          aria-label="Filtrar campañas por estado"
+          className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto border-t border-[var(--border-piedra,#e6ddd0)] px-4 sm:px-6"
+        >
+          {(
+            [
+              { id: 'all', label: 'Todas', dot: null },
+              { id: 'recaudando', label: 'Recaudando', dot: '#E69F00' },
+              { id: 'resguardo', label: 'Caja segura', dot: '#0D6E7A' },
+              { id: 'verificado', label: 'Verificado', dot: '#1A7F4B' },
+            ] as const
+          ).map((tab) => {
+            const active = statusFilter === tab.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setStatusFilter(tab.id)}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 border-b-2 px-1 text-xs transition ${
+                  active
+                    ? 'border-[var(--ink-cafe,#1c1917)] font-bold text-[var(--ink-cafe,#1c1917)]'
+                    : 'border-transparent font-medium text-[var(--ink-barro,#61584f)] hover:text-[var(--ink-cafe,#1c1917)]'
+                }`}
+              >
+                {tab.dot && (
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: tab.dot }}
+                  />
+                )}
+                <span>{tab.label}</span>
+              </button>
+            )
+          })}
         </nav>
       </header>
 
@@ -282,8 +341,38 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
           <div
             ref={mapContainerRef}
             className="absolute inset-0 z-0"
-            style={{ filter: 'sepia(0.14) saturate(0.9) brightness(1.01)' }}
+            style={
+              paperFilter
+                ? { filter: 'sepia(0.14) saturate(0.9) brightness(1.01)' }
+                : undefined
+            }
           />
+
+          <div className="pointer-events-none absolute right-3 top-3 z-20">
+            <div
+              className="pointer-events-auto inline-flex overflow-hidden rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] shadow-[0_8px_20px_rgba(28,25,23,0.1)]"
+              role="group"
+              aria-label="Tipo de mapa"
+            >
+              {(Object.keys(BASEMAPS) as BasemapId[]).map((id) => {
+                const active = basemapId === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setBasemapId(id)}
+                    className={`min-h-11 px-3.5 text-xs font-bold transition ${
+                      active
+                        ? 'bg-[#1C1917] text-[#FFFDF9]'
+                        : 'text-[var(--ink-barro,#61584f)] hover:bg-[#F7F1E5]'
+                    }`}
+                  >
+                    {BASEMAPS[id].label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
 
         <aside className="flex flex-col justify-between bg-[var(--surface-cal,#fffdf9)] p-5 sm:p-6">

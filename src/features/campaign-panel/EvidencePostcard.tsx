@@ -39,18 +39,19 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
           <img
             src={photo.url}
             alt={photo.label}
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
             onError={(e) => {
               e.currentTarget.style.display = 'none'
             }}
           />
-        ) : null}
-        <div className="flex flex-col items-center gap-1 text-[var(--ink-barro,#61584f)]">
-          <FileText className="h-6 w-6 text-[var(--state-resguardo,#0d6e7a)]" />
-          <span className="text-xs font-semibold">
-            {doc?.label ?? 'Evidencia comunitaria'}
-          </span>
-        </div>
+        ) : (
+          <div className="flex flex-col items-center gap-1 text-[var(--ink-barro,#61584f)]">
+            <FileText className="h-6 w-6 text-[var(--state-resguardo,#0d6e7a)]" />
+            <span className="text-xs font-semibold">
+              {doc?.label ?? 'Evidencia comunitaria'}
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="mt-3 pr-24">
