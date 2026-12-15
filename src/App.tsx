@@ -1,10 +1,14 @@
 import { useMemo, useState } from 'react'
-import { AtlanticoMap } from './features/map'
-import { CampaignPanel } from './features/campaign-panel'
-import { DonateModal, type DonationPayload } from './features/donate-flow'
-import { RoleActionsPanel, cloneCampaign } from './features/role-actions'
+import {
+  CiudadanoWorld,
+  FundacionWorld,
+  RoleGate,
+  VeedorWorld,
+} from './features/actor-worlds'
+import { cloneCampaign } from './features/role-actions'
+import type { DonationPayload } from './features/donate-flow'
 import { galapaCampaigns } from './shared/mocks/galapa'
-import type { Campaign } from './shared/types/campaign'
+import type { Campaign, Role } from './shared/types/campaign'
 import {
   approveAndReleaseMilestone,
   releaseEscrowStage,
@@ -12,7 +16,7 @@ import {
   uploadEvidence,
 } from './services'
 
-type Screen = 'map' | 'campaign'
+type Phase = 'gate' | Role
 
 function seedCampaigns(): Campaign[] {
   return galapaCampaigns.map(cloneCampaign)
@@ -36,28 +40,17 @@ function applyDonation(campaign: Campaign, payload: DonationPayload): Campaign {
 
 export default function App() {
   const [campaigns, setCampaigns] = useState<Campaign[]>(seedCampaigns)
+  const [phase, setPhase] = useState<Phase>('gate')
   const [selectedId, setSelectedId] = useState<string>(
     galapaCampaigns[0]?.id ?? '',
   )
-  const [screen, setScreen] = useState<Screen>('map')
-  const [donateOpen, setDonateOpen] = useState(false)
-  const [shareQrSignal, setShareQrSignal] = useState(0)
 
   const selected = useMemo(
     () => campaigns.find((c) => c.id === selectedId) ?? campaigns[0],
     [campaigns, selectedId],
   )
 
-  function selectCampaign(campaign: Campaign) {
-    setSelectedId(campaign.id)
-  }
-
-  function openCampaign(campaign: Campaign) {
-    setSelectedId(campaign.id)
-    setScreen('campaign')
-  }
-
-  function updateSelected(next: Campaign) {
+  function updateCampaign(next: Campaign) {
     setCampaigns((prev) => upsertCampaign(prev, next))
     setSelectedId(next.id)
   }
@@ -65,16 +58,14 @@ export default function App() {
   function resetDemo() {
     setCampaigns(seedCampaigns())
     setSelectedId(galapaCampaigns[0]?.id ?? '')
-    setScreen('map')
-    setDonateOpen(false)
-    setShareQrSignal(0)
+    setPhase('gate')
   }
 
   async function handleConfirmDonation(payload: DonationPayload) {
-    if (!selected) return
-    const next = applyDonation(selected, payload)
-    updateSelected(next)
-
+    const current =
+      campaigns.find((c) => c.id === payload.campaignId) ?? selected
+    if (!current) return
+    updateCampaign(applyDonation(current, payload))
     void uploadEvidence({
       fileName: `aporte-${payload.campaignId}.json`,
       content: JSON.stringify(payload),
@@ -82,12 +73,7 @@ export default function App() {
     })
   }
 
-  async function handleCampaignFromRoles(next: Campaign) {
-    const prev = campaigns.find((c) => c.id === next.id)
-    updateSelected(next)
-
-    if (!prev) return
-
+  function handleStageChange(prev: Campaign, next: Campaign) {
     if (prev.status === 'recaudando' && next.status === 'resguardo') {
       void releaseEscrowStage({ campaignId: next.id, stage: 1 })
       void submitMilestoneEvidence({
@@ -97,7 +83,6 @@ export default function App() {
         content: JSON.stringify({ campaignId: next.id, stage: 1 }),
       })
     }
-
     if (prev.status === 'resguardo' && next.status === 'verificado') {
       void approveAndReleaseMilestone({ campaignId: next.id, stage: 2 })
       void submitMilestoneEvidence({
@@ -109,13 +94,14 @@ export default function App() {
     }
   }
 
-  if (!selected) {
-    return (
-      <div className="flex min-h-svh items-center justify-center bg-[var(--bg-arena)] text-[var(--ink-cafe)]">
-        No hay campañas para mostrar.
-      </div>
-    )
-  }
+  const roleLabel =
+    phase === 'ciudadano'
+      ? 'Ciudadano'
+      : phase === 'fundacion'
+        ? 'Fundación'
+        : phase === 'veedor'
+          ? 'Veedor'
+          : null
 
   return (
     <div className="farol-app min-h-svh bg-[var(--bg-arena)] text-[var(--ink-cafe)]">
@@ -134,6 +120,7 @@ export default function App() {
           style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
         >
           Modo Demo — Stellar Testnet
+          {roleLabel ? ` · ${roleLabel}` : ''}
         </span>
         <button
           type="button"
@@ -144,43 +131,37 @@ export default function App() {
         </button>
       </div>
 
-      {screen === 'map' ? (
-        <AtlanticoMap
+      {phase === 'gate' ? (
+        <RoleGate onSelect={(role) => setPhase(role)} />
+      ) : null}
+
+      {phase === 'ciudadano' ? (
+        <CiudadanoWorld
           campaigns={campaigns}
-          selectedCampaignId={selected.id}
-          onSelectCampaign={selectCampaign}
-          onOpenCampaign={openCampaign}
+          selectedId={selected?.id ?? ''}
+          onSelectCampaign={(c) => setSelectedId(c.id)}
+          onConfirmDonation={handleConfirmDonation}
+          onChangeActor={() => setPhase('gate')}
         />
-      ) : (
-        <div className="mx-auto flex min-h-[calc(100svh-3rem)] w-full max-w-md flex-col gap-4 pb-8">
-          <CampaignPanel
-            campaign={selected}
-            openShareSignal={shareQrSignal}
-            onBack={() => setScreen('map')}
-            onDonateClick={() => setDonateOpen(true)}
-            onInspectReceipt={(url) => {
-              window.open(url, '_blank', 'noopener,noreferrer')
-            }}
-          />
+      ) : null}
 
-          <div className="px-4">
-            <RoleActionsPanel
-              key={`${selected.id}-${selected.status}-${selected.itemCurrent}-${selected.raisedCop}`}
-              campaign={selected}
-              onCampaignChange={handleCampaignFromRoles}
-              onDonate={() => setDonateOpen(true)}
-              onShareQr={() => setShareQrSignal((n) => n + 1)}
-            />
-          </div>
-        </div>
-      )}
+      {phase === 'fundacion' ? (
+        <FundacionWorld
+          campaigns={campaigns}
+          onUpdateCampaign={updateCampaign}
+          onChangeActor={() => setPhase('gate')}
+          onAfterStageChange={handleStageChange}
+        />
+      ) : null}
 
-      <DonateModal
-        campaign={selected}
-        isOpen={donateOpen}
-        onClose={() => setDonateOpen(false)}
-        onConfirmDonation={handleConfirmDonation}
-      />
+      {phase === 'veedor' ? (
+        <VeedorWorld
+          campaigns={campaigns}
+          onUpdateCampaign={updateCampaign}
+          onChangeActor={() => setPhase('gate')}
+          onAfterStageChange={handleStageChange}
+        />
+      ) : null}
     </div>
   )
 }
