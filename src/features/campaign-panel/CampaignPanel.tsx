@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { ArrowLeft, QrCode, Share2 } from 'lucide-react'
+import React, { useState } from 'react'
+import { ArrowLeft, QrCode } from 'lucide-react'
 import type { Campaign } from '../../shared/types/campaign'
 import { CampaignTimeline } from './CampaignTimeline'
 import { EvidencePostcard } from './EvidencePostcard'
@@ -40,50 +40,51 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
     Math.round((campaign.raisedCop / Math.max(1, campaign.goalCop)) * 100),
   )
 
-  const statusText =
+  const statusTag =
     campaign.status === 'verificado'
-      ? 'Verificado (100%)'
+      ? { text: 'VERIFICADO · 100% ENTREGADO', color: '#1A7F4B' }
       : campaign.status === 'resguardo'
-        ? 'En caja segura (100%)'
-        : `Recaudando (${pct}%)`
-
-  const statusColor =
-    campaign.status === 'verificado'
-      ? 'var(--state-verificado, #1a7f4b)'
-      : campaign.status === 'resguardo'
-        ? 'var(--state-resguardo, #0d6e7a)'
-        : 'var(--state-recaudando, #e69f00)'
+        ? { text: 'EN CAJA SEGURA · 100%', color: '#0D6E7A' }
+        : { text: `RECAUDANDO · ${pct}% COMPLETADO`, color: '#996600' }
 
   return (
     <div
-      className="mx-auto flex min-h-full w-full max-w-md flex-col gap-4 bg-[var(--bg-arena,#faf6ef)] px-5 py-5 text-[var(--ink-cafe,#1c1917)]"
+      className="mx-auto flex min-h-full w-full max-w-md flex-col gap-3.5 bg-[var(--bg-arena,#faf6ef)] px-[18px] py-5 text-[var(--ink-cafe,#1c1917)]"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
-      <header className="flex items-center justify-between">
+      <header className="flex items-center justify-between border-b border-[var(--border-piedra,#e6ddd0)] pb-3">
         <button
           type="button"
           onClick={onBack}
           aria-label="Volver al mapa"
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-[var(--ink-cafe,#1c1917)] transition hover:bg-[#EFE7D8]"
+          className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] text-[var(--ink-cafe,#1c1917)]"
         >
-          <ArrowLeft className="h-5 w-5" />
+          <ArrowLeft className="h-[18px] w-[18px]" />
         </button>
-        <span className="text-[13px] font-bold text-[var(--ink-cafe,#1c1917)]">
-          {campaign.municipality}, {campaign.neighborhood}
+        <span className="text-[11px] font-bold tracking-[0.09em] text-[var(--ink-barro,#61584f)]">
+          {campaign.municipality.toUpperCase()} ·{' '}
+          {campaign.neighborhood.toUpperCase()}
         </span>
         <button
           type="button"
           onClick={() => setShowQrModal(true)}
-          aria-label="Compartir campaña"
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-[var(--ink-cafe,#1c1917)] transition hover:bg-[#EFE7D8]"
+          aria-label="Compartir QR de campaña"
+          className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] text-[var(--ink-cafe,#1c1917)]"
         >
-          <Share2 className="h-4 w-4" />
+          <QrCode className="h-[17px] w-[17px]" />
         </button>
       </header>
 
-      <section className="flex flex-col gap-2.5 pt-1">
+      <section className="border-b border-[var(--border-piedra,#e6ddd0)] pb-3.5">
+        <span
+          className="text-[11px] font-extrabold tracking-[0.06em]"
+          style={{ color: statusTag.color }}
+        >
+          {statusTag.text}
+        </span>
+
         <h1
-          className="text-[28px] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--ink-cafe,#1c1917)]"
+          className="mt-1.5 text-[28px] font-bold leading-[1.06] tracking-[-0.025em] text-[var(--ink-cafe,#1c1917)]"
           style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
         >
           {campaign.title}
@@ -112,22 +113,15 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
 
         <div className="mt-1 flex flex-col gap-1.5">
           <div
-            className="flex items-baseline justify-between gap-2"
+            className="flex items-center justify-between text-[13px]"
             style={{ fontVariantNumeric: 'tabular-nums' }}
           >
-            <div className="flex items-baseline gap-1.5">
-              <span
-                className="text-[30px] font-bold leading-none text-[var(--ink-cafe,#1c1917)]"
-                style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-              >
-                {campaign.itemCurrent}
-              </span>
-              <span className="text-[13px] font-semibold text-[var(--ink-barro,#61584f)]">
-                de {campaign.itemTarget} {campaign.itemLabel}
-              </span>
-            </div>
-            <span className="text-xs font-semibold text-[var(--ink-barro,#61584f)]">
-              {formatCop(campaign.raisedCop)} / {formatCop(campaign.goalCop)} COP
+            <span className="font-bold">
+              {campaign.itemCurrent} de {campaign.itemTarget}{' '}
+              {campaign.itemLabel}
+            </span>
+            <span className="font-semibold text-[var(--ink-barro,#61584f)]">
+              {formatCop(campaign.raisedCop)} / {formatCop(campaign.goalCop)}
             </span>
           </div>
 
@@ -158,7 +152,7 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
         <button
           type="button"
           onClick={() => setShowQrModal(true)}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-4 py-3 text-[13px] font-bold text-[var(--ink-cafe,#1c1917)] transition hover:bg-[#F7F1E5]"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-4 py-2.5 text-[13px] font-bold text-[var(--ink-cafe,#1c1917)] transition hover:bg-[#F7F1E5]"
         >
           <QrCode className="h-4 w-4 text-[var(--state-verificado,#1a7f4b)]" />
           <span>Compartir QR por WhatsApp</span>
@@ -167,7 +161,7 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
         <button
           type="button"
           onClick={() => onDonateClick?.(campaign)}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[var(--brand-cayena,#d94e28)] px-4 py-3.5 text-[15px] font-bold text-[var(--surface-cal,#fffdf9)] transition hover:brightness-95 active:scale-[0.99]"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-cayena,#d94e28)] px-4 py-3 text-[15px] font-bold text-[var(--surface-cal,#fffdf9)] transition hover:brightness-95 active:scale-[0.99]"
         >
           Aportar a {campaign.municipality}
         </button>
