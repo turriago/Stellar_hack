@@ -12,7 +12,7 @@
 3. **Impacto verificado — Etapa 2 (Verde `#1A7F4B`):** Se entregan los juguetes, se suben foto y factura a IPFS (protegiendo privacidad de menores, Ley 1581: sin rostros identificables de niños), el líder comunitario confirma en la app y se libera el **60% restante** (arquitectura lista para puente local COP/PSE/Bre-B vía VANK Anchor). Cualquier vecino del pueblo puede auditar por enlace de WhatsApp o código QR físico.
 
 ## 3. Identidad Visual Obligatoria ("Caribe Editorial Luminoso")
-- **Archivo de diseño:** `design/farol-ui.pen` (editado exclusivamente por Antigravity).
+- **Fuente de verdad visual:** código React + `src/shared/styles/tokens.css`. **No hay `.pen` / pen.dev** — no crear ni editar archivos Pencil.
 - **Paleta exacta (`src/shared/styles/tokens.css`):**
   - Fondo base: `#FAF6EF` (Arena de Playa)
   - Superficie tarjetas: `#FFFDF9` con borde `1px solid #E6DDD0`
@@ -30,7 +30,7 @@
 |------|---------------|-----|
 | **Cursor** | `...\Escritorio\Stellar hack` = worktree `dev` | Integración + feats 04/05 |
 | **Cursor worktrees** | `C:\Users\Davil\farol-worktrees\feat-04` y `feat-05` | Trabajo aislado |
-| **Antigravity** | `...\antigravity\scratch\Stellar_hack` | Feats 01/02 + diseño `.pen` |
+| **Antigravity** | `...\antigravity\scratch\Stellar_hack` | Feats 01/02 (mapa + panel en código) |
 
 - Fuente de verdad: `https://github.com/turriago/Stellar_hack.git`
 - Nunca editar la misma rama en Cursor y Antigravity a la vez.

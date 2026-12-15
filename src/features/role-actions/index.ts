@@ -10,7 +10,9 @@ export {
   attachQuote,
   canApprove,
   cloneCampaign,
+  createLaborZone,
   formatCop,
   reportInconsistency,
   statusLabel,
 } from './campaignActions'
+export type { CreateLaborZoneInput } from './campaignActions'

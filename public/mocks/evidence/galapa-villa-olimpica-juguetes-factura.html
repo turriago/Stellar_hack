@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Factura electrónica de venta FVFE-00123 · DEMO Farol</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e4dc;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+      padding: 24px 12px 48px;
+    }
+    .sheet {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #cfc8bc;
+      padding: 24px 28px 32px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+    .watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .watermark span {
+      transform: rotate(-28deg);
+      font-size: 58px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: rgba(13, 110, 122, .12);
+      border: 4px solid rgba(13, 110, 122, .2);
+      padding: 10px 24px;
+    }
+    .content { position: relative; z-index: 1; }
+    .banner {
+      background: #e8f5ee;
+      border: 1px solid #b7dcc8;
+      color: #145a36;
+      font-size: 12px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+    .title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin: 0 0 4px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+      margin: 0 0 14px;
+    }
+    .top {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .box {
+      border: 1px solid #d5d0c8;
+      padding: 10px 12px;
+      background: #fafafa;
+    }
+    .box h2 {
+      margin: 0 0 6px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #666;
+    }
+    .auth {
+      font-size: 11px;
+      color: #444;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      border-left: 3px solid #0d6e7a;
+      padding-left: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+    }
+    th, td {
+      border: 1px solid #d0cac0;
+      padding: 7px 6px;
+    }
+    th {
+      background: #eef6f7;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .center { text-align: center; }
+    .bottom {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 16px;
+      align-items: start;
+    }
+    .cufe {
+      font-size: 10px;
+      line-height: 1.45;
+      word-break: break-all;
+      color: #333;
+      border: 1px dashed #bbb;
+      padding: 10px;
+      background: #fcfcfc;
+    }
+    .cufe strong { display: block; margin-bottom: 4px; font-size: 11px; }
+    .qr-wrap {
+      text-align: center;
+      font-size: 10px;
+      color: #555;
+    }
+    .qr {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 6px;
+      background:
+        linear-gradient(45deg, #111 25%, transparent 25%) -6px 0 / 12px 12px,
+        linear-gradient(-45deg, #111 25%, transparent 25%) -6px 0 / 12px 12px,
+        linear-gradient(45deg, transparent 75%, #111 75%) -6px 0 / 12px 12px,
+        linear-gradient(-45deg, transparent 75%, #111 75%) -6px 0 / 12px 12px,
+        #fff;
+      border: 2px solid #111;
+      display: grid;
+      place-items: center;
+    }
+    .qr span {
+      background: #fff;
+      padding: 4px 6px;
+      font-weight: 800;
+      font-size: 9px;
+      letter-spacing: .04em;
+      color: #0d6e7a;
+    }
+    .totals { font-size: 12px; }
+    .totals div {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid #ece7df;
+    }
+    .totals .grand {
+      font-weight: 700;
+      font-size: 14px;
+      border-top: 2px solid #111;
+      border-bottom: none;
+      margin-top: 4px;
+      padding-top: 8px;
+    }
+    footer {
+      margin-top: 16px;
+      font-size: 10px;
+      color: #666;
+      line-height: 1.4;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <div class="watermark" aria-hidden="true"><span>DEMO</span></div>
+    <div class="content">
+      <div class="banner">
+        Representación gráfica de demostración. <strong>No válida ante la DIAN</strong>.
+        CUFE y QR son ficticios. Uso exclusivo demo Farol / hackathon.
+      </div>
+
+      <h1 class="title">Factura electrónica de venta</h1>
+      <p class="subtitle">Prefijo FVFE · Consecutivo 00123 · Ambiente de pruebas (demo)</p>
+
+      <div class="auth">
+        Autorización de numeración DIAN (simulada) Res. 18764000001234 del 01/03/2025
+        · Vigencia 01/03/2025 – 01/03/2026 · Rango FVFE-00001 a FVFE-00999
+      </div>
+
+      <div class="top">
+        <div class="box">
+          <h2>Facturador electrónico</h2>
+          <strong>Comercial El Farolito S.A.S.</strong><br />
+          NIT 901.458.230-4<br />
+          Cra. 44 # 72-18, Barranquilla, Atlántico<br />
+          Régimen: Responsable de IVA · No gran contribuyente
+        </div>
+        <div class="box">
+          <h2>Adquiriente</h2>
+          <strong>Fundación Farol Atlántico (demo)</strong><br />
+          NIT 900.111.222-3<br />
+          Entrega: Villa Olímpica, Galapa<br />
+          Fecha/hora: 18/12/2025 15:42:11-05:00
+        </div>
+      </div>
+
+      <div class="box" style="margin-bottom:12px;font-size:12px">
+        <strong>Forma de pago:</strong> Crédito (anticipo 40% aplicado) ·
+        <strong>Medio:</strong> Transferencia ·
+        <strong>Referencia campaña:</strong> 60 juguetes para la novena
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th class="center" style="width:32px">#</th>
+            <th>Descripción</th>
+            <th class="center" style="width:48px">Cant.</th>
+            <th class="center" style="width:40px">Und</th>
+            <th class="num" style="width:90px">Vlr. unit.</th>
+            <th class="center" style="width:48px">IVA</th>
+            <th class="num" style="width:100px">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center">1</td>
+            <td>Muñeca bebé con accesorios (lote novena)</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="center">19%</td>
+            <td class="num">$378.150</td>
+          </tr>
+          <tr>
+            <td class="center">2</td>
+            <td>Carro a control remoto / impulso surtido</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="center">19%</td>
+            <td class="num">$378.150</td>
+          </tr>
+          <tr>
+            <td class="center">3</td>
+            <td>Peluche mediano surtido</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="center">19%</td>
+            <td class="num">$378.150</td>
+          </tr>
+          <tr>
+            <td class="center">4</td>
+            <td>Set didáctico / bloques armables</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="center">19%</td>
+            <td class="num">$378.150</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="bottom">
+        <div>
+          <div class="cufe">
+            <strong>CUFE (ficticio · no consultar en DIAN)</strong>
+            demo8f3a21c9b7e0456d81a0ff FarolGalapa2025noValidar
+            4e92c1b8d0a7f65e33c219aa7710bb44cfe901
+          </div>
+          <p style="font-size:11px;margin:10px 0 0;line-height:1.4;color:#444">
+            Software facturador (demo): Farol Demo Billing · NIT 900.000.001-1<br />
+            Proveedor tecnológico: Demo Tech SAS
+          </p>
+        </div>
+        <div>
+          <div class="totals">
+            <div><span>Base gravable</span><span>$1.512.600</span></div>
+            <div><span>IVA 19%</span><span>$287.394</span></div>
+            <div><span>Anticipo aplicado (40%)</span><span>−$720.000</span></div>
+            <div class="grand"><span>Saldo / Total</span><span>$1.080.000*</span></div>
+          </div>
+          <p style="font-size:10px;color:#666;margin:6px 0 10px;text-align:right">
+            * Saldo etapa 2 Farol. Valor operación completa $1.800.000.
+          </p>
+          <div class="qr-wrap">
+            <div class="qr" title="QR demo"><span>DEMO</span></div>
+            QR de verificación<br />no válido en catalogo-vpfe
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Esta representación gráfica es solo para la demo ciudadana Farol.
+        No genera obligaciones tributarias. No use estos datos como soporte real ante la DIAN,
+        bancos o terceros.
+      </footer>
+    </div>
+  </article>
+</body>
+</html>

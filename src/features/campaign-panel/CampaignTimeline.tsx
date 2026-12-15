@@ -47,9 +47,9 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
       </h3>
 
       <div className="relative mt-3">
-        <div className="absolute left-4 right-4 top-2.5 h-[3px] rounded-full bg-[#EDE6DA]">
+        <div className="absolute left-4 right-4 top-2.5 h-[4px] bg-[#EDE6DA]">
           <div
-            className="h-full rounded-full bg-[var(--state-verificado,#1a7f4b)] transition-all"
+            className="h-full bg-[var(--state-verificado,#1a7f4b)] transition-all"
             style={{ width: `${linePct}%` }}
           />
         </div>

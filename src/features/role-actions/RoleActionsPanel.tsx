@@ -132,7 +132,7 @@ export function RoleActionsPanel({
                 () =>
                   attachQuote(
                     campaign,
-                    `/mocks/evidence/${campaign.id}-cotizacion.pdf`,
+                    `/mocks/evidence/${campaign.id}-cotizacion.html`,
                     'Cotización del proveedor',
                   ),
                 'Cotización guardada. Anticipo de la etapa 1 listo en la caja segura.',
@@ -156,7 +156,7 @@ export function RoleActionsPanel({
                   attachDeliveryEvidence(
                     campaign,
                     'factura',
-                    `/mocks/evidence/${campaign.id}-factura.pdf`,
+                    `/mocks/evidence/${campaign.id}-factura.html`,
                     'Factura de compra',
                   ),
                 'Factura de compra cargada.',

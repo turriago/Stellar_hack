@@ -1,32 +1,36 @@
-import { useMemo, useState, type ChangeEvent } from 'react'
-import {
-  ArrowRight,
-  CheckCircle2,
-  FileText,
-  Image as ImageIcon,
-  ShieldCheck,
-  Upload,
-} from 'lucide-react'
-import type { Campaign, EvidenceKind, Role } from '../../shared/types/campaign'
+import { useMemo, useState } from 'react'
+import type { Campaign } from '../../shared/types/campaign'
 import type { LedgerEvent } from '../../shared/types/ledger'
 import {
   attachDeliveryEvidence,
   attachQuote,
   cloneCampaign,
+  createLaborZone,
   formatCop,
   statusLabel,
 } from '../role-actions'
+import { AtlanticoMap } from '../map'
 import { CajaSeguraLedger } from '../ledger'
+import './actor-worlds.css'
 
 export interface FundacionWorldProps {
   campaigns: Campaign[]
-  selectedId?: string
   ledger: LedgerEvent[]
-  onSelectCampaign?: (campaign: Campaign) => void
+  focusCampaignId?: string
+  missionHint?: string
   onUpdateCampaign: (campaign: Campaign) => void
-  onChangeActor?: () => void
-  onGoToActor?: (role: Role) => void
+  onChangeActor: () => void
   onAfterStageChange?: (prev: Campaign, next: Campaign) => void | Promise<void>
+}
+
+type Step = 'list' | 'detail' | 'mark'
+
+const MUNICIPIOS = ['Barranquilla', 'Galapa', 'Soledad', 'Malambo', 'Puerto Colombia']
+
+function currentWizardStep(campaign: Campaign): 1 | 2 | 3 {
+  if (campaign.status === 'verificado') return 3
+  if (campaign.status === 'resguardo') return 2
+  return 1
 }
 
 function goalReached(campaign: Campaign): boolean {
@@ -38,24 +42,37 @@ function goalReached(campaign: Campaign): boolean {
 
 export function FundacionWorld({
   campaigns,
-  selectedId,
   ledger,
-  onSelectCampaign,
+  focusCampaignId,
+  missionHint,
   onUpdateCampaign,
-  onGoToActor,
+  onChangeActor: _onChangeActor,
   onAfterStageChange,
 }: FundacionWorldProps) {
-  const [internalId, setInternalId] = useState<string>(campaigns[0]?.id ?? '')
-  const activeId = selectedId || internalId
+  const [step, setStep] = useState<Step>(() =>
+    focusCampaignId ? 'detail' : 'list',
+  )
+  const [selectedId, setSelectedId] = useState<string | null>(
+    () => focusCampaignId ?? null,
+  )
   const [busy, setBusy] = useState(false)
-  const [toast, setToast] = useState<{
-    kind: 'ok' | 'error'
-    message: string
+  const [toast, setToast] = useState<{ kind: 'ok' | 'error'; message: string } | null>(
+    null,
+  )
+  const [laborTitle, setLaborTitle] = useState('Labor comunitaria en el barrio')
+  const [laborMunicipality, setLaborMunicipality] = useState('Barranquilla')
+  const [laborNeighborhood, setLaborNeighborhood] = useState('')
+  const [laborItemLabel, setLaborItemLabel] = useState('kits')
+  const [laborTarget, setLaborTarget] = useState(30)
+  const [laborGoalCop, setLaborGoalCop] = useState(900_000)
+  const [draftCoords, setDraftCoords] = useState<{
+    lat: number
+    lng: number
   } | null>(null)
 
   const selected = useMemo(
-    () => campaigns.find((c) => c.id === activeId) ?? campaigns[0] ?? null,
-    [campaigns, activeId],
+    () => campaigns.find((c) => c.id === selectedId) ?? null,
+    [campaigns, selectedId],
   )
 
   const campaignLedger = useMemo(
@@ -63,26 +80,14 @@ export function FundacionWorld({
     [ledger, selected],
   )
 
-  if (!selected) return null
-
-  const stage1Cop = Math.round(selected.goalCop * 0.4)
-  const stage2Cop = Math.round(selected.goalCop * 0.6)
-  const missingItems = Math.max(0, selected.itemTarget - selected.itemCurrent)
-  const missingCop = Math.max(0, selected.goalCop - selected.raisedCop)
-  const isGoalDone = goalReached(selected)
-
-  const quoteEvidence = selected.milestones[0]?.evidence ?? []
-  const deliveryEvidence = selected.milestones[1]?.evidence ?? []
-  const hasPhoto = deliveryEvidence.some((e) => e.kind === 'foto')
-  const hasInvoice = deliveryEvidence.some((e) => e.kind === 'factura')
-  const readyForVeedor = selected.status === 'resguardo' && hasPhoto && hasInvoice
+  const wizard = selected ? currentWizardStep(selected) : 1
 
   async function run(next: Campaign, message: string) {
     if (!selected) return
     setBusy(true)
     setToast(null)
     try {
-      await new Promise((r) => setTimeout(r, 180))
+      await new Promise((r) => setTimeout(r, 200))
       onUpdateCampaign(next)
       await onAfterStageChange?.(selected, next)
       setToast({ kind: 'ok', message })
@@ -96,398 +101,382 @@ export function FundacionWorld({
     const next = cloneCampaign(selected)
     next.itemCurrent = next.itemTarget
     next.raisedCop = next.goalCop
-    void run(
-      next,
-      'Meta completa al 100%. Ya puedes enviar la cotización y liberar el anticipo del 40%.',
-    )
+    void run(next, 'Meta completa (demo). Ya puedes enviar la cotización.')
   }
 
-  function handleFileUpload(
-    e: ChangeEvent<HTMLInputElement>,
-    kind: EvidenceKind,
-    defaultLabel: string,
-  ) {
-    const file = e.target.files?.[0]
-    if (!file || !selected) return
-    const previewUrl = URL.createObjectURL(file)
-    void run(
-      attachDeliveryEvidence(
-        selected,
-        kind,
-        previewUrl,
-        `${defaultLabel}: ${file.name}`,
-      ),
-      `${defaultLabel} adjuntada (${file.name}).`,
-    )
+  function publishLaborZone() {
+    if (!draftCoords) {
+      setToast({
+        kind: 'error',
+        message: 'Marca un punto en el mapa o usa tu ubicación.',
+      })
+      return
+    }
+
+    const labor = createLaborZone({
+      title: laborTitle,
+      municipality: laborMunicipality,
+      neighborhood: laborNeighborhood || 'Zona marcada',
+      itemLabel: laborItemLabel,
+      itemTarget: laborTarget,
+      goalCop: laborGoalCop,
+      coordinates: draftCoords,
+    })
+
+    onUpdateCampaign(labor)
+    setSelectedId(labor.id)
+    setStep('detail')
+    setDraftCoords(null)
+    setToast({
+      kind: 'ok',
+      message:
+        'Labor publicada en el mapa. Los vecinos ya ven el punto en esa zona.',
+    })
   }
 
   return (
-    <div
-      className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-4 py-5 text-[var(--ink-cafe)] sm:px-6"
-      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-    >
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-piedra)] pb-4">
-        <div>
-          <span className="text-[10px] font-extrabold tracking-[0.12em] text-[var(--state-resguardo)]">
-            MESA DE OPERACIONES · FUNDACIÓN (SIN BOTÓN DE DONAR)
-          </span>
-          <h1
-            className="mt-1 text-2xl font-bold tracking-[-0.025em] sm:text-3xl"
-            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-          >
-            {selected.title}
-          </h1>
-          <p className="mt-0.5 text-xs text-[var(--ink-barro)]">
-            {selected.municipality} · {selected.neighborhood} · Estado actual:{' '}
-            <strong className="text-[var(--ink-cafe)]">
-              {statusLabel(selected.status)}
-            </strong>
-          </p>
-        </div>
+    <div className="farol-world" style={{ maxWidth: step === 'mark' ? '100%' : undefined }}>
+      <div className="farol-world__body" style={{ maxWidth: step === 'mark' ? '72rem' : undefined }}>
+        {step === 'mark' ? (
+          <>
+            <button
+              type="button"
+              className="farol-world__btn farol-world__btn--secondary"
+              style={{ marginBottom: '0.85rem' }}
+              onClick={() => {
+                setStep('list')
+                setDraftCoords(null)
+                setToast(null)
+              }}
+            >
+              ← Volver
+            </button>
+            <p className="farol-world__kicker">Marcar labor en el mapa</p>
+            <p className="farol-world__hint">
+              Los círculos de Galapa, Soledad y Barranquilla no se mueven. Tú
+              creas un punto nuevo para que la gente sepa que habrá una labor
+              en esa zona.
+            </p>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {campaigns.map((c) => {
-            const active = c.id === selected.id
-            return (
+            <div className="farol-world__form">
+              <label className="farol-world__field">
+                <span>Qué van a hacer</span>
+                <input
+                  value={laborTitle}
+                  onChange={(e) => setLaborTitle(e.target.value)}
+                  placeholder="Ej. Mercados para Suroccidente"
+                />
+              </label>
+              <label className="farol-world__field">
+                <span>Municipio</span>
+                <select
+                  value={laborMunicipality}
+                  onChange={(e) => setLaborMunicipality(e.target.value)}
+                >
+                  {MUNICIPIOS.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="farol-world__field">
+                <span>Barrio o referencia</span>
+                <input
+                  value={laborNeighborhood}
+                  onChange={(e) => setLaborNeighborhood(e.target.value)}
+                  placeholder="Ej. La Paz, Villa Olímpica…"
+                />
+              </label>
+              <div className="farol-world__field-row">
+                <label className="farol-world__field">
+                  <span>Unidades</span>
+                  <input
+                    type="number"
+                    min={1}
+                    value={laborTarget}
+                    onChange={(e) => setLaborTarget(Number(e.target.value) || 1)}
+                  />
+                </label>
+                <label className="farol-world__field">
+                  <span>Tipo</span>
+                  <input
+                    value={laborItemLabel}
+                    onChange={(e) => setLaborItemLabel(e.target.value)}
+                    placeholder="kits, juguetes…"
+                  />
+                </label>
+                <label className="farol-world__field">
+                  <span>Meta COP</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={10000}
+                    value={laborGoalCop}
+                    onChange={(e) =>
+                      setLaborGoalCop(Number(e.target.value) || 0)
+                    }
+                  />
+                </label>
+              </div>
+            </div>
+
+            <AtlanticoMap
+              campaigns={campaigns}
+              selectedCampaignId={selectedId ?? campaigns[0]?.id}
+              placeLaborMode
+              draftCoords={draftCoords}
+              onPickLaborLocation={setDraftCoords}
+              onSelectCampaign={(c) => setSelectedId(c.id)}
+            />
+
+            <div className="farol-world__actions" style={{ marginTop: '1rem' }}>
               <button
-                key={c.id}
                 type="button"
-                onClick={() => {
-                  setInternalId(c.id)
-                  onSelectCampaign?.(c)
-                  setToast(null)
-                }}
-                className={`min-h-[40px] rounded-full border px-3 text-xs font-semibold transition ${
-                  active
-                    ? 'border-[var(--ink-cafe)] bg-[var(--ink-cafe)] text-[var(--surface-cal)]'
-                    : 'border-[var(--border-piedra)] bg-[var(--surface-cal)] text-[var(--ink-barro)] hover:border-[var(--ink-cafe)]'
-                }`}
+                className="farol-world__btn farol-world__btn--primary"
+                disabled={!draftCoords}
+                onClick={publishLaborZone}
               >
-                {c.municipality}
+                Publicar labor en el mapa
               </button>
-            )
-          })}
-        </div>
-      </header>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        <div className="flex flex-col gap-5 lg:col-span-7">
-          <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-[var(--border-piedra)] bg-[var(--surface-cal)] p-3.5">
-              <span className="text-[10px] font-bold tracking-[0.08em] text-[var(--ink-barro)]">
-                RECAUDADO VECINOS
-              </span>
-              <p
-                className="mt-1 text-lg font-bold text-[var(--ink-cafe)]"
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-              >
-                {formatCop(selected.raisedCop)}
-              </p>
-              <p className="text-[11px] text-[var(--ink-barro)]">
-                {selected.itemCurrent}/{selected.itemTarget}{' '}
-                {selected.itemLabel}
-              </p>
+              {draftCoords ? (
+                <p className="farol-world__hint" style={{ margin: 0 }}>
+                  Punto listo: {draftCoords.lat.toFixed(5)},{' '}
+                  {draftCoords.lng.toFixed(5)}
+                </p>
+              ) : null}
             </div>
 
-            <div className="rounded-2xl border border-[var(--border-piedra)] bg-[var(--surface-cal)] p-3.5">
-              <span className="text-[10px] font-bold tracking-[0.08em] text-[var(--state-resguardo)]">
-                ETAPA 1 · ANTICIPO 40%
-              </span>
-              <p
-                className="mt-1 text-lg font-bold text-[var(--ink-cafe)]"
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-              >
-                {formatCop(stage1Cop)}
-              </p>
-              <p className="text-[11px] text-[var(--ink-barro)]">
-                {selected.status === 'recaudando'
-                  ? 'Requiere meta + cotización'
-                  : 'Anticipo liberado'}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[var(--border-piedra)] bg-[var(--surface-cal)] p-3.5">
-              <span className="text-[10px] font-bold tracking-[0.08em] text-[var(--state-verificado)]">
-                ETAPA 2 · SALDO 60%
-              </span>
-              <p
-                className="mt-1 text-lg font-bold text-[var(--ink-cafe)]"
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-              >
-                {formatCop(stage2Cop)}
-              </p>
-              <p className="text-[11px] text-[var(--ink-barro)]">
-                {selected.status === 'verificado'
-                  ? 'Saldo liberado'
-                  : 'Lo libera el Veedor'}
-              </p>
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-[var(--border-piedra)] bg-[var(--surface-cal)] p-5">
-            {selected.status === 'recaudando' && !isGoalDone && (
-              <div className="flex flex-col gap-3">
-                <span className="text-[11px] font-extrabold tracking-[0.06em] text-[#996600]">
-                  PASO ACTUAL · ESPERANDO CIERRE DE META
-                </span>
-                <h2
-                  className="text-xl font-bold"
-                  style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                >
-                  Faltan {missingItems} {selected.itemLabel} (
-                  {formatCop(missingCop)})
-                </h2>
-                <p className="text-xs leading-relaxed text-[var(--ink-barro)]">
-                  Para evitar que la fundación adelante dinero de su bolsillo, el
-                  anticipo del 40% ({formatCop(stage1Cop)}) se habilita apenas
-                  los vecinos completen la meta.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={completeGoalDemo}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--border-piedra)] bg-[var(--bg-arena)] px-4 text-xs font-bold text-[var(--ink-cafe)] transition hover:border-[var(--ink-cafe)]"
-                  >
-                    <span>Completar meta al 100% (para probar Etapa 1)</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {selected.status === 'recaudando' && isGoalDone && (
-              <div className="flex flex-col gap-3">
-                <span className="text-[11px] font-extrabold tracking-[0.06em] text-[var(--state-resguardo)]">
-                  PASO ACTUAL · ETAPA 1 (ANTICIPO 40%)
-                </span>
-                <h2
-                  className="text-xl font-bold"
-                  style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                >
-                  Meta completa: envía la cotización del proveedor
-                </h2>
-                <p className="text-xs leading-relaxed text-[var(--ink-barro)]">
-                  Al adjuntar la cotización se liberan{' '}
-                  <strong>{formatCop(stage1Cop)}</strong> para separar el pedido
-                  en la juguetería local.
-                </p>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() =>
-                    void run(
-                      attachQuote(
-                        selected,
-                        '#cotizacion-sellada',
-                        'Cotización Juguetería Atlántico',
-                      ),
-                      'Etapa 1 liberada: anticipo del 40% enviado desde la caja segura.',
-                    )
-                  }
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--state-resguardo)] px-4 text-sm font-bold text-[var(--surface-cal)] transition hover:brightness-95"
-                >
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>
-                    Enviar cotización y liberar 40% ({formatCop(stage1Cop)})
-                  </span>
-                </button>
-              </div>
-            )}
-
-            {selected.status === 'resguardo' && (
-              <div className="flex flex-col gap-4">
-                <div>
-                  <span className="text-[11px] font-extrabold tracking-[0.06em] text-[var(--state-resguardo)]">
-                    PASO ACTUAL · ETAPA 2 (ENTREGA EN BARRIO)
-                  </span>
-                  <h2
-                    className="mt-1 text-xl font-bold"
-                    style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                  >
-                    Sube la foto de entrega y la factura final
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-barro)]">
-                    Protección Ley 1581: la fotografía debe mostrar los regalos o
-                    canastas entregadas sin rostros identificables de menores.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="flex flex-col gap-2 rounded-xl border border-[var(--border-piedra)] bg-[var(--bg-arena)] p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold">
-                        1. Foto de entrega
-                      </span>
-                      {hasPhoto && (
-                        <CheckCircle2 className="h-4 w-4 text-[var(--state-verificado)]" />
-                      )}
-                    </div>
-                    <label className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--border-piedra)] bg-[var(--surface-cal)] px-3 text-xs font-semibold hover:border-[var(--ink-cafe)]">
-                      <Upload className="h-3.5 w-3.5" />
-                      <span>Elegir foto real</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="sr-only"
-                        onChange={(e) =>
-                          handleFileUpload(e, 'foto', 'Foto de entrega')
-                        }
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() =>
-                        void run(
-                          attachDeliveryEvidence(
-                            selected,
-                            'foto',
-                            'demo:foto-entrega',
-                            'Foto de entrega (Villa Olímpica)',
-                          ),
-                          'Foto de entrega sellada (sin rostros de menores).',
-                        )
-                      }
-                      className="text-left text-[11px] font-semibold text-[var(--state-resguardo)] hover:underline"
-                    >
-                      Usar foto de prueba (demo)
-                    </button>
-                  </div>
-
-                  <div className="flex flex-col gap-2 rounded-xl border border-[var(--border-piedra)] bg-[var(--bg-arena)] p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold">
-                        2. Factura de compra
-                      </span>
-                      {hasInvoice && (
-                        <CheckCircle2 className="h-4 w-4 text-[var(--state-verificado)]" />
-                      )}
-                    </div>
-                    <label className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--border-piedra)] bg-[var(--surface-cal)] px-3 text-xs font-semibold hover:border-[var(--ink-cafe)]">
-                      <Upload className="h-3.5 w-3.5" />
-                      <span>Elegir factura</span>
-                      <input
-                        type="file"
-                        accept=".pdf,image/*"
-                        className="sr-only"
-                        onChange={(e) =>
-                          handleFileUpload(e, 'factura', 'Factura de compra')
-                        }
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() =>
-                        void run(
-                          attachDeliveryEvidence(
-                            selected,
-                            'factura',
-                            'demo:factura-compra',
-                            'Factura #1042 · Juguetería local',
-                          ),
-                          'Factura sellada para revisión del veedor.',
-                        )
-                      }
-                      className="text-left text-[11px] font-semibold text-[var(--state-resguardo)] hover:underline"
-                    >
-                      Usar factura de prueba (demo)
-                    </button>
-                  </div>
-                </div>
-
-                {readyForVeedor && (
-                  <button
-                    type="button"
-                    onClick={() => onGoToActor?.('veedor')}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--state-verificado)] px-4 text-sm font-bold text-[var(--surface-cal)] transition hover:brightness-95"
-                  >
-                    <span>
-                      Soportes completos · Pasar al Veedor para liberar 60%
-                    </span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-            )}
-
-            {selected.status === 'verificado' && (
-              <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-extrabold tracking-[0.06em] text-[var(--state-verificado)]">
-                  JORNADA CERRADA · 100% LIBERADO
-                </span>
-                <h2
-                  className="text-xl font-bold"
-                  style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                >
-                  Entrega verificada por el veedor del barrio
-                </h2>
-                <p className="text-xs text-[var(--ink-barro)]">
-                  Tanto el anticipo del 40% como el saldo del 60% quedaron
-                  registrados en el recibo público.
-                </p>
-              </div>
-            )}
-
-            {toast && (
+            {toast ? (
               <div
+                className={`farol-world__toast farol-world__toast--${toast.kind}`}
                 role="status"
-                className="mt-4 rounded-xl border border-[var(--border-piedra)] bg-[var(--bg-arena)] px-3.5 py-2.5 text-xs font-semibold text-[var(--state-verificado)]"
               >
                 {toast.message}
               </div>
+            ) : null}
+          </>
+        ) : null}
+
+        {step === 'list' || (step === 'detail' && !selected) ? (
+          <>
+            <p className="farol-world__kicker">
+              Fundación · Cotización y evidencias
+            </p>
+            {missionHint ? (
+              <p className="farol-world__hint">
+                <strong>Ahora:</strong> {missionHint}
+              </p>
+            ) : (
+              <p className="farol-world__hint">
+                Opera campañas existentes o marca una labor nueva en el mapa.
+                Aquí no se dona: operas la caja segura por etapas.
+              </p>
             )}
-          </section>
-        </div>
-
-        <aside className="flex flex-col gap-4 lg:col-span-5">
-          <section className="rounded-2xl border border-[var(--border-piedra)] bg-[var(--surface-cal)] p-4">
-            <h3 className="text-xs font-bold tracking-[0.06em] text-[var(--ink-barro)]">
-              CARPETA DE SOPORTES SELLADOS
-            </h3>
-            <div className="mt-3 flex flex-col gap-2.5">
-              {[...quoteEvidence, ...deliveryEvidence].map((ev) => {
-                const isRealImage =
-                  ev.kind === 'foto' &&
-                  (ev.url.startsWith('blob:') || ev.url.startsWith('data:'))
-                return (
-                  <div
-                    key={ev.id}
-                    className="flex flex-col gap-2 rounded-xl border border-[var(--border-piedra)] bg-[var(--bg-arena)] p-3"
+            <button
+              type="button"
+              className="farol-world__btn farol-world__btn--primary"
+              style={{ width: '100%', marginBottom: '0.85rem' }}
+              onClick={() => {
+                setStep('mark')
+                setDraftCoords(null)
+                setToast(null)
+              }}
+            >
+              Marcar labor en el mapa
+            </button>
+            <ul className="farol-world__list">
+              {campaigns.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    className="farol-world__item"
+                    onClick={() => {
+                      setSelectedId(c.id)
+                      setStep('detail')
+                      setToast(null)
+                    }}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--ink-cafe)]">
-                        {ev.kind === 'foto' ? (
-                          <ImageIcon className="h-4 w-4 text-[var(--state-verificado)]" />
-                        ) : (
-                          <FileText className="h-4 w-4 text-[var(--state-resguardo)]" />
-                        )}
-                        {ev.label}
-                      </span>
-                      <span className="text-[10px] font-bold uppercase text-[var(--state-verificado)]">
-                        Adjunto
-                      </span>
-                    </div>
-                    {isRealImage && (
-                      <img
-                        src={ev.url}
-                        alt={ev.label}
-                        className="h-28 w-full rounded-lg object-cover"
-                      />
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </section>
+                    <p className="farol-world__item-title">{c.title}</p>
+                    <p className="farol-world__item-meta">
+                      {c.municipality} · {c.neighborhood} ·{' '}
+                      {formatCop(c.raisedCop)} / {formatCop(c.goalCop)}
+                    </p>
+                    <span
+                      className={`farol-world__badge farol-world__badge--${c.kind === 'labor' ? 'labor' : c.status}`}
+                    >
+                      {statusLabel(c.status, c.kind)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
 
-          <CajaSeguraLedger
-            events={campaignLedger}
-            title="Movimientos de caja de esta campaña"
-            emptyHint="Cuando liberes Etapa 1 o subas soportes de Etapa 2, aparecerán aquí."
-          />
-        </aside>
+        {step === 'detail' && selected ? (
+          <div className="farol-world__panel">
+            <button
+              type="button"
+              className="farol-world__btn farol-world__btn--secondary"
+              style={{ marginBottom: '0.85rem' }}
+              onClick={() => {
+                setStep('list')
+                setToast(null)
+              }}
+            >
+              ← Mis campañas
+            </button>
+
+            <h2>{selected.title}</h2>
+            <p>
+              {selected.municipality} · {selected.neighborhood}
+              {selected.veedorName ? ` · Veeduría: ${selected.veedorName}` : ''}
+            </p>
+
+            <div className="farol-world__steps" aria-label="Pasos de la fundación">
+              <div className={`farol-world__step${wizard === 1 ? ' is-active' : ''}${wizard > 1 ? ' is-done' : ''}`}>
+                1. Cotización 40%
+              </div>
+              <div className={`farol-world__step${wizard === 2 ? ' is-active' : ''}${wizard > 2 ? ' is-done' : ''}`}>
+                2. Entrega
+              </div>
+              <div className={`farol-world__step${wizard === 3 ? ' is-active is-done' : ''}`}>
+                3. Cerrado
+              </div>
+            </div>
+
+            {wizard === 1 ? (
+              <>
+                <p>
+                  <strong>Ahora:</strong> sube la cotización del proveedor. Al
+                  aprobarse se libera el anticipo (40%) sin gastar de tu caja.
+                </p>
+                {!goalReached(selected) ? (
+                  <div className="farol-world__actions">
+                    <button
+                      type="button"
+                      className="farol-world__btn farol-world__btn--secondary"
+                      disabled={busy}
+                      onClick={completeGoalDemo}
+                    >
+                      Completar meta (solo demo)
+                    </button>
+                    <p className="farol-world__hint" style={{ margin: 0 }}>
+                      La cotización se habilita cuando la meta está reunida (
+                      {selected.itemCurrent}/{selected.itemTarget}{' '}
+                      {selected.itemLabel}).
+                    </p>
+                  </div>
+                ) : (
+                  <div className="farol-world__actions">
+                    <button
+                      type="button"
+                      className="farol-world__btn farol-world__btn--primary"
+                      disabled={busy}
+                      onClick={() =>
+                        void run(
+                          attachQuote(
+                            selected,
+                            `/mocks/evidence/${selected.id}-cotizacion.html`,
+                          ),
+                          'Cotización enviada. Anticipo de etapa 1 listo en la caja segura.',
+                        )
+                      }
+                    >
+                      Enviar cotización y pedir anticipo 40%
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : null}
+
+            {wizard === 2 ? (
+              <>
+                <p>
+                  <strong>Ahora:</strong> adjunta foto de entrega (sin rostros de
+                  menores) y factura. Luego el veedor confirma en el barrio.
+                </p>
+                <ul className="farol-world__evidence">
+                  {(selected.milestones[1]?.evidence ?? []).map((e) => (
+                    <li key={e.id}>
+                      <span>{e.label}</span>
+                      <a href={e.url} target="_blank" rel="noreferrer">
+                        Ver
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="farol-world__actions">
+                  <button
+                    type="button"
+                    className="farol-world__btn farol-world__btn--secondary"
+                    disabled={busy}
+                    onClick={() =>
+                      void run(
+                        attachDeliveryEvidence(
+                          selected,
+                          'foto',
+                          `/mocks/evidence/${selected.id}-entrega.jpg`,
+                          'Foto de entrega',
+                        ),
+                        'Foto cargada. Recuerda: sin rostros identificables de niños (Ley 1581 / 1098).',
+                      )
+                    }
+                  >
+                    Subir foto de entrega
+                  </button>
+                  <button
+                    type="button"
+                    className="farol-world__btn farol-world__btn--secondary"
+                    disabled={busy}
+                    onClick={() =>
+                      void run(
+                        attachDeliveryEvidence(
+                          selected,
+                          'factura',
+                          `/mocks/evidence/${selected.id}-factura.html`,
+                          'Factura de compra',
+                        ),
+                        'Factura cargada. Foto y factura quedan selladas para el veedor.',
+                      )
+                    }
+                  >
+                    Subir factura de compra
+                  </button>
+                </div>
+                <p className="farol-world__hint">
+                  Cuando foto y factura estén listas, cambia al modo Veedor para
+                  liberar el 60% restante.
+                </p>
+              </>
+            ) : null}
+
+            {wizard === 3 ? (
+              <p>
+                Campaña verificada. El impacto quedó en el recibo público. Gracias
+                por operar con caja segura por etapas.
+              </p>
+            ) : null}
+
+            {toast ? (
+              <div
+                className={`farol-world__toast farol-world__toast--${toast.kind}`}
+                role="status"
+              >
+                {toast.message}
+              </div>
+            ) : null}
+
+            <div style={{ marginTop: '1rem' }}>
+              <CajaSeguraLedger
+                events={campaignLedger}
+                title="Movimientos de esta campaña"
+                emptyHint="Cuando liberes una etapa o selles evidencia, el movimiento queda aquí para auditar."
+              />
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   )

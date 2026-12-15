@@ -1,4 +1,9 @@
-import type { Campaign, CampaignStatus, Evidence, EvidenceKind } from '../../shared/types/campaign'
+import type {
+  Campaign,
+  CampaignStatus,
+  Evidence,
+  EvidenceKind,
+} from '../../shared/types/campaign'
 
 const STATUS_LABEL: Record<CampaignStatus, string> = {
   recaudando: 'Recaudando',
@@ -6,8 +11,58 @@ const STATUS_LABEL: Record<CampaignStatus, string> = {
   verificado: 'Impacto verificado',
 }
 
-export function statusLabel(status: CampaignStatus): string {
+export function statusLabel(status: CampaignStatus, kind?: Campaign['kind']): string {
+  if (kind === 'labor' && status === 'recaudando') return 'Nueva labor'
   return STATUS_LABEL[status]
+}
+
+export interface CreateLaborZoneInput {
+  title: string
+  municipality: string
+  neighborhood: string
+  itemLabel: string
+  itemTarget: number
+  goalCop: number
+  coordinates: { lat: number; lng: number }
+}
+
+/** Fundación: anuncia una zona de labor sin mover campañas existentes. */
+export function createLaborZone(input: CreateLaborZoneInput): Campaign {
+  const stamp = Date.now().toString(36)
+  const id = `labor-${stamp}`
+  return {
+    id,
+    title: input.title.trim() || 'Labor comunitaria',
+    municipality: input.municipality.trim() || 'Atlántico',
+    neighborhood: input.neighborhood.trim() || 'Zona marcada',
+    itemLabel: input.itemLabel.trim() || 'unidades',
+    itemCurrent: 0,
+    itemTarget: Math.max(1, input.itemTarget),
+    goalCop: Math.max(0, input.goalCop),
+    raisedCop: 0,
+    status: 'recaudando',
+    kind: 'labor',
+    milestones: [
+      {
+        id: `${id}-m1`,
+        label: 'Cotización',
+        percent: 40,
+        completed: false,
+        evidence: [],
+      },
+      {
+        id: `${id}-m2`,
+        label: 'Entrega',
+        percent: 60,
+        completed: false,
+        evidence: [],
+      },
+    ],
+    coordinates: {
+      lat: input.coordinates.lat,
+      lng: input.coordinates.lng,
+    },
+  }
 }
 
 export function cloneCampaign(campaign: Campaign): Campaign {

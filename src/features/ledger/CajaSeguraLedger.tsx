@@ -83,16 +83,44 @@ export function CajaSeguraLedger({
                       Movimiento {ev.txHash.slice(0, 18)}…
                     </p>
                   ) : null}
-                  {checkUrl ? (
-                    <a
-                      className="farol-ledger__link"
-                      href={checkUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Comprobar movimiento ↗
-                    </a>
-                  ) : null}
+                  <div className="farol-ledger__actions">
+                    {ev.publicUrl ? (
+                      <a
+                        className="farol-ledger__link"
+                        href={ev.publicUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Comprobar recibo público ↗
+                      </a>
+                    ) : null}
+                    {ev.explorerUrl ? (
+                      <a
+                        className="farol-ledger__link farol-ledger__link--tech"
+                        href={ev.explorerUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={
+                          ev.mode === 'fallback'
+                            ? 'En simulación el enlace puede no existir aún en la red'
+                            : 'Abrir en explorador Stellar Testnet'
+                        }
+                      >
+                        {ev.mode === 'fallback'
+                          ? 'Huella de caja (simulación) ↗'
+                          : 'Ver en explorador Stellar ↗'}
+                      </a>
+                    ) : checkUrl && !ev.publicUrl ? (
+                      <a
+                        className="farol-ledger__link"
+                        href={checkUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Comprobar movimiento ↗
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </li>
             )

@@ -119,15 +119,25 @@
   font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
+.farol-ledger__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin-top: 0.15rem;
+}
+
 .farol-ledger__link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  margin-top: 0.15rem;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--state-resguardo, #0d6e7a);
   text-decoration: none;
+}
+
+.farol-ledger__link--tech {
+  color: var(--ink-barro, #61584f);
 }
 
 .farol-ledger__link:hover {

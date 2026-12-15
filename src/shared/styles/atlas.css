@@ -1,0 +1,454 @@
+/**
+ * Atlas de faro — lenguaje visual cartográfico / cartel.
+ * Sin pills, sin cards SaaS, sin stickers. Mapa a sangre + lámina.
+ */
+
+.atlas-stage {
+  position: relative;
+  height: calc(100svh - var(--atlas-chrome, 2.75rem));
+  min-height: 28rem;
+  overflow: hidden;
+  background: #1c1917;
+}
+
+.atlas-stage__map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.atlas-stage__map .leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #d9d2c5;
+}
+
+/* Cruz de coordenadas (grafismo, no sticker) */
+.atlas-crosshair {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      rgba(28, 25, 23, 0.18) calc(50% - 0.5px),
+      rgba(28, 25, 23, 0.18) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(42% - 0.5px),
+      rgba(28, 25, 23, 0.14) calc(42% - 0.5px),
+      rgba(28, 25, 23, 0.14) calc(42% + 0.5px),
+      transparent calc(42% + 0.5px)
+    );
+}
+
+.atlas-edge {
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(28, 25, 23, 0.55);
+  mix-blend-mode: multiply;
+}
+
+.atlas-edge--tl {
+  top: 0.75rem;
+  left: 0.85rem;
+}
+
+.atlas-edge--br {
+  right: 0.85rem;
+  bottom: calc(42% + 0.75rem);
+  text-align: right;
+}
+
+.atlas-tools {
+  pointer-events: auto;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+}
+
+/* Lámina inferior */
+.atlas-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  max-height: 46%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-arena, #faf6ef);
+  border-top: 6px solid var(--atlas-ink, var(--state-recaudando, #e69f00));
+  box-shadow: 0 -12px 40px rgba(28, 25, 23, 0.18);
+}
+
+.atlas-sheet__grab {
+  width: 2.5rem;
+  height: 3px;
+  margin: 0.55rem auto 0.15rem;
+  background: var(--border-piedra, #e6ddd0);
+}
+
+.atlas-sheet__body {
+  overflow: auto;
+  padding: 0.35rem 1.15rem 1.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.atlas-kicker {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-barro, #61584f);
+}
+
+.atlas-title {
+  margin: 0.35rem 0 0;
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  font-size: clamp(1.65rem, 5.5vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--ink-cafe, #1c1917);
+}
+
+.atlas-meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-barro, #61584f);
+}
+
+.atlas-inkbar {
+  margin-top: 0.9rem;
+  height: 10px;
+  background: #e4ddd0;
+}
+
+.atlas-inkbar > span {
+  display: block;
+  height: 100%;
+  background: var(--atlas-ink, #e69f00);
+}
+
+.atlas-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-cafe, #1c1917);
+}
+
+.atlas-stats span:last-child {
+  color: var(--ink-barro, #61584f);
+  font-weight: 600;
+}
+
+.atlas-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.atlas-link {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-cafe, #1c1917);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* —— Cartel de entrada —— */
+.atlas-gate {
+  position: relative;
+  min-height: calc(100svh - 2.75rem);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #1a1714;
+  color: #faf6ef;
+  overflow: hidden;
+}
+
+.atlas-gate__field {
+  position: relative;
+  min-height: 52svh;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 70% 30%,
+      rgba(217, 78, 40, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 20% 80%,
+      rgba(13, 110, 122, 0.28),
+      transparent 50%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(250, 246, 239, 0.04) 31px,
+      rgba(250, 246, 239, 0.04) 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 31px,
+      rgba(250, 246, 239, 0.04) 31px,
+      rgba(250, 246, 239, 0.04) 32px
+    ),
+    #1a1714;
+}
+
+.atlas-gate__beam {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 2px;
+  height: 48%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 246, 239, 0.55),
+    rgba(230, 159, 0, 0.15),
+    transparent
+  );
+}
+
+.atlas-gate__mark {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 2px solid rgba(250, 246, 239, 0.85);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.atlas-gate__mark span {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--brand-cayena, #d94e28);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(217, 78, 40, 0.8);
+}
+
+.atlas-gate__coords {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 239, 0.45);
+}
+
+.atlas-gate__panel {
+  background: var(--bg-arena, #faf6ef);
+  color: var(--ink-cafe, #1c1917);
+  padding: 1.5rem 1.25rem 2rem;
+  border-top: 6px solid var(--brand-cayena, #d94e28);
+}
+
+.atlas-gate__brand {
+  margin: 0;
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.atlas-gate__lead {
+  margin: 0.75rem 0 0;
+  max-width: 28rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink-barro, #61584f);
+}
+
+.atlas-gate__lead strong {
+  color: var(--ink-cafe, #1c1917);
+}
+
+.atlas-gate__start {
+  margin-top: 1.25rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.atlas-chapters {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border-piedra, #e6ddd0);
+}
+
+.atlas-chapters li {
+  border-bottom: 1px solid var(--border-piedra, #e6ddd0);
+}
+
+.atlas-chapters button {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.9rem 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.atlas-chapters button:hover .atlas-chapters__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.atlas-chapters__num {
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--brand-cayena, #d94e28);
+}
+
+.atlas-chapters__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.atlas-chapters__copy {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-barro, #61584f);
+  line-height: 1.35;
+}
+
+/* Mission tipográfica mínima */
+.atlas-mission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+  padding: 0.4rem 1rem;
+  background: var(--bg-arena, #faf6ef);
+  border-bottom: 1px solid var(--border-piedra, #e6ddd0);
+  font-size: 0.75rem;
+}
+
+.atlas-mission__ch {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-cayena, #d94e28);
+}
+
+.atlas-mission__now {
+  flex: 1;
+  min-width: 12rem;
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-cafe, #1c1917);
+}
+
+.atlas-mission__go {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--ink-cafe, #1c1917);
+  cursor: pointer;
+}
+
+/* Detalle campaña a sangre */
+.atlas-detail {
+  min-height: calc(100svh - var(--atlas-chrome, 2.75rem));
+  background: var(--bg-arena, #faf6ef);
+}
+
+.atlas-detail__hero {
+  position: relative;
+  height: 34svh;
+  min-height: 11rem;
+  max-height: 18rem;
+  background: #2a2420 center/cover no-repeat;
+}
+
+.atlas-detail__hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--bg-arena, #faf6ef) 0%,
+    transparent 45%
+  );
+}
+
+.atlas-detail__body {
+  position: relative;
+  margin-top: -2.5rem;
+  padding: 0 1.15rem 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .atlas-sheet {
+    left: auto;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(26rem, 38vw);
+    max-height: none;
+    border-top: none;
+    border-left: 6px solid var(--atlas-ink, var(--state-recaudando, #e69f00));
+    box-shadow: -12px 0 40px rgba(28, 25, 23, 0.16);
+  }
+
+  .atlas-sheet__grab {
+    display: none;
+  }
+
+  .atlas-edge--br {
+    bottom: 1rem;
+    right: calc(min(26rem, 38vw) + 0.85rem);
+  }
+}

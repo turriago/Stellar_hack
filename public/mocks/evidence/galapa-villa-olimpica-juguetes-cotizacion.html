@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cotización COT-2025-084 · DEMO Farol</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8e4dc;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1a1a1a;
+      padding: 24px 12px 48px;
+    }
+    .sheet {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #cfc8bc;
+      padding: 28px 32px 36px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+    .watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .watermark span {
+      transform: rotate(-28deg);
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: rgba(217, 78, 40, .1);
+      border: 4px solid rgba(217, 78, 40, .18);
+      padding: 12px 28px;
+    }
+    .content { position: relative; z-index: 1; }
+    .banner {
+      background: #fff4e8;
+      border: 1px solid #f0c9a8;
+      color: #8a3b16;
+      font-size: 12px;
+      padding: 8px 10px;
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid #1c1917;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -.02em;
+    }
+    .brand p { margin: 4px 0 0; font-size: 12px; color: #444; line-height: 1.4; }
+    .doc-meta { text-align: right; font-size: 12px; line-height: 1.5; }
+    .doc-meta strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .box {
+      border: 1px solid #ddd;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      background: #fafafa;
+    }
+    .box h2 {
+      margin: 0 0 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #666;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    th, td {
+      border: 1px solid #d7d0c6;
+      padding: 8px 7px;
+      vertical-align: top;
+    }
+    th {
+      background: #f3eee6;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.center, th.center { text-align: center; }
+    .totals {
+      width: 280px;
+      margin-left: auto;
+      font-size: 12px;
+    }
+    .totals div {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #ece7df;
+    }
+    .totals .grand {
+      font-weight: 700;
+      font-size: 14px;
+      border-bottom: none;
+      border-top: 2px solid #1c1917;
+      margin-top: 4px;
+      padding-top: 8px;
+    }
+    .conds {
+      margin-top: 18px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #333;
+    }
+    .conds h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    footer {
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1px dashed #ccc;
+      font-size: 11px;
+      color: #666;
+      line-height: 1.4;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <div class="watermark" aria-hidden="true"><span>DEMO</span></div>
+    <div class="content">
+      <div class="banner">
+        Documento de demostración Farol (hackathon). <strong>Sin valor fiscal</strong>.
+        No es oferta real ni está validado por la DIAN.
+      </div>
+
+      <header>
+        <div class="brand">
+          <h1>Comercial El Farolito S.A.S.</h1>
+          <p>
+            NIT 901.458.230-4 · Responsable de IVA<br />
+            Cra. 44 # 72-18, Barranquilla, Atlántico<br />
+            Cel. 300 555 0184 · ventas@elfarolito-demo.co
+          </p>
+        </div>
+        <div class="doc-meta">
+          <strong>COTIZACIÓN</strong>
+          N° COT-2025-084<br />
+          Fecha: 10/12/2025<br />
+          Vigencia: hasta 25/12/2025
+        </div>
+      </header>
+
+      <div class="grid">
+        <div class="box">
+          <h2>Cliente</h2>
+          <strong>Fundación Farol Atlántico (demo)</strong><br />
+          NIT 900.111.222-3<br />
+          Contacto: Operaciones · Galapa<br />
+          Entrega: Villa Olímpica, Galapa (Atlántico)
+        </div>
+        <div class="box">
+          <h2>Referencia de campaña</h2>
+          <strong>60 juguetes para la novena</strong><br />
+          Zona: Villa Olímpica · Galapa<br />
+          Veeduría comunitaria: Doña Rosa<br />
+          Moneda: COP
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px" class="center">#</th>
+            <th>Descripción</th>
+            <th class="center" style="width:56px">Cant.</th>
+            <th class="center" style="width:48px">Und</th>
+            <th class="num" style="width:100px">Vlr. unitario</th>
+            <th class="num" style="width:110px">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center">1</td>
+            <td>Muñeca bebé con accesorios (línea económica novena)</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="num">$378.150</td>
+          </tr>
+          <tr>
+            <td class="center">2</td>
+            <td>Carro a control remoto / impulso surtido</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="num">$378.150</td>
+          </tr>
+          <tr>
+            <td class="center">3</td>
+            <td>Peluche mediano surtido</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="num">$378.150</td>
+          </tr>
+          <tr>
+            <td class="center">4</td>
+            <td>Set didáctico / bloques armables</td>
+            <td class="center">15</td>
+            <td class="center">Und</td>
+            <td class="num">$25.210</td>
+            <td class="num">$378.150</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <div><span>Subtotal</span><span>$1.512.600</span></div>
+        <div><span>IVA 19%</span><span>$287.394</span></div>
+        <div class="grand"><span>Total COP</span><span>$1.800.000*</span></div>
+      </div>
+      <p style="font-size:11px;color:#666;text-align:right;margin:6px 0 0">
+        * Redondeo comercial a meta de campaña ($30.000 c/u con impuestos).
+      </p>
+
+      <div class="conds">
+        <h3>Condiciones comerciales</h3>
+        <ul style="margin:0;padding-left:18px">
+          <li><strong>Anticipo 40% ($720.000)</strong> para separar el pedido en bodega (caja segura Farol · etapa 1).</li>
+          <li><strong>Saldo 60% ($1.080.000)</strong> contra entrega en Villa Olímpica con factura electrónica.</li>
+          <li>Despacho estimado: 3–5 días hábiles tras confirmar anticipo.</li>
+          <li>Flete Barranquilla → Galapa incluido en el total.</li>
+          <li>Esta cotización <strong>no es factura</strong> y no tiene valor fiscal ante la DIAN.</li>
+        </ul>
+      </div>
+
+      <footer>
+        Farol · demo hackathon Stellar · Comercial El Farolito S.A.S. es razón social ficticia.
+        NIT, correos y montos son de ejemplo para auditoría ciudadana en la app.
+      </footer>
+    </div>
+  </article>
+</body>
+</html>

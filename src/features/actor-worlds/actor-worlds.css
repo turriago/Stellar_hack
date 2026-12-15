@@ -20,11 +20,178 @@
 }
 
 .farol-gate__lead {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
   max-width: 38rem;
   color: var(--ink-barro, #61584f);
   font-size: 0.98rem;
   line-height: 1.45;
+}
+
+.farol-gate__lead strong {
+  color: var(--ink-cafe, #1c1917);
+}
+
+.farol-gate__story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 38rem;
+  margin: 0 0 1.25rem;
+  padding: 1.15rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--civic-radius, 4px);
+  background: var(--brand-cayena, #d94e28);
+  color: var(--surface-cal, #fffdf9);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: 0 2px 0 #8f2e16;
+  transition: filter 0.12s, transform 0.08s;
+}
+
+.farol-gate__story:hover {
+  filter: brightness(0.97);
+}
+
+.farol-gate__story:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 #8f2e16;
+}
+
+.farol-gate__story:focus-visible {
+  outline: 3px solid var(--civic-focus, #ffdd00);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--ink-cafe, #1c1917);
+}
+
+.farol-gate__story-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.farol-gate__story-title {
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.farol-gate__story-copy {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  opacity: 0.92;
+  max-width: 34rem;
+}
+
+.farol-gate__or {
+  margin: 0 0 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-barro, #61584f);
+}
+
+.farol-mission {
+  border-bottom: 1px solid var(--border-piedra, #e6ddd0);
+  background: var(--surface-cal, #fffdf9);
+}
+
+.farol-mission__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.55rem 1rem 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  border-left: 5px solid var(--brand-cayena, #d94e28);
+}
+
+.farol-mission__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+}
+
+.farol-mission__chapter {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brand-cayena, #d94e28);
+}
+
+.farol-mission__place {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-barro, #61584f);
+}
+
+.farol-mission__now {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink-cafe, #1c1917);
+}
+
+.farol-mission__cta {
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid transparent;
+  border-radius: var(--civic-radius, 4px);
+  background: var(--ink-cafe, #1c1917);
+  color: var(--surface-cal, #fffdf9);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #000;
+}
+
+.farol-mission__cta:hover {
+  filter: brightness(1.08);
+}
+
+.farol-mission__cta:focus-visible {
+  outline: 3px solid var(--civic-focus, #ffdd00);
+  outline-offset: 0;
+}
+
+.farol-mission-banner {
+  margin: 0.75rem auto 0;
+  max-width: 72rem;
+  padding: 0 1rem;
+}
+
+.farol-mission-banner__card {
+  border-left: 5px solid var(--brand-cayena, #d94e28);
+  border-radius: 0;
+  background: var(--surface-cal, #fffdf9);
+  border-top: 1px solid var(--border-piedra, #e6ddd0);
+  border-right: 1px solid var(--border-piedra, #e6ddd0);
+  border-bottom: 1px solid var(--border-piedra, #e6ddd0);
+  padding: 0.85rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-cafe, #1c1917);
+}
+
+.farol-mission-banner__card strong {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-barro, #61584f);
+  margin-bottom: 0.25rem;
 }
 
 .farol-gate__cards {
@@ -48,14 +215,14 @@
   width: 100%;
   min-height: 5.5rem;
   padding: 1rem 1.1rem;
-  border-radius: 14px;
-  border: 1px solid var(--border-piedra, #e6ddd0);
+  border-radius: var(--civic-radius, 4px);
+  border: 2px solid var(--border-piedra, #e6ddd0);
   background: var(--surface-cal, #fffdf9);
   text-align: left;
   cursor: pointer;
   font: inherit;
   color: inherit;
-  transition: border-color 0.15s, transform 0.12s;
+  transition: border-color 0.15s, background 0.12s;
 }
 
 .farol-gate__card:hover {
@@ -154,17 +321,17 @@
   color: var(--ink-cafe, #1c1917);
 }
 
+.farol-world__kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-barro, #61584f);
+}
+
 .farol-world__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid var(--border-piedra, #e6ddd0);
-  background: var(--surface-cal, #fffdf9);
-  position: sticky;
-  top: 2.75rem;
-  z-index: 40;
+  display: none;
 }
 
 .farol-world__bar-title {
@@ -265,6 +432,51 @@
   background: var(--state-verificado, #1a7f4b);
 }
 
+.farol-world__badge--labor {
+  background: var(--brand-cayena, #d94e28);
+}
+
+.farol-world__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.farol-world__field-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (max-width: 640px) {
+  .farol-world__field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.farol-world__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-barro, #61584f);
+}
+
+.farol-world__field input,
+.farol-world__field select {
+  min-height: 44px;
+  border: 1px solid var(--border-piedra, #e6ddd0);
+  border-radius: 10px;
+  background: var(--surface-cal, #fffdf9);
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-cafe, #1c1917);
+}
+
 .farol-world__panel {
   border: 1px solid var(--border-piedra, #e6ddd0);
   background: var(--surface-cal, #fffdf9);
@@ -321,19 +533,27 @@
 }
 
 .farol-world__btn {
-  min-height: 44px;
-  border: none;
-  border-radius: 10px;
-  padding: 0.7rem 0.9rem;
+  min-height: 48px;
+  border: 2px solid transparent;
+  border-radius: var(--civic-radius, 4px);
+  padding: 0.7rem 1rem;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 2px 0 #8f2e16;
+}
+
+.farol-world__btn:focus-visible {
+  outline: 3px solid var(--civic-focus, #ffdd00);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--ink-cafe, #1c1917);
 }
 
 .farol-world__btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .farol-world__btn--primary {
@@ -344,12 +564,14 @@
 .farol-world__btn--confirm {
   background: var(--state-verificado, #1a7f4b);
   color: #fff;
+  box-shadow: 0 2px 0 #0f4d2d;
 }
 
 .farol-world__btn--secondary {
-  background: transparent;
-  border: 1px solid var(--border-piedra, #e6ddd0);
+  background: var(--surface-cal, #fffdf9);
+  border-color: var(--ink-cafe, #1c1917);
   color: var(--ink-cafe, #1c1917);
+  box-shadow: 0 2px 0 #1c1917;
 }
 
 .farol-world__toast {

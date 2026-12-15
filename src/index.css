@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./shared/styles/tokens.css";
+@import "./shared/styles/civic.css";
+@import "./shared/styles/atlas.css";
 
 :root {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -46,6 +48,16 @@ a {
 
 button {
   font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--civic-focus, #ffdd00);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .leaflet-container {

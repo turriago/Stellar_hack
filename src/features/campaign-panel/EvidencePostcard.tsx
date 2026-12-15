@@ -17,7 +17,27 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
   const photo = allEvidence.find((e) => e.kind === 'foto')
   const doc = allEvidence.find((e) => e.kind === 'factura')
   const isVerified = campaign.status === 'verificado'
+  const inCaja = campaign.status === 'resguardo'
   const receiptUrl = photo?.url ?? doc?.url ?? '#'
+
+  const stamp =
+    isVerified
+      ? {
+          label: 'VERIFICADO',
+          border: 'border-[var(--state-verificado,#1a7f4b)] bg-[#E8F5EE] text-[var(--state-verificado,#1a7f4b)]',
+          color: '#1A7F4B',
+        }
+      : inCaja
+        ? {
+            label: 'EN CAJA',
+            border: 'border-[var(--state-resguardo,#0d6e7a)] bg-[#E3F2F4] text-[var(--state-resguardo,#0d6e7a)]',
+            color: '#0D6E7A',
+          }
+        : {
+            label: 'RECAUDANDO',
+            border: 'border-[var(--state-recaudando,#e69f00)] bg-[#FFF6E0] text-[#996600]',
+            color: '#E69F00',
+          }
 
   useEffect(() => {
     if (!stampRef.current || !isVerified) return
@@ -33,8 +53,8 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
   }, [isVerified, campaign.id])
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-3.5">
-      <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-xl bg-[#EFE7D8]">
+    <section className="relative overflow-hidden border-2 border-[var(--ink-cafe,#1c1917)] bg-[var(--surface-cal,#fffdf9)] p-3">
+      <div className="relative flex h-36 w-full items-center justify-center overflow-hidden bg-[#EFE7D8]">
         {photo ? (
           <img
             src={photo.url}
@@ -74,15 +94,11 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
 
       <div
         ref={stampRef}
-        className={`absolute bottom-3.5 right-3.5 flex h-[74px] w-[74px] -rotate-6 flex-col items-center justify-center rounded-full border-2 text-center ${
-          isVerified
-            ? 'border-[var(--state-verificado,#1a7f4b)] bg-[#E8F5EE] text-[var(--state-verificado,#1a7f4b)]'
-            : 'border-[var(--state-resguardo,#0d6e7a)] bg-[#E3F2F4] text-[var(--state-resguardo,#0d6e7a)]'
-        }`}
+        className={`absolute bottom-3.5 right-3.5 flex h-[74px] w-[74px] -rotate-6 flex-col items-center justify-center rounded-full border-2 text-center ${stamp.border}`}
       >
         <BadgeCheck className="h-3.5 w-3.5" />
         <span className="mt-0.5 text-[8px] font-extrabold tracking-wide">
-          {isVerified ? 'VERIFICADO' : 'EN CAJA'}
+          {stamp.label}
         </span>
         <span className="text-[9px] font-bold leading-tight">
           en {campaign.municipality}

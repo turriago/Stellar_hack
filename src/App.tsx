@@ -2,11 +2,14 @@ import { useMemo, useState } from 'react'
 import {
   CiudadanoWorld,
   FundacionWorld,
+  MissionBar,
   RoleGate,
   VeedorWorld,
 } from './features/actor-worlds'
-import { FarolLogo } from './features/map/FarolLogo'
-import { RotateCcw } from 'lucide-react'
+import {
+  HERO_CAMPAIGN_ID,
+  deriveDemoMission,
+} from './features/actor-worlds/demoMission'
 import { buildLedgerEvent } from './features/ledger/buildLedgerEvent'
 import { cloneCampaign } from './features/role-actions'
 import type { DonationPayload } from './features/donate-flow'
@@ -46,14 +49,14 @@ export default function App() {
   const [campaigns, setCampaigns] = useState<Campaign[]>(seedCampaigns)
   const [ledger, setLedger] = useState<LedgerEvent[]>([])
   const [phase, setPhase] = useState<Phase>('gate')
-  const [selectedId, setSelectedId] = useState<string>(
-    galapaCampaigns[0]?.id ?? '',
-  )
+  const [selectedId, setSelectedId] = useState<string>(HERO_CAMPAIGN_ID)
 
   const selected = useMemo(
     () => campaigns.find((c) => c.id === selectedId) ?? campaigns[0],
     [campaigns, selectedId],
   )
+
+  const mission = useMemo(() => deriveDemoMission(campaigns), [campaigns])
 
   function pushLedger(...events: LedgerEvent[]) {
     setLedger((prev) => [...events, ...prev])
@@ -64,10 +67,15 @@ export default function App() {
     setSelectedId(next.id)
   }
 
+  function enterRole(role: Role) {
+    setSelectedId(HERO_CAMPAIGN_ID)
+    setPhase(role)
+  }
+
   function resetDemo() {
     setCampaigns(seedCampaigns())
     setLedger([])
-    setSelectedId(galapaCampaigns[0]?.id ?? '')
+    setSelectedId(HERO_CAMPAIGN_ID)
     setPhase('gate')
   }
 
@@ -198,7 +206,6 @@ export default function App() {
       return
     }
 
-    // Evidencias nuevas sin cambio de estado (foto / factura en etapa 2).
     for (const ev of added) {
       const sealed = await submitMilestoneEvidence({
         campaignId: next.id,
@@ -233,74 +240,81 @@ export default function App() {
     )
   }
 
-  const storyActors: { id: Role; step: string; label: string; color: string }[] = [
-    { id: 'ciudadano', step: '1', label: 'Ciudadano · Aporta', color: 'var(--brand-cayena)' },
-    { id: 'fundacion', step: '2', label: 'Fundación · Opera', color: 'var(--state-resguardo)' },
-    { id: 'veedor', step: '3', label: 'Veedor · Confirma', color: 'var(--state-verificado)' },
-  ]
+  const roleLabel =
+    phase === 'ciudadano'
+      ? 'Ciudadano'
+      : phase === 'fundacion'
+        ? 'Fundación'
+        : phase === 'veedor'
+          ? 'Veedor'
+          : null
+
+  const inWorld = phase !== 'gate'
+
+  const chromeH = inWorld ? '5.5rem' : '2.75rem'
 
   return (
-    <div className="farol-app min-h-svh bg-[var(--bg-arena)] text-[var(--ink-cafe)]">
-      <header className="sticky top-0 z-[60] border-b border-[var(--border-piedra)] bg-[var(--surface-cal)]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          <button
-            type="button"
-            onClick={() => setPhase('gate')}
-            className="inline-flex min-h-[40px] items-center gap-2 text-left"
-            title="Volver al inicio de la historia"
+    <div
+      className="farol-app min-h-svh bg-[var(--bg-arena)] text-[var(--ink-cafe)]"
+      style={{ ['--atlas-chrome' as string]: chromeH }}
+    >
+      <div className="sticky top-0 z-[60] bg-[var(--bg-arena)]">
+        <div className="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--border-piedra)] px-4">
+          <span
+            className="truncate text-[11px] font-extrabold tracking-[0.14em] uppercase text-[var(--ink-cafe)]"
+            style={{ fontFamily: "'Bricolage Grotesque', Georgia, serif" }}
           >
-            <FarolLogo />
-          </button>
+            Farol
+            {roleLabel ? (
+              <span className="font-semibold tracking-normal text-[var(--ink-barro)]">
+                {' '}
+                / {roleLabel}
+              </span>
+            ) : null}
+          </span>
 
-          <nav
-            aria-label="Historia de 3 actos"
-            className="order-3 flex w-full flex-wrap items-center gap-1.5 pb-1 sm:order-2 sm:w-auto sm:pb-0"
-          >
-            {storyActors.map((actor) => {
-              const active = phase === actor.id
-              return (
-                <button
-                  key={actor.id}
-                  type="button"
-                  onClick={() => setPhase(actor.id)}
-                  className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition ${
-                    active
-                      ? 'border-[var(--ink-cafe)] bg-[var(--ink-cafe)] text-[var(--surface-cal)]'
-                      : 'border-[var(--border-piedra)] bg-[var(--bg-arena)] text-[var(--ink-barro)] hover:border-[var(--ink-cafe)] hover:text-[var(--ink-cafe)]'
-                  }`}
-                >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: actor.color }}
-                  />
-                  <span>
-                    {actor.step}. {actor.label}
-                  </span>
-                </button>
-              )
-            })}
-          </nav>
-
-          <button
-            type="button"
-            onClick={resetDemo}
-            className="order-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-piedra)] bg-[var(--bg-arena)] px-2.5 text-xs font-bold text-[var(--ink-cafe)] transition hover:border-[var(--ink-cafe)] sm:order-3"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Reiniciar</span>
-          </button>
+          <div className="flex shrink-0 items-center gap-3">
+            {inWorld ? (
+              <button
+                type="button"
+                onClick={() => setPhase('gate')}
+                className="atlas-link text-[12px]"
+              >
+                Actores
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={resetDemo}
+              className="atlas-link text-[12px]"
+            >
+              Reiniciar
+            </button>
+          </div>
         </div>
-      </header>
+
+        {inWorld && phase !== 'gate' ? (
+          <MissionBar
+            mission={mission}
+            currentRole={phase}
+            onGoToSuggested={enterRole}
+          />
+        ) : null}
+      </div>
 
       {phase === 'gate' ? (
-        <RoleGate campaigns={campaigns} onSelect={(role) => setPhase(role)} />
+        <RoleGate
+          onSelect={enterRole}
+          onStartStory={() => enterRole('ciudadano')}
+        />
       ) : null}
 
       {phase === 'ciudadano' ? (
         <CiudadanoWorld
           campaigns={campaigns}
-          selectedId={selected?.id ?? ''}
+          selectedId={selected?.id ?? HERO_CAMPAIGN_ID}
           ledger={ledger}
+          missionHint={mission.now}
           onSelectCampaign={(c) => setSelectedId(c.id)}
           onConfirmDonation={handleConfirmDonation}
           onChangeActor={() => setPhase('gate')}
@@ -310,12 +324,11 @@ export default function App() {
       {phase === 'fundacion' ? (
         <FundacionWorld
           campaigns={campaigns}
-          selectedId={selected?.id ?? ''}
           ledger={ledger}
-          onSelectCampaign={(c) => setSelectedId(c.id)}
+          focusCampaignId={HERO_CAMPAIGN_ID}
+          missionHint={mission.now}
           onUpdateCampaign={updateCampaign}
           onChangeActor={() => setPhase('gate')}
-          onGoToActor={(role) => setPhase(role)}
           onAfterStageChange={handleStageChange}
         />
       ) : null}
@@ -323,12 +336,11 @@ export default function App() {
       {phase === 'veedor' ? (
         <VeedorWorld
           campaigns={campaigns}
-          selectedId={selected?.id ?? ''}
           ledger={ledger}
-          onSelectCampaign={(c) => setSelectedId(c.id)}
+          missionHint={mission.now}
           onUpdateCampaign={updateCampaign}
           onChangeActor={() => setPhase('gate')}
-          onGoToActor={(role) => setPhase(role)}
+          onGoToFundacion={() => enterRole('fundacion')}
           onAfterStageChange={handleStageChange}
           onReportInconsistency={handleInconsistency}
         />

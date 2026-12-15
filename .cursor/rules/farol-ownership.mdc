@@ -18,6 +18,7 @@ alwaysApply: true
 ## Reglas de oro
 
 - En ramas `feat/*`: NUNCA editar fuera de tu carpeta; NUNCA tocar `src/shared/**`, `package.json`, `src/App.tsx`
+- **No `.pen` / pen.dev:** no crear ni editar diseños Pencil; UI solo en `src/`
 - No trabajar dos tools a la vez en la misma rama (`dev` incluido)
 - Antes de codear: `git pull` y confirma que estás en tu `feat/...`
 - Antes de commit: `pnpm tsc --noEmit`

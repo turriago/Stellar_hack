@@ -8,4 +8,8 @@
   --state-recaudando: #e69f00;
   --state-resguardo: #0d6e7a;
   --state-verificado: #1a7f4b;
+
+  /* Cívico / servicio público (GOV.UK-like focus) */
+  --civic-focus: #ffdd00;
+  --civic-radius: 4px;
 }

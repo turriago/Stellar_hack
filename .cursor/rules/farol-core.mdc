@@ -15,9 +15,9 @@ App cívica móvil-first: entregas de fundaciones en el Atlántico (Colombia) en
 
 ## UI obligatoria
 
-- Tokens: `src/shared/styles/tokens.css` (fondo `#FAF6EF`, CTA `#D94E28`)
+- Fuente de verdad visual: código React + `src/shared/styles/tokens.css` (fondo `#FAF6EF`, CTA `#D94E28`)
 - Fuentes: Bricolage Grotesque + Plus Jakarta Sans (`tabular-nums`)
-- Diseño `.pen`: solo Antigravity en `design/farol-ui.pen`
+- **No usar `.pen` / pen.dev / Pencil:** no hay archivo de diseño; no crear ni editar `.pen`. UI solo en `src/`
 - Prohibido: dark mode, neon Web3, sidebar dashboard
 - Público: español ciudadano (`Cuenta de aporte`, `Caja segura por etapas`). Nunca Wallet/Escrow/Blockchain/Hash/IPFS/Soroban/Gas en UI
 - Menores (Ley 1581): sin rostros identificables de niños en evidencias

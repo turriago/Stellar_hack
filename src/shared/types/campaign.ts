@@ -2,6 +2,9 @@ export type Role = 'ciudadano' | 'fundacion' | 'veedor'
 
 export type CampaignStatus = 'recaudando' | 'resguardo' | 'verificado'
 
+/** campaña = entrega activa; labor = zona nueva marcada por la fundación. */
+export type CampaignKind = 'campaña' | 'labor'
+
 export type EvidenceKind = 'foto' | 'factura'
 
 export interface Evidence {
@@ -30,6 +33,8 @@ export interface Campaign {
   goalCop: number
   raisedCop: number
   status: CampaignStatus
+  /** Por defecto 'campaña'. 'labor' = aviso de zona nueva en el mapa. */
+  kind?: CampaignKind
   /** Líder comunitario que valida la entrega (ej. Doña Rosa). */
   veedorName?: string
   milestones: Milestone[]
