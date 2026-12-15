@@ -1,5 +1,6 @@
-import React from 'react'
-import { ExternalLink, FileText } from 'lucide-react'
+import React, { useEffect, useRef } from 'react'
+import { annotate } from 'rough-notation'
+import { BadgeCheck, ExternalLink, FileText } from 'lucide-react'
 import type { Campaign } from '../../shared/types/campaign'
 
 export interface EvidencePostcardProps {
@@ -11,15 +12,29 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
   campaign,
   onInspectReceipt,
 }) => {
+  const stampRef = useRef<HTMLDivElement | null>(null)
   const allEvidence = campaign.milestones.flatMap((m) => m.evidence)
   const photo = allEvidence.find((e) => e.kind === 'foto')
   const doc = allEvidence.find((e) => e.kind === 'factura')
   const isVerified = campaign.status === 'verificado'
   const receiptUrl = photo?.url ?? doc?.url ?? '#'
 
+  useEffect(() => {
+    if (!stampRef.current || !isVerified) return
+    const annotation = annotate(stampRef.current, {
+      type: 'circle',
+      color: '#1A7F4B',
+      strokeWidth: 1.8,
+      padding: 4,
+      animationDuration: 600,
+    })
+    annotation.show()
+    return () => annotation.remove()
+  }, [isVerified, campaign.id])
+
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-[var(--surface-cal,#fffdf9)] p-3 shadow-[0_8px_22px_rgba(28,25,23,0.08)]">
-      <div className="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-[#EFE7D8]">
+    <section className="relative overflow-hidden rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-3.5">
+      <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-xl bg-[#EFE7D8]">
         {photo ? (
           <img
             src={photo.url}
@@ -29,27 +44,27 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
               e.currentTarget.style.display = 'none'
             }}
           />
-        ) : (
-          <div className="flex flex-col items-center gap-1 text-[var(--ink-barro,#61584f)]">
-            <FileText className="h-6 w-6 text-[var(--state-resguardo,#0d6e7a)]" />
-            <span className="text-xs font-semibold">
-              {doc?.label ?? 'Evidencia comunitaria'}
-            </span>
-          </div>
-        )}
+        ) : null}
+        <div className="flex flex-col items-center gap-1 text-[var(--ink-barro,#61584f)]">
+          <FileText className="h-6 w-6 text-[var(--state-resguardo,#0d6e7a)]" />
+          <span className="text-xs font-semibold">
+            {doc?.label ?? 'Evidencia comunitaria'}
+          </span>
+        </div>
       </div>
 
-      <div className="mt-2.5 pr-20">
+      <div className="mt-3 pr-24">
         <p className="text-xs font-bold text-[var(--ink-cafe,#1c1917)]">
-          {doc?.label ?? `Juguetería local, ${campaign.municipality}`}
+          {doc?.label ?? 'Lote #1 · Juguetería local'}
         </p>
         <p className="mt-0.5 text-[11px] text-[var(--ink-barro,#61584f)]">
-          {campaign.itemCurrent} {campaign.itemLabel} en {campaign.neighborhood}
+          {campaign.itemCurrent} {campaign.itemLabel} registrados ·{' '}
+          {campaign.neighborhood}
         </p>
         <button
           type="button"
           onClick={() => onInspectReceipt?.(receiptUrl)}
-          className="mt-1.5 inline-flex min-h-9 items-center gap-1 text-[11px] font-bold text-[var(--state-resguardo,#0d6e7a)] hover:underline"
+          className="mt-2 inline-flex min-h-[36px] items-center gap-1 text-[11px] font-bold text-[var(--state-resguardo,#0d6e7a)] hover:underline"
         >
           <span>Comprobar recibo público</span>
           <ExternalLink className="h-3 w-3" />
@@ -57,17 +72,19 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
       </div>
 
       <div
-        className={`absolute bottom-3 right-3 flex h-[68px] w-[68px] -rotate-6 flex-col items-center justify-center rounded-full border-[1.5px] text-center ${
+        ref={stampRef}
+        className={`absolute bottom-3.5 right-3.5 flex h-[74px] w-[74px] -rotate-6 flex-col items-center justify-center rounded-full border-2 text-center ${
           isVerified
-            ? 'border-[var(--state-verificado,#1a7f4b)] bg-[#F2FAF5] text-[var(--state-verificado,#1a7f4b)]'
-            : 'border-[var(--state-resguardo,#0d6e7a)] bg-[#EDF6F7] text-[var(--state-resguardo,#0d6e7a)]'
+            ? 'border-[var(--state-verificado,#1a7f4b)] bg-[#E8F5EE] text-[var(--state-verificado,#1a7f4b)]'
+            : 'border-[var(--state-resguardo,#0d6e7a)] bg-[#E3F2F4] text-[var(--state-resguardo,#0d6e7a)]'
         }`}
       >
-        <span className="text-[8px] font-extrabold tracking-wide">
+        <BadgeCheck className="h-3.5 w-3.5" />
+        <span className="mt-0.5 text-[8px] font-extrabold tracking-wide">
           {isVerified ? 'VERIFICADO' : 'EN CAJA'}
         </span>
-        <span className="text-[8px] font-bold leading-tight">
-          {campaign.municipality}
+        <span className="text-[9px] font-bold leading-tight">
+          en {campaign.municipality}
         </span>
       </div>
     </section>

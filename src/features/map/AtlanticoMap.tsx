@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { ArrowRight } from 'lucide-react'
+import { annotate } from 'rough-notation'
+import { ArrowRight, MapPin } from 'lucide-react'
 import type { Campaign, CampaignStatus } from '../../shared/types/campaign'
 import { galapaCampaigns } from '../../shared/mocks/galapa'
 import { FarolLogo } from './FarolLogo'
@@ -100,6 +101,7 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
   const mapInstanceRef = useRef<L.Map | null>(null)
   const markersLayerRef = useRef<L.LayerGroup | null>(null)
+  const titleHighlightRef = useRef<HTMLSpanElement | null>(null)
 
   const [statusFilter, setStatusFilter] = useState<'all' | CampaignStatus>('all')
   const [internalSelectedId, setInternalSelectedId] = useState<string>(
@@ -177,6 +179,19 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
     }
   }, [filteredCampaigns, selectedCampaign?.id, onSelectCampaign])
 
+  useEffect(() => {
+    if (!titleHighlightRef.current) return
+    const annotation = annotate(titleHighlightRef.current, {
+      type: 'underline',
+      color: '#D94E28',
+      strokeWidth: 2.5,
+      padding: 2,
+      animationDuration: 550,
+    })
+    annotation.show()
+    return () => annotation.remove()
+  }, [selectedCampaign?.id])
+
   const selectedPct = selectedCampaign
     ? Math.min(
         100,
@@ -192,20 +207,21 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
 
   return (
     <div
-      className="relative flex h-full min-h-[100dvh] w-full flex-col overflow-hidden bg-[var(--bg-arena,#faf6ef)] text-[var(--ink-cafe,#1c1917)]"
+      className="flex w-full flex-col bg-[var(--bg-arena,#faf6ef)] text-[var(--ink-cafe,#1c1917)]"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
-      <header className="relative z-20 border-b border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 pb-2.5 pt-3.5">
+      <header className="border-b border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <FarolLogo />
-          <span className="text-[10px] font-bold tracking-[0.12em] text-[var(--ink-barro,#61584f)]">
-            ATLÁNTICO · {filteredCampaigns.length} ZONAS
-          </span>
+          <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[var(--ink-barro,#61584f)]">
+            <MapPin className="h-3.5 w-3.5 text-[var(--brand-cayena,#d94e28)]" />
+            <span>ATLÁNTICO · {filteredCampaigns.length} ZONAS</span>
+          </div>
         </div>
 
         <nav
           aria-label="Filtrar campañas por estado"
-          className="mx-auto flex max-w-5xl items-center justify-between gap-2 overflow-x-auto border-t border-[var(--border-piedra,#e6ddd0)] px-4"
+          className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto border-t border-[var(--border-piedra,#e6ddd0)] px-4 sm:px-6"
         >
           {(
             [
@@ -240,17 +256,19 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
         </nav>
       </header>
 
-      <div className="relative flex-1">
-        <div
-          ref={mapContainerRef}
-          className="absolute inset-0 z-0"
-          style={{ filter: 'sepia(0.14) saturate(0.9) brightness(1.01)' }}
-        />
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_460px]">
+        <div className="relative h-[48svh] min-h-[300px] w-full border-b border-[var(--border-piedra,#e6ddd0)] lg:h-[calc(100svh-12rem)] lg:min-h-[540px] lg:border-b-0 lg:border-r">
+          <div
+            ref={mapContainerRef}
+            className="absolute inset-0 z-0"
+            style={{ filter: 'sepia(0.14) saturate(0.9) brightness(1.01)' }}
+          />
+        </div>
 
-        {selectedCampaign && (
-          <aside className="pointer-events-none absolute inset-x-0 bottom-0 z-10 md:inset-x-auto md:bottom-6 md:left-6 md:w-[400px]">
-            <div className="pointer-events-auto flex flex-col gap-3 rounded-t-[22px] border-t border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-5 pb-6 pt-5 md:rounded-[20px] md:border">
-              <div className="flex items-center justify-between gap-2">
+        <aside className="flex flex-col justify-between bg-[var(--surface-cal,#fffdf9)] p-5 sm:p-6">
+          {selectedCampaign && (
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-piedra,#e6ddd0)] pb-3">
                 <span
                   className="text-[11px] font-extrabold tracking-[0.06em]"
                   style={{ color: selectedMeta.tagColor }}
@@ -264,18 +282,19 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
 
               <div>
                 <h2
-                  className="text-[26px] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--ink-cafe,#1c1917)]"
+                  className="text-[26px] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--ink-cafe,#1c1917)] sm:text-[30px]"
                   style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
                 >
-                  {selectedCampaign.title}
+                  <span ref={titleHighlightRef}>{selectedCampaign.title}</span>
                 </h2>
-                <p className="mt-1 text-[13px] text-[var(--ink-barro,#61584f)]">
-                  Caja segura por etapas · Entrega verificada en territorio
+                <p className="mt-2 text-[13px] leading-relaxed text-[var(--ink-barro,#61584f)]">
+                  Caja segura por etapas · Entrega verificada en territorio con
+                  foto y factura pública.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <div className="h-2 w-full overflow-hidden rounded-full bg-[#EDE6DA]">
+              <div className="flex flex-col gap-2">
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EDE6DA]">
                   <div
                     className="h-full rounded-full transition-all"
                     style={{
@@ -285,7 +304,7 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
                   />
                 </div>
                 <div
-                  className="flex items-center justify-between text-[13px]"
+                  className="flex flex-wrap items-center justify-between gap-2 text-[13px]"
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
                   <span className="font-bold text-[var(--ink-cafe,#1c1917)]">
@@ -308,8 +327,49 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
-          </aside>
-        )}
+          )}
+
+          <div className="mt-6 border-t border-[var(--border-piedra,#e6ddd0)] pt-4">
+            <p className="text-[10px] font-bold tracking-[0.1em] text-[var(--ink-barro,#61584f)]">
+              ÍNDICE DE ZONAS EN ATLÁNTICO
+            </p>
+            <ul className="mt-2 divide-y divide-[var(--border-piedra,#e6ddd0)]">
+              {filteredCampaigns.map((c) => {
+                const active = selectedCampaign?.id === c.id
+                const meta = STATUS_META[c.status]
+                return (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInternalSelectedId(c.id)
+                        onSelectCampaign?.(c)
+                      }}
+                      className={`flex min-h-[44px] w-full items-center justify-between gap-2 py-2.5 text-left transition ${
+                        active
+                          ? 'font-bold text-[var(--ink-cafe,#1c1917)]'
+                          : 'text-[var(--ink-barro,#61584f)] hover:text-[var(--ink-cafe,#1c1917)]'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 text-xs">
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: meta.color }}
+                        />
+                        <span>
+                          {c.municipality} · {c.title}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-[11px] font-semibold">
+                        {c.itemCurrent}/{c.itemTarget}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </aside>
       </div>
     </div>
   )

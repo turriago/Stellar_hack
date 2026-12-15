@@ -72,7 +72,7 @@ export function CiudadanoWorld({
           }}
         />
       ) : (
-        <div className="mx-auto flex w-full max-w-md flex-col gap-3 pb-6">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 pb-8">
           <CampaignPanel
             campaign={selected}
             onBack={() => setView('map')}

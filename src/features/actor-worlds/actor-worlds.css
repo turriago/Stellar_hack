@@ -4,7 +4,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 1.5rem 1.1rem 2.5rem;
-  max-width: 28rem;
+  max-width: 64rem;
   margin: 0 auto;
   text-align: left;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -13,7 +13,7 @@
 
 .farol-gate__brand {
   font-family: "Bricolage Grotesque", Georgia, serif;
-  font-size: 2rem;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin: 0 0 0.35rem;
@@ -21,15 +21,23 @@
 
 .farol-gate__lead {
   margin: 0 0 1.5rem;
+  max-width: 38rem;
   color: var(--ink-barro, #61584f);
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   line-height: 1.45;
 }
 
 .farol-gate__cards {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .farol-gate__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
 }
 
 .farol-gate__card {
