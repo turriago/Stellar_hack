@@ -6,9 +6,6 @@ export interface CampaignTimelineProps {
   campaign: Campaign
 }
 
-const formatCop = (value: number): string =>
-  `$${value.toLocaleString('es-CO')}`
-
 export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
   campaign,
 }) => {
@@ -25,16 +22,16 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
       done: goalReached || campaign.status !== 'recaudando',
     },
     {
-      id: m1?.id ?? 'cotizacion',
-      label: `${m1?.label ?? 'Cotización'} ${m1?.percent ?? 40}%`,
-      sub: formatCop(Math.round(campaign.goalCop * ((m1?.percent ?? 40) / 100))),
+      id: m1?.id ?? 'etapa-1',
+      label: `Etapa 1 · ${m1?.percent ?? 40}%`,
+      sub: m1?.label ?? 'Cotización',
       color: '#0D6E7A',
       done: Boolean(m1?.completed),
     },
     {
-      id: m2?.id ?? 'entrega',
-      label: `Entrega con foto ${m2?.percent ?? 60}%`,
-      sub: formatCop(Math.round(campaign.goalCop * ((m2?.percent ?? 60) / 100))),
+      id: m2?.id ?? 'etapa-2',
+      label: `Etapa 2 · ${m2?.percent ?? 60}%`,
+      sub: m2?.completed ? 'Verificado' : (m2?.label ?? 'Entrega con foto'),
       color: '#E69F00',
       done: Boolean(m2?.completed),
     },
@@ -44,13 +41,13 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
   const linePct = completedCount >= 3 ? 100 : completedCount === 2 ? 50 : 0
 
   return (
-    <section className="rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-4">
-      <h3 className="text-xs font-bold text-[var(--ink-barro,#61584f)]">
-        Ruta de la entrega
+    <section className="border-b border-[var(--border-piedra,#e6ddd0)] pb-3.5">
+      <h3 className="text-[10px] font-bold tracking-[0.08em] text-[var(--ink-barro,#61584f)]">
+        CAJA SEGURA POR ETAPAS
       </h3>
 
       <div className="relative mt-3">
-        <div className="absolute left-6 right-6 top-2.5 h-[3px] rounded-full bg-[#EDE6DA]">
+        <div className="absolute left-4 right-4 top-2.5 h-[3px] rounded-full bg-[#EDE6DA]">
           <div
             className="h-full rounded-full bg-[var(--state-verificado,#1a7f4b)] transition-all"
             style={{ width: `${linePct}%` }}
@@ -81,10 +78,7 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
               <span className="mt-1.5 text-[11px] font-bold leading-tight text-[var(--ink-cafe,#1c1917)]">
                 {st.label}
               </span>
-              <span
-                className="text-[10px] font-medium text-[var(--ink-barro,#61584f)]"
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-              >
+              <span className="text-[10px] font-medium text-[var(--ink-barro,#61584f)]">
                 {st.sub}
               </span>
             </div>
