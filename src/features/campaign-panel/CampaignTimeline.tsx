@@ -19,24 +19,24 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
   const stations = [
     {
       id: 'meta',
-      label: 'Meta reunida',
+      label: 'Meta',
       sub: `${campaign.itemTarget} ${campaign.itemLabel}`,
       color: '#1A7F4B',
       done: goalReached || campaign.status !== 'recaudando',
     },
     {
       id: m1?.id ?? 'cotizacion',
-      label: 'Etapa 1: Cotización (40%)',
+      label: `${m1?.label ?? 'Cotización'} ${m1?.percent ?? 40}%`,
       sub: formatCop(Math.round(campaign.goalCop * ((m1?.percent ?? 40) / 100))),
       color: '#0D6E7A',
-      done: Boolean(m1?.completed) || campaign.status === 'resguardo' || campaign.status === 'verificado',
+      done: Boolean(m1?.completed),
     },
     {
       id: m2?.id ?? 'entrega',
-      label: 'Etapa 2: Entrega foto y factura (60%)',
+      label: `Entrega ${m2?.percent ?? 60}%`,
       sub: formatCop(Math.round(campaign.goalCop * ((m2?.percent ?? 60) / 100))),
-      color: '#1A7F4B',
-      done: Boolean(m2?.completed) || campaign.status === 'verificado',
+      color: '#E69F00',
+      done: Boolean(m2?.completed),
     },
   ]
 
@@ -44,13 +44,13 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
   const linePct = completedCount >= 3 ? 100 : completedCount === 2 ? 50 : 0
 
   return (
-    <section className="rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-4">
+    <section className="border-t border-[var(--border-piedra,#e6ddd0)] pt-4">
       <h3 className="text-xs font-bold text-[var(--ink-barro,#61584f)]">
-        Ruta de la entrega · Caja segura por etapas
+        Ruta de entrega
       </h3>
 
       <div className="relative mt-3">
-        <div className="absolute left-6 right-6 top-2.5 h-[3px] rounded-full bg-[#EDE6DA]">
+        <div className="absolute left-6 right-6 top-2.5 h-[2px] rounded-full bg-[var(--border-piedra,#e6ddd0)]">
           <div
             className="h-full rounded-full bg-[var(--state-verificado,#1a7f4b)] transition-all"
             style={{ width: `${linePct}%` }}
@@ -73,7 +73,7 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
                 className="flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors"
                 style={{
                   borderColor: st.color,
-                  backgroundColor: st.done ? st.color : '#FFFDF9',
+                  backgroundColor: st.done ? st.color : '#FAF6EF',
                 }}
               >
                 {st.done && <Check className="h-3 w-3 text-[#FFFDF9]" />}
@@ -82,7 +82,7 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
                 {st.label}
               </span>
               <span
-                className="text-[10px] font-medium text-[var(--ink-barro,#61584f)]"
+                className="text-[11px] font-medium text-[var(--ink-barro,#61584f)]"
                 style={{ fontVariantNumeric: 'tabular-nums' }}
               >
                 {st.sub}

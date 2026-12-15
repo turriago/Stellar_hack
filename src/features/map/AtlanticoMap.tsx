@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { ArrowRight, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import type { Campaign, CampaignStatus } from '../../shared/types/campaign'
 import { galapaCampaigns } from '../../shared/mocks/galapa'
 import { FarolLogo } from './FarolLogo'
@@ -203,12 +203,12 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
       />
 
       <header className="pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto flex max-w-6xl flex-col gap-2 sm:inset-x-4 sm:top-4">
-        <div className="pointer-events-auto flex w-full flex-col gap-2 rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-3 py-2.5 shadow-[0_8px_20px_rgba(28,25,23,0.08)] sm:px-4">
+        <div className="pointer-events-auto flex w-full flex-col gap-2 rounded-2xl bg-[var(--surface-cal,#fffdf9)] px-3.5 py-2.5 shadow-[0_8px_24px_rgba(28,25,23,0.09)] sm:px-4">
           <div className="flex items-center justify-between gap-2">
             <FarolLogo />
-            <div className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-piedra,#e6ddd0)] bg-[var(--bg-arena,#faf6ef)] px-3 text-xs font-semibold text-[var(--ink-barro,#61584f)]">
+            <div className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[var(--ink-barro,#61584f)]">
               <MapPin className="h-3.5 w-3.5 text-[var(--brand-cayena,#d94e28)]" />
-              <span>Atlántico · {filteredCampaigns.length}</span>
+              <span>Atlántico, {filteredCampaigns.length} zonas</span>
             </div>
           </div>
 
@@ -227,7 +227,7 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
                   key={chip.id}
                   type="button"
                   onClick={() => setStatusFilter(chip.id)}
-                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
+                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
                     active
                       ? 'border-[#1C1917] bg-[#1C1917] text-[#FFFDF9]'
                       : 'border-[var(--border-piedra,#e6ddd0)] bg-[var(--bg-arena,#faf6ef)] text-[var(--ink-barro,#61584f)] hover:border-[#CBBFA9]'
@@ -250,36 +250,29 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
 
       {selectedCampaign && (
         <aside className="pointer-events-none absolute inset-x-4 bottom-4 z-10 md:inset-x-auto md:bottom-6 md:left-6 md:w-[390px]">
-          <div className="pointer-events-auto flex flex-col gap-3 rounded-[20px] border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-5 shadow-[0_12px_28px_rgba(28,25,23,0.12)]">
-            <div className="flex items-center justify-between gap-2">
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"
-                style={{
-                  backgroundColor: selectedMeta.pillBg,
-                  color: selectedMeta.pillText,
-                }}
-              >
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: selectedMeta.color }}
-                />
-                {selectedMeta.label} · {selectedPct}%
-              </span>
-              <span className="text-xs font-medium text-[var(--ink-barro,#61584f)]">
-                {selectedCampaign.municipality}, Atlántico
-              </span>
-            </div>
-
+          <div className="pointer-events-auto flex flex-col gap-3 rounded-2xl bg-[var(--surface-cal,#fffdf9)] p-5 shadow-[0_14px_32px_rgba(28,25,23,0.14)]">
             <div>
               <h2
-                className="text-[22px] font-bold leading-tight text-[var(--ink-cafe,#1c1917)]"
+                className="text-2xl font-bold leading-tight tracking-[-0.025em] text-[var(--ink-cafe,#1c1917)]"
                 style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
               >
                 {selectedCampaign.title}
               </h2>
-              <p className="mt-1 text-[13px] text-[var(--ink-barro,#61584f)]">
-                Entrega comunitaria · Barrio {selectedCampaign.neighborhood}
-              </p>
+              <div className="mt-1.5 flex items-center justify-between gap-2 text-xs">
+                <span
+                  className="inline-flex items-center gap-1.5 font-bold"
+                  style={{ color: selectedMeta.pillText }}
+                >
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: selectedMeta.color }}
+                  />
+                  {selectedMeta.label} ({selectedPct}%)
+                </span>
+                <span className="font-medium text-[var(--ink-barro,#61584f)]">
+                  {selectedCampaign.municipality}, {selectedCampaign.neighborhood}
+                </span>
+              </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -310,10 +303,9 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
             <button
               type="button"
               onClick={() => onOpenCampaign?.(selectedCampaign)}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-cayena,#d94e28)] px-4 py-3.5 text-[15px] font-bold text-[var(--surface-cal,#fffdf9)] transition hover:brightness-95 active:scale-[0.99]"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-[var(--brand-cayena,#d94e28)] px-4 py-3.5 text-[15px] font-bold text-[var(--surface-cal,#fffdf9)] transition hover:brightness-95 active:scale-[0.99]"
             >
-              <span>Ver campaña y aportar</span>
-              <ArrowRight className="h-4 w-4" />
+              Ver campaña y aportar
             </button>
           </div>
         </aside>

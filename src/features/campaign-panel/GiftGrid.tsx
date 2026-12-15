@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { Gift } from 'lucide-react'
 
 export interface GiftGridProps {
   current: number
@@ -19,16 +18,16 @@ export const GiftGrid: React.FC<GiftGridProps> = ({
   const remaining = Math.max(0, target - current)
 
   return (
-    <section className="rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-4">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-bold text-[var(--ink-cafe,#1c1917)]">
-          {target} {itemLabel} en camino
+    <section className="border-t border-[var(--border-piedra,#e6ddd0)] pt-4">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="text-xs font-bold text-[var(--ink-barro,#61584f)]">
+          Mapa de {target} {itemLabel}
         </h3>
         <span
-          className="text-[11px] font-semibold text-[var(--ink-barro,#61584f)]"
+          className="text-xs font-semibold text-[var(--ink-cafe,#1c1917)]"
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
-          {current} encendidos · {remaining} por cubrir
+          {current} cubiertos, {remaining} disponibles
         </span>
       </div>
 
@@ -41,28 +40,27 @@ export const GiftGrid: React.FC<GiftGridProps> = ({
               key={idx}
               type="button"
               onClick={() => setSelectedIndex(isSelected ? null : idx)}
+              aria-label={`${itemLabel} ${idx + 1}: ${lit ? 'cubierto' : 'disponible'}`}
               title={`${itemLabel} #${idx + 1} · $${unitCop.toLocaleString('es-CO')} COP`}
-              className={`flex min-h-9 items-center justify-center rounded-[5px] border transition sm:min-h-11 ${
+              className={`h-4 rounded-[4px] border transition ${
                 lit
-                  ? 'border-[var(--state-recaudando,#e69f00)] bg-[var(--state-recaudando,#e69f00)] text-[var(--surface-cal,#fffdf9)]'
-                  : 'border-[#D5CBB8] bg-[var(--surface-cal,#fffdf9)] text-transparent hover:border-[var(--brand-cayena,#d94e28)]'
-              } ${isSelected ? 'ring-2 ring-[var(--ink-cafe,#1c1917)] ring-offset-1' : ''}`}
-            >
-              {lit && <Gift className="h-3.5 w-3.5" />}
-            </button>
+                  ? 'border-[var(--state-recaudando,#e69f00)] bg-[var(--state-recaudando,#e69f00)]'
+                  : 'border-[#D6CBB8] bg-[#EDE5D7] hover:border-[var(--brand-cayena,#d94e28)]'
+              } ${isSelected ? 'ring-2 ring-[var(--ink-cafe,#1c1917)] ring-offset-1 ring-offset-[#FAF6EF]' : ''}`}
+            />
           )
         })}
       </div>
 
       {selectedIndex !== null && (
         <p
-          className="mt-2.5 text-[11px] font-medium text-[var(--ink-barro,#61584f)]"
+          className="mt-2.5 text-xs font-medium text-[var(--ink-barro,#61584f)]"
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
-          Unidad #{selectedIndex + 1} ·{' '}
+          Unidad #{selectedIndex + 1}:{' '}
           {selectedIndex < current
-            ? 'Aporte confirmado en caja segura'
-            : `Disponible por $${unitCop.toLocaleString('es-CO')} COP`}
+            ? 'aporte confirmado en caja segura'
+            : `disponible por $${unitCop.toLocaleString('es-CO')} COP`}
         </p>
       )}
     </section>

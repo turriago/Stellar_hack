@@ -1,5 +1,5 @@
 import React from 'react'
-import { BadgeCheck, ExternalLink, FileText } from 'lucide-react'
+import { ExternalLink, FileText } from 'lucide-react'
 import type { Campaign } from '../../shared/types/campaign'
 
 export interface EvidencePostcardProps {
@@ -18,7 +18,7 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
   const receiptUrl = photo?.url ?? doc?.url ?? '#'
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-3">
+    <section className="relative overflow-hidden rounded-2xl bg-[var(--surface-cal,#fffdf9)] p-3 shadow-[0_8px_22px_rgba(28,25,23,0.08)]">
       <div className="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-[#EFE7D8]">
         {photo ? (
           <img
@@ -41,36 +41,33 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
 
       <div className="mt-2.5 pr-20">
         <p className="text-xs font-bold text-[var(--ink-cafe,#1c1917)]">
-          {doc?.label ?? 'Lote #1 · Juguetería local'}
+          {doc?.label ?? `Juguetería local, ${campaign.municipality}`}
         </p>
         <p className="mt-0.5 text-[11px] text-[var(--ink-barro,#61584f)]">
-          {campaign.itemCurrent} {campaign.itemLabel} registrados ·{' '}
-          {campaign.neighborhood}
+          {campaign.itemCurrent} {campaign.itemLabel} en {campaign.neighborhood}
         </p>
         <button
           type="button"
           onClick={() => onInspectReceipt?.(receiptUrl)}
-          className="mt-1.5 inline-flex min-h-11 items-center gap-1 text-[11px] font-bold text-[var(--state-resguardo,#0d6e7a)] hover:underline"
-          style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
+          className="mt-1.5 inline-flex min-h-9 items-center gap-1 text-[11px] font-bold text-[var(--state-resguardo,#0d6e7a)] hover:underline"
         >
-          <span>Comprobar recibo público ↗</span>
+          <span>Comprobar recibo público</span>
           <ExternalLink className="h-3 w-3" />
         </button>
       </div>
 
       <div
-        className={`absolute bottom-3 right-3 flex h-[74px] w-[74px] -rotate-6 flex-col items-center justify-center rounded-full border-2 text-center ${
+        className={`absolute bottom-3 right-3 flex h-[68px] w-[68px] -rotate-6 flex-col items-center justify-center rounded-full border-[1.5px] text-center ${
           isVerified
-            ? 'border-[var(--state-verificado,#1a7f4b)] bg-[#E8F5EE] text-[var(--state-verificado,#1a7f4b)]'
-            : 'border-[var(--state-resguardo,#0d6e7a)] bg-[#E3F2F4] text-[var(--state-resguardo,#0d6e7a)]'
+            ? 'border-[var(--state-verificado,#1a7f4b)] bg-[#F2FAF5] text-[var(--state-verificado,#1a7f4b)]'
+            : 'border-[var(--state-resguardo,#0d6e7a)] bg-[#EDF6F7] text-[var(--state-resguardo,#0d6e7a)]'
         }`}
       >
-        <BadgeCheck className="h-3.5 w-3.5" />
-        <span className="mt-0.5 text-[8px] font-extrabold tracking-wide">
+        <span className="text-[8px] font-extrabold tracking-wide">
           {isVerified ? 'VERIFICADO' : 'EN CAJA'}
         </span>
-        <span className="text-[9px] font-bold leading-tight">
-          en {campaign.municipality}
+        <span className="text-[8px] font-bold leading-tight">
+          {campaign.municipality}
         </span>
       </div>
     </section>
