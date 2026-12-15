@@ -1,0 +1,4923 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Página 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "eGgT8",
+          "x": 0,
+          "y": -120,
+          "name": "Farol Logo",
+          "reusable": true,
+          "gap": 8,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "UE3zA",
+              "name": "Farol Pin Mark",
+              "width": 28,
+              "height": 32,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "oWW7o",
+                  "x": 2,
+                  "y": 1,
+                  "name": "Pin Body",
+                  "width": 24,
+                  "height": 30,
+                  "fill": "$accent-cayena",
+                  "geometry": "M12 0c-6.627 0-12 5.373-12 12 0 8.25 12 18 12 18s12-9.75 12-18c0-6.627-5.373-12-12-12z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    30
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "s2I48G",
+                  "x": 8,
+                  "y": 6,
+                  "name": "Inner Sparkle",
+                  "width": 12,
+                  "height": 12,
+                  "fill": "$card-cal",
+                  "geometry": "M6 0l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z",
+                  "viewBox": [
+                    0,
+                    0,
+                    12,
+                    12
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "wjD56",
+              "name": "Farol Wordmark",
+              "fill": "$text-tinta",
+              "fontFamily": "$font-display",
+              "fontSize": 21,
+              "fontWeight": "700",
+              "letterSpacing": -0.5,
+              "content": "Farol"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OzDJE",
+          "x": 0,
+          "y": 0,
+          "name": "01 - Mapa Atlántico",
+          "width": 390,
+          "height": 844,
+          "fill": "#F4EDE1",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "TejWo",
+              "x": 0,
+              "y": 0,
+              "name": "Mapa Atlántico Vector",
+              "width": 390,
+              "height": 844,
+              "fill": "#F4EDE1",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "IWHrV",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Mar Caribe",
+                  "width": 240,
+                  "height": 220,
+                  "fill": "#D7E5E5",
+                  "geometry": "M0 0l240 0c-30 55-80 95-130 135-45 35-80 60-110 85z",
+                  "viewBox": [
+                    0,
+                    0,
+                    240,
+                    220
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "pRSBz",
+                  "x": 295,
+                  "y": 0,
+                  "name": "Rio Magdalena",
+                  "width": 95,
+                  "height": 844,
+                  "fill": "#D7E5E5",
+                  "geometry": "M55 0c-15 140 20 260 5 400-15 140 20 280 5 444l30 0 0-844z",
+                  "viewBox": [
+                    0,
+                    0,
+                    95,
+                    844
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "FYWPL",
+                  "x": 155,
+                  "y": 120,
+                  "name": "Zona Urbana Barranquilla",
+                  "width": 175,
+                  "height": 150,
+                  "stroke": "#E2D8C8",
+                  "strokeWidth": 1,
+                  "fill": "#ECE4D6",
+                  "geometry": "M20 40c40-30 110-25 145 15 10 40-10 80-55 90-55 0-100-35-90-105z",
+                  "viewBox": [
+                    0,
+                    0,
+                    175,
+                    150
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "P9PPQs",
+                  "x": 35,
+                  "y": 175,
+                  "name": "Via al Mar",
+                  "width": 215,
+                  "height": 150,
+                  "stroke": "#FFFDF9",
+                  "strokeWidth": 3.5,
+                  "strokeLinecap": "round",
+                  "geometry": "M10 140c55-40 115-75 195-125",
+                  "viewBox": [
+                    0,
+                    0,
+                    215,
+                    150
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "By3pw",
+                  "x": 60,
+                  "y": 230,
+                  "name": "Via La Cordialidad",
+                  "width": 235,
+                  "height": 290,
+                  "stroke": "#FFFDF9",
+                  "strokeWidth": 4,
+                  "strokeLinecap": "round",
+                  "geometry": "M225 10c-50 85-105 155-210 270",
+                  "viewBox": [
+                    0,
+                    0,
+                    235,
+                    290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "D3v0Bz",
+                  "x": 245,
+                  "y": 245,
+                  "name": "Via Oriental",
+                  "width": 85,
+                  "height": 330,
+                  "stroke": "#FFFDF9",
+                  "strokeWidth": 3,
+                  "strokeLinecap": "round",
+                  "geometry": "M45 10c-10 100 10 200-20 310",
+                  "viewBox": [
+                    0,
+                    0,
+                    85,
+                    330
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "lEv6z",
+                  "x": 170,
+                  "y": 195,
+                  "name": "Circunvalar",
+                  "width": 145,
+                  "height": 130,
+                  "stroke": "#E6DDD0",
+                  "strokeWidth": 2,
+                  "strokeDash": [
+                    4,
+                    4
+                  ],
+                  "geometry": "M10 30c35 65 85 85 125 60",
+                  "viewBox": [
+                    0,
+                    0,
+                    145,
+                    130
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "YSREh",
+                  "x": 24,
+                  "y": 112,
+                  "name": "Label Mar",
+                  "fill": "#6A8A8D",
+                  "fontFamily": "$font-body",
+                  "fontSize": 10,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.6,
+                  "content": "MAR CARIBE"
+                },
+                {
+                  "type": "text",
+                  "id": "cvr84",
+                  "x": 300,
+                  "y": 425,
+                  "name": "Label Rio",
+                  "fill": "#6A8A8D",
+                  "fontFamily": "$font-body",
+                  "fontSize": 10,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.6,
+                  "content": "Río Magdalena"
+                },
+                {
+                  "type": "text",
+                  "id": "Rki2E",
+                  "x": 42,
+                  "y": 210,
+                  "name": "Label Puerto",
+                  "fill": "#8A7F73",
+                  "fontFamily": "$font-body",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.6,
+                  "content": "Puerto Colombia"
+                },
+                {
+                  "type": "text",
+                  "id": "r08oMv",
+                  "x": 222,
+                  "y": 448,
+                  "name": "Label Malambo",
+                  "fill": "#8A7F73",
+                  "fontFamily": "$font-body",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.6,
+                  "content": "Malambo"
+                },
+                {
+                  "type": "text",
+                  "id": "QNyNJ",
+                  "x": 82,
+                  "y": 505,
+                  "name": "Label Sabanalarga",
+                  "fill": "#8A7F73",
+                  "fontFamily": "$font-body",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.6,
+                  "content": "Sabanalarga"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dOHnM",
+              "x": 175,
+              "y": 145,
+              "name": "Pin Barranquilla",
+              "layout": "vertical",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DPtuO",
+                  "name": "Ring Box Barranquilla",
+                  "width": 52,
+                  "height": 52,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "ECPi2",
+                      "x": 2,
+                      "y": 2,
+                      "name": "Base Circle",
+                      "width": 48,
+                      "height": 48,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#1C19171A",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 10
+                      },
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "Z499Op",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Track Ring",
+                      "width": 40,
+                      "height": 40,
+                      "stroke": "#ECE5D8",
+                      "strokeWidth": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "sz54i",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Progress Ring",
+                      "width": 40,
+                      "height": 40,
+                      "stroke": "#1A7F4B",
+                      "strokeWidth": 4,
+                      "strokeLinecap": "round",
+                      "startAngle": 90,
+                      "sweepAngle": -360
+                    },
+                    {
+                      "type": "icon",
+                      "id": "EJEAJ",
+                      "x": 17,
+                      "y": 17,
+                      "name": "Pin Icon Barranquilla",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "check",
+                      "fill": "#1A7F4B"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EEfqa",
+                  "name": "Pill Barranquilla",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191714",
+                    "offset": {
+                      "x": 0,
+                      "y": 2
+                    },
+                    "blur": 6
+                  },
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 99,
+                  "padding": [
+                    4,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "EgmmU",
+                      "name": "Pill Label Barranquilla",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "content": "Barranquilla · Verificado"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Qk3B6",
+              "x": 228,
+              "y": 278,
+              "name": "Pin Soledad",
+              "layout": "vertical",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ZRcEh",
+                  "name": "Ring Box Soledad",
+                  "width": 52,
+                  "height": 52,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "qjPeY",
+                      "x": 2,
+                      "y": 2,
+                      "name": "Base Circle",
+                      "width": 48,
+                      "height": 48,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#1C19171A",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 10
+                      },
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "F3r39",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Track Ring",
+                      "width": 40,
+                      "height": 40,
+                      "stroke": "#ECE5D8",
+                      "strokeWidth": 4
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "u4dtBS",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Progress Ring",
+                      "width": 40,
+                      "height": 40,
+                      "stroke": "#0D6E7A",
+                      "strokeWidth": 4,
+                      "strokeLinecap": "round",
+                      "startAngle": 90,
+                      "sweepAngle": -360
+                    },
+                    {
+                      "type": "icon",
+                      "id": "D4I0Fj",
+                      "x": 17,
+                      "y": 17,
+                      "name": "Pin Icon Soledad",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "shield-check",
+                      "fill": "#0D6E7A"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hPSvU",
+                  "name": "Pill Soledad",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191714",
+                    "offset": {
+                      "x": 0,
+                      "y": 2
+                    },
+                    "blur": 6
+                  },
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 99,
+                  "padding": [
+                    4,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "B7OCgL",
+                      "name": "Pill Label Soledad",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "content": "Soledad · 100%"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lSgby",
+              "x": 82,
+              "y": 345,
+              "name": "Pin Galapa",
+              "layout": "vertical",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oOdwL",
+                  "name": "Ring Box Galapa",
+                  "width": 64,
+                  "height": 64,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "ttVTK",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Pulse Halo",
+                      "width": 64,
+                      "height": 64,
+                      "fill": "#E69F0024"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "V29GJ",
+                      "x": 6,
+                      "y": 6,
+                      "name": "Base Circle",
+                      "width": 52,
+                      "height": 52,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#1C19171A",
+                        "offset": {
+                          "x": 0,
+                          "y": 4
+                        },
+                        "blur": 10
+                      },
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "SYxOj",
+                      "x": 10,
+                      "y": 10,
+                      "name": "Track Ring",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "#ECE5D8",
+                      "strokeWidth": 4
+                    },
+                    {
+                      "type": "path",
+                      "id": "QvhmC",
+                      "x": 10,
+                      "y": 10,
+                      "name": "Progress Ring 70",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "#E69F00",
+                      "strokeWidth": 4,
+                      "strokeLinecap": "round",
+                      "geometry": "M22 2a20 20 0 1 1-19.02 26.18",
+                      "viewBox": [
+                        0,
+                        0,
+                        44,
+                        44
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "wIP18",
+                      "x": 19,
+                      "y": 24,
+                      "name": "Pin Pct Galapa",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "content": "70%"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WzuAb",
+                  "name": "Pill Galapa",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191714",
+                    "offset": {
+                      "x": 0,
+                      "y": 2
+                    },
+                    "blur": 6
+                  },
+                  "stroke": "$text-tinta",
+                  "strokeWidth": 1,
+                  "fill": "$text-tinta",
+                  "cornerRadius": 99,
+                  "padding": [
+                    4,
+                    10
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "PUmSx",
+                      "name": "Pill Label Galapa",
+                      "fill": "$card-cal",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "content": "Galapa · 70%"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XHkpc",
+              "x": 16,
+              "y": 52,
+              "name": "Barra Superior Flotante",
+              "width": 358,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#1C191714",
+                "offset": {
+                  "x": 0,
+                  "y": 6
+                },
+                "blur": 16
+              },
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": 16,
+              "padding": [
+                10,
+                14
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "DS20M",
+                  "type": "ref",
+                  "ref": "eGgT8",
+                  "name": "Farol Logo Instance"
+                },
+                {
+                  "type": "frame",
+                  "id": "f2wjTA",
+                  "name": "Estado Atlántico",
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$bg-arena",
+                  "cornerRadius": 99,
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "LJvJk",
+                      "name": "Punto Activo",
+                      "width": 7,
+                      "height": 7,
+                      "fill": "$accent-cayena"
+                    },
+                    {
+                      "type": "text",
+                      "id": "oOLhY",
+                      "name": "Texto Atlántico",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "content": "Atlántico · 3 activas"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JavH2",
+              "x": 16,
+              "y": 556,
+              "name": "Tarjeta Resumida Galapa",
+              "width": 358,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#1C19171F",
+                "offset": {
+                  "x": 0,
+                  "y": 10
+                },
+                "blur": 24
+              },
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": 20,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "XR06F",
+                  "name": "Meta Row",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MUmI9",
+                      "name": "Badge Recaudando",
+                      "fill": "#FDF4DE",
+                      "cornerRadius": 99,
+                      "gap": 6,
+                      "padding": [
+                        4,
+                        10
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "izlpG",
+                          "name": "Dot Recaudando",
+                          "width": 7,
+                          "height": 7,
+                          "fill": "$status-recaudando"
+                        },
+                        {
+                          "type": "text",
+                          "id": "m7T5r3",
+                          "name": "Label Recaudando",
+                          "fill": "#996600",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "content": "Recaudando · 70%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "kFOxi",
+                      "name": "Distancia",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "500",
+                      "content": "Galapa, Atlántico"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Dnkmu",
+                  "name": "Titulo Campaña",
+                  "width": "fill_container",
+                  "fill": "$text-tinta",
+                  "fontFamily": "$font-display",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "lineHeight": 1.15,
+                  "content": "60 juguetes para Galapa",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "tk43Q",
+                  "name": "Subtitulo Campaña",
+                  "width": "fill_container",
+                  "fill": "$text-sec",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "400",
+                  "content": "Entrega comunitaria · Barrio Villa Olímpica",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "yVvpD",
+                  "name": "Progreso Wrap",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "eGxDU",
+                      "name": "Barra Track",
+                      "width": "fill_container",
+                      "height": 8,
+                      "fill": "#EDE6DA",
+                      "cornerRadius": 99,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "xgASi",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Barra Fill 70",
+                          "width": 225,
+                          "height": 8,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 99
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Uyc9t",
+                      "name": "Cifras Progreso",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pJ3Yd",
+                          "name": "Juguetes Count",
+                          "fill": "$text-tinta",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "42 de 60 juguetes"
+                        },
+                        {
+                          "type": "text",
+                          "id": "bZwqu",
+                          "name": "Pesos Count",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "$1.260.000 / $1.800.000 COP"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gaC0G",
+                  "name": "CTA Aportar Galapa",
+                  "width": "fill_container",
+                  "fill": "$accent-cayena",
+                  "cornerRadius": 12,
+                  "gap": 8,
+                  "padding": [
+                    14,
+                    18
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ap29F",
+                      "name": "CTA Texto",
+                      "fill": "$card-cal",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "700",
+                      "content": "Ver campaña y aportar"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "M12zh",
+                      "name": "CTA Arrow",
+                      "width": 16,
+                      "height": 16,
+                      "library": "lucide",
+                      "icon": "arrow-right",
+                      "fill": "$card-cal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "E78KKb",
+          "x": 1410,
+          "y": 0,
+          "name": "01 - Mapa Atlántico (Escritorio)",
+          "width": 1440,
+          "height": 900,
+          "fill": "#F4EDE1",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "htUPg",
+              "x": 0,
+              "y": 0,
+              "name": "Mapa Atlántico Escritorio",
+              "width": 1440,
+              "height": 900,
+              "fill": "#F4EDE1",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "G4hbJ",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Mar Caribe Desktop",
+                  "width": 780,
+                  "height": 420,
+                  "fill": "#D7E5E5",
+                  "geometry": "M0 0l780 0c-100 120-260 190-420 270-150 75-260 115-360 150z",
+                  "viewBox": [
+                    0,
+                    0,
+                    780,
+                    420
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "K1bi8",
+                  "x": 1120,
+                  "y": 0,
+                  "name": "Rio Magdalena Desktop",
+                  "width": 320,
+                  "height": 900,
+                  "fill": "#D7E5E5",
+                  "geometry": "M160 0c-50 180 50 340-10 520-50 160 50 270 5 380l165 0 0-900z",
+                  "viewBox": [
+                    0,
+                    0,
+                    320,
+                    900
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "e1vhwt",
+                  "x": 720,
+                  "y": 170,
+                  "name": "Zona Urbana Bquilla Desktop",
+                  "width": 440,
+                  "height": 310,
+                  "stroke": "#E2D8C8",
+                  "strokeWidth": 1.5,
+                  "fill": "#ECE4D6",
+                  "geometry": "M50 80c100-60 270-50 360 30 25 80-25 165-140 185-130 0-245-75-220-215z",
+                  "viewBox": [
+                    0,
+                    0,
+                    440,
+                    310
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "EVekG",
+                  "x": 340,
+                  "y": 250,
+                  "name": "Via al Mar Desktop",
+                  "width": 560,
+                  "height": 300,
+                  "stroke": "#FFFDF9",
+                  "strokeWidth": 5,
+                  "strokeLinecap": "round",
+                  "geometry": "M20 270c160-80 320-150 520-245",
+                  "viewBox": [
+                    0,
+                    0,
+                    560,
+                    300
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "rYCoQ",
+                  "x": 420,
+                  "y": 350,
+                  "name": "Cordialidad Desktop",
+                  "width": 580,
+                  "height": 490,
+                  "stroke": "#FFFDF9",
+                  "strokeWidth": 6,
+                  "strokeLinecap": "round",
+                  "geometry": "M550 20c-130 150-270 270-525 450",
+                  "viewBox": [
+                    0,
+                    0,
+                    580,
+                    490
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "Uy9dT",
+                  "x": 980,
+                  "y": 380,
+                  "name": "Via Oriental Desktop",
+                  "width": 180,
+                  "height": 490,
+                  "stroke": "#FFFDF9",
+                  "strokeWidth": 4.5,
+                  "strokeLinecap": "round",
+                  "geometry": "M90 15c-25 145 25 295-35 460",
+                  "viewBox": [
+                    0,
+                    0,
+                    180,
+                    490
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "OAeO9",
+                  "x": 140,
+                  "y": 180,
+                  "name": "D Label Mar",
+                  "fill": "#6A8A8D",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8,
+                  "content": "MAR CARIBE"
+                },
+                {
+                  "type": "text",
+                  "id": "qaOxd",
+                  "x": 1295,
+                  "y": 460,
+                  "name": "D Label Rio",
+                  "fill": "#6A8A8D",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8,
+                  "content": "Río Magdalena"
+                },
+                {
+                  "type": "text",
+                  "id": "grsYb",
+                  "x": 515,
+                  "y": 310,
+                  "name": "D Label Puerto",
+                  "fill": "#8A7F73",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8,
+                  "content": "Puerto Colombia"
+                },
+                {
+                  "type": "text",
+                  "id": "xiWTK",
+                  "x": 935,
+                  "y": 620,
+                  "name": "D Label Malambo",
+                  "fill": "#8A7F73",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8,
+                  "content": "Malambo"
+                },
+                {
+                  "type": "text",
+                  "id": "vKs79",
+                  "x": 540,
+                  "y": 740,
+                  "name": "D Label Sabanalarga",
+                  "fill": "#8A7F73",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 0.8,
+                  "content": "Sabanalarga"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tOPpd",
+              "x": 845,
+              "y": 230,
+              "name": "D Pin Barranquilla",
+              "layout": "vertical",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ovFyg",
+                  "name": "D Ring Barranquilla",
+                  "width": 56,
+                  "height": 56,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "wzpQ1",
+                      "x": 2,
+                      "y": 2,
+                      "name": "D Base",
+                      "width": 52,
+                      "height": 52,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#1C19171F",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 14
+                      },
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "Ie3fk",
+                      "x": 6,
+                      "y": 6,
+                      "name": "D Track",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "#ECE5D8",
+                      "strokeWidth": 4.5
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "kcvNN",
+                      "x": 6,
+                      "y": 6,
+                      "name": "D Full Ring",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "#1A7F4B",
+                      "strokeWidth": 4.5
+                    },
+                    {
+                      "type": "icon",
+                      "id": "Koruf",
+                      "x": 18,
+                      "y": 18,
+                      "name": "D Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "check",
+                      "fill": "#1A7F4B"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DKi5I",
+                  "name": "D Pill Barranquilla",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191714",
+                    "offset": {
+                      "x": 0,
+                      "y": 3
+                    },
+                    "blur": 8
+                  },
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 99,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "h9Y8W",
+                      "name": "D Pill Text Barranquilla",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "600",
+                      "content": "Barranquilla · Verificado"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "G7VCC",
+              "x": 940,
+              "y": 415,
+              "name": "D Pin Soledad",
+              "layout": "vertical",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "trDhx",
+                  "name": "D Ring Soledad",
+                  "width": 56,
+                  "height": 56,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "Xcfeh",
+                      "x": 2,
+                      "y": 2,
+                      "name": "D Base",
+                      "width": 52,
+                      "height": 52,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#1C19171F",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 14
+                      },
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "fDM6d",
+                      "x": 6,
+                      "y": 6,
+                      "name": "D Track",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "#ECE5D8",
+                      "strokeWidth": 4.5
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "M8Fv9Y",
+                      "x": 6,
+                      "y": 6,
+                      "name": "D Full Ring",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "#0D6E7A",
+                      "strokeWidth": 4.5
+                    },
+                    {
+                      "type": "icon",
+                      "id": "R3vxDx",
+                      "x": 18,
+                      "y": 18,
+                      "name": "D Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "shield-check",
+                      "fill": "#0D6E7A"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m8ae45",
+                  "name": "D Pill Soledad",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191714",
+                    "offset": {
+                      "x": 0,
+                      "y": 3
+                    },
+                    "blur": 8
+                  },
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 99,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "AyW4k",
+                      "name": "D Pill Text Soledad",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "600",
+                      "content": "Soledad · 100% en caja segura"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aMBZD",
+              "x": 680,
+              "y": 485,
+              "name": "D Pin Galapa",
+              "layout": "vertical",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Jn4sI",
+                  "name": "D Ring Galapa",
+                  "width": 72,
+                  "height": 72,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "zZ0TE",
+                      "x": 0,
+                      "y": 0,
+                      "name": "D Halo",
+                      "width": 72,
+                      "height": 72,
+                      "fill": "#E69F0026"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "XDno7",
+                      "x": 8,
+                      "y": 8,
+                      "name": "D Base",
+                      "width": 56,
+                      "height": 56,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#1C19171F",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 14
+                      },
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "RO2D3",
+                      "x": 12,
+                      "y": 12,
+                      "name": "D Track",
+                      "width": 48,
+                      "height": 48,
+                      "stroke": "#ECE5D8",
+                      "strokeWidth": 4.5
+                    },
+                    {
+                      "type": "path",
+                      "id": "v8mnBq",
+                      "x": 12,
+                      "y": 12,
+                      "name": "D Arc 70",
+                      "width": 48,
+                      "height": 48,
+                      "stroke": "#E69F00",
+                      "strokeWidth": 4.5,
+                      "strokeLinecap": "round",
+                      "geometry": "M24 2a22 22 0 1 1-20.92 28.8",
+                      "viewBox": [
+                        0,
+                        0,
+                        48,
+                        48
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "QFcwc",
+                      "x": 23,
+                      "y": 28,
+                      "name": "D Pct",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "700",
+                      "content": "70%"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EQYE3",
+                  "name": "D Pill Galapa",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191714",
+                    "offset": {
+                      "x": 0,
+                      "y": 3
+                    },
+                    "blur": 8
+                  },
+                  "stroke": "$text-tinta",
+                  "strokeWidth": 1,
+                  "fill": "$text-tinta",
+                  "cornerRadius": 99,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NrfIM",
+                      "name": "D Pill Text Galapa",
+                      "fill": "$card-cal",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "600",
+                      "content": "Galapa · 70% recaudando"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "sDK59",
+              "x": 32,
+              "y": 28,
+              "name": "Barra Superior Escritorio",
+              "width": 1376,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#1C191712",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 20
+              },
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": 18,
+              "padding": [
+                12,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "A0GMPO",
+                  "type": "ref",
+                  "ref": "eGgT8",
+                  "name": "D Farol Logo"
+                },
+                {
+                  "type": "frame",
+                  "id": "ZZOW8",
+                  "name": "Filtros Mapa",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZVWrz",
+                      "name": "Chip Todas (3)",
+                      "stroke": "$text-tinta",
+                      "strokeWidth": 1,
+                      "fill": "$text-tinta",
+                      "cornerRadius": 99,
+                      "gap": 6,
+                      "padding": [
+                        7,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "x2FVp",
+                          "name": "Chip Txt Todas (3)",
+                          "fill": "$card-cal",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Todas (3)"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HKDEX",
+                      "name": "Chip Recaudando",
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$bg-arena",
+                      "cornerRadius": 99,
+                      "gap": 6,
+                      "padding": [
+                        7,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "C54XL5",
+                          "name": "Dot Recaudando",
+                          "width": 8,
+                          "height": 8,
+                          "fill": "#E69F00"
+                        },
+                        {
+                          "type": "text",
+                          "id": "MerJN",
+                          "name": "Chip Txt Recaudando",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Recaudando"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "brGyg",
+                      "name": "Chip En caja segura",
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$bg-arena",
+                      "cornerRadius": 99,
+                      "gap": 6,
+                      "padding": [
+                        7,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "uMP5U",
+                          "name": "Dot En caja segura",
+                          "width": 8,
+                          "height": 8,
+                          "fill": "#0D6E7A"
+                        },
+                        {
+                          "type": "text",
+                          "id": "RttjQ",
+                          "name": "Chip Txt En caja segura",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "En caja segura"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BtgO7",
+                      "name": "Chip Verificadas",
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$bg-arena",
+                      "cornerRadius": 99,
+                      "gap": 6,
+                      "padding": [
+                        7,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "gmmxn",
+                          "name": "Dot Verificadas",
+                          "width": 8,
+                          "height": 8,
+                          "fill": "#1A7F4B"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jkEjo",
+                          "name": "Chip Txt Verificadas",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Verificadas"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "g617m",
+                  "name": "Badge Departamento",
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$bg-arena",
+                  "cornerRadius": 99,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "B8wieF",
+                      "name": "Map Pin Icon",
+                      "width": 15,
+                      "height": 15,
+                      "library": "lucide",
+                      "icon": "map-pin",
+                      "fill": "$accent-cayena"
+                    },
+                    {
+                      "type": "text",
+                      "id": "p98xU6",
+                      "name": "Dept Label",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600",
+                      "content": "Atlántico, Colombia"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "va5ma",
+              "x": 32,
+              "y": 112,
+              "name": "Columna Flotante Campañas",
+              "width": 400,
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pCSQ0",
+                  "name": "D Tarjeta Galapa",
+                  "width": "fill_container",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C19171A",
+                    "offset": {
+                      "x": 0,
+                      "y": 12
+                    },
+                    "blur": 28
+                  },
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 22,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "WHSjR",
+                      "name": "D Meta",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fwkFM",
+                          "name": "D Badge Recaudando",
+                          "fill": "#FDF4DE",
+                          "cornerRadius": 99,
+                          "gap": 6,
+                          "padding": [
+                            5,
+                            11
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "vbyoe",
+                              "name": "D Dot",
+                              "width": 7,
+                              "height": 7,
+                              "fill": "$status-recaudando"
+                            },
+                            {
+                              "type": "text",
+                              "id": "tWr9h",
+                              "name": "D Badge Txt",
+                              "fill": "#996600",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "700",
+                              "content": "Recaudando · 70%"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "PkC12",
+                          "name": "D Muni",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600",
+                          "content": "Galapa, Atlántico"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "ayax9",
+                      "name": "D Titulo",
+                      "width": "fill_container",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-display",
+                      "fontSize": 26,
+                      "fontWeight": "700",
+                      "lineHeight": 1.15,
+                      "content": "60 juguetes para Galapa",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "y3DVzs",
+                      "name": "D Desc",
+                      "width": "fill_container",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.45,
+                      "content": "Entrega comunitaria en Barrio Villa Olímpica con seguimiento público por estación y foto verificada.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y2zpem",
+                      "name": "D Barra Track",
+                      "width": "fill_container",
+                      "height": 10,
+                      "fill": "#EDE6DA",
+                      "cornerRadius": 99,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "GPvS1",
+                          "x": 0,
+                          "y": 0,
+                          "name": "D Barra Fill",
+                          "width": 249,
+                          "height": 10,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 99
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S5zDgP",
+                      "name": "D Cifras",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "uQG6N",
+                          "name": "D Jug",
+                          "fill": "$text-tinta",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "700",
+                          "content": "42 de 60 juguetes"
+                        },
+                        {
+                          "type": "text",
+                          "id": "DgUo2",
+                          "name": "D Cop",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "content": "$1.260.000 / $1.800.000 COP"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rCi1o",
+                      "name": "D CTA",
+                      "width": "fill_container",
+                      "fill": "$accent-cayena",
+                      "cornerRadius": 12,
+                      "gap": 8,
+                      "padding": [
+                        14,
+                        18
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "chFIn",
+                          "name": "D CTA Txt",
+                          "fill": "$card-cal",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "700",
+                          "content": "Ver panel y aportar"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "off4k",
+                          "name": "D CTA Icon",
+                          "width": 16,
+                          "height": 16,
+                          "library": "lucide",
+                          "icon": "arrow-right",
+                          "fill": "$card-cal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jS1Gh",
+                  "name": "Mini 40 kits escolares en Soledad",
+                  "width": "fill_container",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191710",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 16
+                  },
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 16,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZSUdG",
+                      "name": "Mini Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "x6tiT",
+                          "name": "Mini Title",
+                          "fill": "$text-tinta",
+                          "fontFamily": "$font-display",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "content": "40 kits escolares en Soledad"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UFZqM",
+                          "name": "Mini Pill",
+                          "fill": "#E3F2F4",
+                          "cornerRadius": 99,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "RcBJD",
+                              "name": "Mini Pill Txt",
+                              "fill": "#0D6E7A",
+                              "fontFamily": "$font-body",
+                              "fontSize": 11,
+                              "fontWeight": "700",
+                              "content": "En caja segura"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "LZiqV",
+                      "name": "Mini Sub",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "100% en caja segura · $2.400.000 COP"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "t89ZEb",
+                  "name": "Mini 50 mercados en Barranquilla",
+                  "width": "fill_container",
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#1C191710",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 16
+                  },
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 16,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "acbVd",
+                      "name": "Mini Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "irHtT",
+                          "name": "Mini Title",
+                          "fill": "$text-tinta",
+                          "fontFamily": "$font-display",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "content": "50 mercados en Barranquilla"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZVsoE",
+                          "name": "Mini Pill",
+                          "fill": "#E5F4EC",
+                          "cornerRadius": 99,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "BpUm5",
+                              "name": "Mini Pill Txt",
+                              "fill": "#1A7F4B",
+                              "fontFamily": "$font-body",
+                              "fontSize": 11,
+                              "fontWeight": "700",
+                              "content": "Verificado"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "U9yCX4",
+                      "name": "Mini Sub",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "Entrega verificada con foto · Barrio Rebolo"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "t6erO",
+          "x": 470,
+          "y": 0,
+          "name": "02 - Panel Galapa",
+          "width": 390,
+          "height": 844,
+          "fill": "$bg-arena",
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            48,
+            16,
+            18,
+            16
+          ],
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "u6blxp",
+              "name": "Header Panel Galapa",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PBkBH",
+                  "name": "Btn Volver",
+                  "width": 36,
+                  "height": 36,
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 10,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "AKGQ8",
+                      "name": "Back Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "arrow-left",
+                      "fill": "$text-tinta"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "YIVkc",
+                  "name": "Header Muni",
+                  "fill": "$text-tinta",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "700",
+                  "content": "Galapa, Atlántico"
+                },
+                {
+                  "type": "frame",
+                  "id": "z3xeY",
+                  "name": "Btn Share Top",
+                  "width": 36,
+                  "height": 36,
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 10,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "F1A06",
+                      "name": "Share Top Icon",
+                      "width": 17,
+                      "height": 17,
+                      "library": "lucide",
+                      "icon": "share-2",
+                      "fill": "$text-tinta"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "y5QUd",
+              "name": "Resumen Campaña Galapa",
+              "width": "fill_container",
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zWFP9",
+                  "name": "Hero Meta",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "y2oRX",
+                      "name": "Pill Recaudando 2",
+                      "fill": "#FDF4DE",
+                      "cornerRadius": 99,
+                      "gap": 5,
+                      "padding": [
+                        3,
+                        9
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "uFL15",
+                          "name": "Dot 2",
+                          "width": 6,
+                          "height": 6,
+                          "fill": "$status-recaudando"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FT3Cj",
+                          "name": "Pill Txt 2",
+                          "fill": "#996600",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "content": "Recaudando · 70%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "lTEs3",
+                      "name": "Barrio Tag",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "content": "Villa Olímpica"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "x6QYuN",
+                  "name": "Titulo Panel",
+                  "width": "fill_container",
+                  "fill": "$text-tinta",
+                  "fontFamily": "$font-display",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "lineHeight": 1.15,
+                  "content": "60 juguetes para Galapa",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "M4iCJz",
+                  "name": "Track Panel",
+                  "width": "fill_container",
+                  "height": 8,
+                  "fill": "#EDE6DA",
+                  "cornerRadius": 99,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "wv42K",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Fill Panel 70",
+                      "width": 231,
+                      "height": 8,
+                      "fill": "$status-recaudando",
+                      "cornerRadius": 99
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "d3wIW",
+                  "name": "Cifras Panel",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TdX0o",
+                      "name": "Juguetes Panel",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "content": "42 / 60 juguetes"
+                    },
+                    {
+                      "type": "text",
+                      "id": "IiRpX",
+                      "name": "Pesos Panel",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "600",
+                      "content": "$1.260.000 / $1.800.000 COP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ups8f",
+              "name": "Estaciones de Entrega",
+              "width": "fill_container",
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                12,
+                14
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "aPZFI",
+                  "name": "Timeline Title",
+                  "fill": "$text-sec",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "700",
+                  "content": "Ruta de la entrega"
+                },
+                {
+                  "type": "frame",
+                  "id": "OTRn5",
+                  "name": "Timeline Visual",
+                  "width": "fill_container",
+                  "height": 52,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "lSdbJ",
+                      "x": 34,
+                      "y": 12,
+                      "name": "TL Line Base",
+                      "width": 262,
+                      "height": 3,
+                      "fill": "#EDE6DA",
+                      "cornerRadius": 2
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "DjUKm",
+                      "x": 34,
+                      "y": 12,
+                      "name": "TL Line Active",
+                      "width": 131,
+                      "height": 3,
+                      "fill": "$status-verificado",
+                      "cornerRadius": 2
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "DbZei",
+                      "x": 24,
+                      "y": 4,
+                      "name": "Dot Meta",
+                      "width": 18,
+                      "height": 18,
+                      "stroke": "#1A7F4B",
+                      "strokeWidth": 2.5,
+                      "fill": "#1A7F4B"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "QROYH",
+                      "x": 28,
+                      "y": 8,
+                      "name": "Chk Meta",
+                      "width": 10,
+                      "height": 10,
+                      "library": "lucide",
+                      "icon": "check",
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Cz5Je",
+                      "x": 0,
+                      "y": 26,
+                      "name": "Lbl Meta",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "700",
+                      "content": "Meta"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ElJ3C",
+                      "x": 0,
+                      "y": 40,
+                      "name": "Sub Meta",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "500",
+                      "content": "100% · 60 reg."
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "ViGLL",
+                      "x": 155,
+                      "y": 4,
+                      "name": "Dot Cotización 40%",
+                      "width": 18,
+                      "height": 18,
+                      "stroke": "#0D6E7A",
+                      "strokeWidth": 2.5,
+                      "fill": "#0D6E7A"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "QEm17",
+                      "x": 159,
+                      "y": 8,
+                      "name": "Chk Cotización 40%",
+                      "width": 10,
+                      "height": 10,
+                      "library": "lucide",
+                      "icon": "check",
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BJg9J",
+                      "x": 118,
+                      "y": 26,
+                      "name": "Lbl Cotización 40%",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "700",
+                      "content": "Cotización 40%"
+                    },
+                    {
+                      "type": "text",
+                      "id": "S15RC",
+                      "x": 118,
+                      "y": 40,
+                      "name": "Sub Cotización 40%",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "500",
+                      "content": "$720.000"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "g8VGz",
+                      "x": 286,
+                      "y": 4,
+                      "name": "Dot Entrega con foto 60%",
+                      "width": 18,
+                      "height": 18,
+                      "stroke": "#E69F00",
+                      "strokeWidth": 2.5,
+                      "fill": "$card-cal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "nnMZs",
+                      "x": 222,
+                      "y": 26,
+                      "name": "Lbl Entrega con foto 60%",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "700",
+                      "content": "Entrega con foto 60%"
+                    },
+                    {
+                      "type": "text",
+                      "id": "akY3Z",
+                      "x": 222,
+                      "y": 40,
+                      "name": "Sub Entrega con foto 60%",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 10,
+                      "fontWeight": "500",
+                      "content": "$1.080.000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gqc2z",
+              "name": "Grilla 60 Regalos",
+              "width": "fill_container",
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": [
+                12,
+                14
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ROsNT",
+                  "name": "Grilla Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "PjHO7",
+                      "name": "Grilla Title",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "content": "60 juguetes en camino"
+                    },
+                    {
+                      "type": "text",
+                      "id": "RTkR0",
+                      "name": "Grilla Legend",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "content": "42 encendidos · 18 por cubrir"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "odY1c",
+                  "name": "Matriz 10x6",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mOhPa",
+                      "name": "Fila 1",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QtxD9",
+                          "name": "Regalo 1",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "jI4VB",
+                              "name": "Gift 1",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KPj7p",
+                          "name": "Regalo 2",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ygviq",
+                              "name": "Gift 2",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tqO8D",
+                          "name": "Regalo 3",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Gzl7m",
+                              "name": "Gift 3",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "asPfm",
+                          "name": "Regalo 4",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "t14XDv",
+                              "name": "Gift 4",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nt0B5",
+                          "name": "Regalo 5",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "m3pFT",
+                              "name": "Gift 5",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "E3mrH8",
+                          "name": "Regalo 6",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "BA6LN",
+                              "name": "Gift 6",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rk25s",
+                          "name": "Regalo 7",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "yaS5h",
+                              "name": "Gift 7",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "oLHhA",
+                          "name": "Regalo 8",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "H6BkRj",
+                              "name": "Gift 8",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NDEga",
+                          "name": "Regalo 9",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "V4V2A",
+                              "name": "Gift 9",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Lb7ez",
+                          "name": "Regalo 10",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "KkSFw",
+                              "name": "Gift 10",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sUx8F",
+                      "name": "Fila 2",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "b9B5gx",
+                          "name": "Regalo 11",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Z5moaq",
+                              "name": "Gift 11",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ifCnf",
+                          "name": "Regalo 12",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "X8l1k",
+                              "name": "Gift 12",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "S6I2q2",
+                          "name": "Regalo 13",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "gj9Nd",
+                              "name": "Gift 13",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nAgFV",
+                          "name": "Regalo 14",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "BKMfl",
+                              "name": "Gift 14",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "adfQx",
+                          "name": "Regalo 15",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "G9cqF",
+                              "name": "Gift 15",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "L68wc",
+                          "name": "Regalo 16",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "LmVeR",
+                              "name": "Gift 16",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zkLbM",
+                          "name": "Regalo 17",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "z33hak",
+                              "name": "Gift 17",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cuUhH",
+                          "name": "Regalo 18",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "F1gva4",
+                              "name": "Gift 18",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jx3js",
+                          "name": "Regalo 19",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "B6FUfH",
+                              "name": "Gift 19",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "epKx9",
+                          "name": "Regalo 20",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "LjNlV",
+                              "name": "Gift 20",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Flz8a",
+                      "name": "Fila 3",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ZDyDv",
+                          "name": "Regalo 21",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "wBGTN",
+                              "name": "Gift 21",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "G4uj6",
+                          "name": "Regalo 22",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "z5aeR",
+                              "name": "Gift 22",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V1GNK",
+                          "name": "Regalo 23",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "cIT8G",
+                              "name": "Gift 23",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HTaEm",
+                          "name": "Regalo 24",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "log4Z",
+                              "name": "Gift 24",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bCd0J",
+                          "name": "Regalo 25",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "XYR72",
+                              "name": "Gift 25",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "z32ZRq",
+                          "name": "Regalo 26",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "sDJH2",
+                              "name": "Gift 26",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OBMR5",
+                          "name": "Regalo 27",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "FzYAR",
+                              "name": "Gift 27",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "D3BQz",
+                          "name": "Regalo 28",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "rOPSw",
+                              "name": "Gift 28",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "p6Wxgb",
+                          "name": "Regalo 29",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "rY2Rb",
+                              "name": "Gift 29",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "I8z1wI",
+                          "name": "Regalo 30",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "a29uau",
+                              "name": "Gift 30",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Pudac",
+                      "name": "Fila 4",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "n9POWI",
+                          "name": "Regalo 31",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "RDevy",
+                              "name": "Gift 31",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UXozo",
+                          "name": "Regalo 32",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "pzm6v",
+                              "name": "Gift 32",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lzZwD",
+                          "name": "Regalo 33",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "sP84A",
+                              "name": "Gift 33",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FqcRt",
+                          "name": "Regalo 34",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "mNH8D",
+                              "name": "Gift 34",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cp9xr",
+                          "name": "Regalo 35",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "G4nNt",
+                              "name": "Gift 35",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "oVO01",
+                          "name": "Regalo 36",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "u2EDs",
+                              "name": "Gift 36",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Mpctt",
+                          "name": "Regalo 37",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "vgWLi",
+                              "name": "Gift 37",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wCxUN",
+                          "name": "Regalo 38",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "l5VJeN",
+                              "name": "Gift 38",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bhSgJ",
+                          "name": "Regalo 39",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "zkGVd",
+                              "name": "Gift 39",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "o6fo5c",
+                          "name": "Regalo 40",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "MIoyw",
+                              "name": "Gift 40",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jvFLI",
+                      "name": "Fila 5",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "pNRMe",
+                          "name": "Regalo 41",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "WXnJB",
+                              "name": "Gift 41",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BIAoN",
+                          "name": "Regalo 42",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "$status-recaudando",
+                          "strokeWidth": 1.2,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "YMWpm",
+                              "name": "Gift 42",
+                              "width": 11,
+                              "height": 11,
+                              "library": "lucide",
+                              "icon": "gift",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "w0alfL",
+                          "name": "Regalo 43",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O624Q",
+                          "name": "Regalo 44",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PzgWS",
+                          "name": "Regalo 45",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m2V8s",
+                          "name": "Regalo 46",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "d3iKaQ",
+                          "name": "Regalo 47",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nAIEC",
+                          "name": "Regalo 48",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a92OC",
+                          "name": "Regalo 49",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F8gs5",
+                          "name": "Regalo 50",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IZRm8",
+                      "name": "Fila 6",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "V8Mxd",
+                          "name": "Regalo 51",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "i7oWpn",
+                          "name": "Regalo 52",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nOOTZ",
+                          "name": "Regalo 53",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "aTeLv",
+                          "name": "Regalo 54",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uXXES",
+                          "name": "Regalo 55",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZQwmU",
+                          "name": "Regalo 56",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "DQl3M",
+                          "name": "Regalo 57",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wFq7Y",
+                          "name": "Regalo 58",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yD7r0",
+                          "name": "Regalo 59",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jr3f0",
+                          "name": "Regalo 60",
+                          "width": 26,
+                          "height": 20,
+                          "stroke": "#D5CBB8",
+                          "strokeWidth": 1.2,
+                          "fill": "$card-cal",
+                          "cornerRadius": 5,
+                          "justifyContent": "center",
+                          "alignItems": "center"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yA1rd",
+              "name": "Tarjeta Postal Evidencia",
+              "width": "fill_container",
+              "height": 152,
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": 16,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "cwHMH",
+                  "x": 10,
+                  "y": 10,
+                  "name": "Foto Evidencia Galapa",
+                  "width": 338,
+                  "height": 102,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/generated.png",
+                    "mode": "cover"
+                  },
+                  "cornerRadius": 10
+                },
+                {
+                  "type": "text",
+                  "id": "wOYXD",
+                  "x": 12,
+                  "y": 120,
+                  "name": "Postal Caption",
+                  "fill": "$text-tinta",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                  "content": "Lote #1 · Juguetería local"
+                },
+                {
+                  "type": "text",
+                  "id": "VNryA",
+                  "x": 12,
+                  "y": 135,
+                  "name": "Postal Fecha",
+                  "fill": "$text-sec",
+                  "fontFamily": "$font-body",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "content": "Actualizado hoy · 42 juguetes reservados"
+                },
+                {
+                  "type": "frame",
+                  "id": "BMYVU",
+                  "x": 264,
+                  "y": 72,
+                  "name": "Sello Verificado en Galapa",
+                  "rotation": -8,
+                  "width": 74,
+                  "height": 74,
+                  "stroke": "$status-verificado",
+                  "strokeWidth": 2,
+                  "fill": "#E8F5EE",
+                  "cornerRadius": 99,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Dofxj",
+                      "name": "Stamp Check",
+                      "width": 14,
+                      "height": 14,
+                      "library": "lucide",
+                      "icon": "badge-check",
+                      "fill": "$status-verificado"
+                    },
+                    {
+                      "type": "text",
+                      "id": "W8JXYT",
+                      "name": "Stamp L1",
+                      "fill": "$status-verificado",
+                      "fontFamily": "$font-body",
+                      "fontSize": 8,
+                      "fontWeight": "800",
+                      "letterSpacing": 0.4,
+                      "content": "VERIFICADO"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fRJvZ",
+                      "name": "Stamp L2",
+                      "fill": "$status-verificado",
+                      "fontFamily": "$font-body",
+                      "fontSize": 9,
+                      "fontWeight": "700",
+                      "content": "en Galapa"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JVeTX",
+              "name": "Acciones Panel",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "qQFJV",
+                  "name": "Btn Compartir QR WhatsApp",
+                  "width": "fill_container",
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$card-cal",
+                  "cornerRadius": 12,
+                  "gap": 8,
+                  "padding": [
+                    11,
+                    14
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "KkoZf",
+                      "name": "QR Icon",
+                      "width": 16,
+                      "height": 16,
+                      "library": "lucide",
+                      "icon": "qr-code",
+                      "fill": "$status-verificado"
+                    },
+                    {
+                      "type": "text",
+                      "id": "y8fDd",
+                      "name": "WA Label",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "700",
+                      "content": "Compartir QR por WhatsApp"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WibYE",
+                  "name": "Btn Aportar Galapa",
+                  "width": "fill_container",
+                  "fill": "$accent-cayena",
+                  "cornerRadius": 12,
+                  "gap": 8,
+                  "padding": [
+                    13,
+                    16
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "VjziK",
+                      "name": "CTA2 Label",
+                      "fill": "$card-cal",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "700",
+                      "content": "Aportar a Galapa"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "l9ZF8",
+          "x": 940,
+          "y": 0,
+          "name": "03 - Aporte en 2 toques",
+          "width": 390,
+          "height": 844,
+          "fill": "$bg-arena",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "N34n2",
+              "x": 16,
+              "y": 52,
+              "name": "Fondo Contextual Galapa",
+              "opacity": 0.45,
+              "width": 358,
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vElSw",
+                  "name": "Bg Muni",
+                  "fill": "$text-sec",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "700",
+                  "content": "Galapa, Atlántico"
+                },
+                {
+                  "type": "text",
+                  "id": "wcLi2",
+                  "name": "Bg Title",
+                  "fill": "$text-tinta",
+                  "fontFamily": "$font-display",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "60 juguetes para Galapa"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "sapsw",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "width": 390,
+              "height": 844,
+              "fill": "#1C191748"
+            },
+            {
+              "type": "frame",
+              "id": "TF9mt",
+              "x": 0,
+              "y": 112,
+              "name": "Modal Aporte 2 Toques",
+              "width": 390,
+              "height": 732,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#1C191724",
+                "offset": {
+                  "x": 0,
+                  "y": -8
+                },
+                "blur": 28
+              },
+              "stroke": "$border-arena",
+              "strokeWidth": 1,
+              "fill": "$card-cal",
+              "cornerRadius": [
+                24,
+                24,
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                12,
+                20,
+                28,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "qpu2K",
+                  "name": "Handle Wrap",
+                  "width": "fill_container",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "U3cJM",
+                      "name": "Drag Handle",
+                      "width": 40,
+                      "height": 4,
+                      "fill": "$border-arena",
+                      "cornerRadius": 99
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QOFCM",
+                  "name": "Modal Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Xqdsm",
+                      "name": "Modal Title Wrap",
+                      "width": 280,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "o7Jji",
+                          "name": "Modal Title",
+                          "width": "fill_container",
+                          "fill": "$text-tinta",
+                          "fontFamily": "$font-display",
+                          "fontSize": 24,
+                          "fontWeight": "700",
+                          "lineHeight": 1.15,
+                          "content": "Aporte en 2 toques",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "MLrQI",
+                          "name": "Modal Subtitle",
+                          "width": "fill_container",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "content": "60 juguetes para Galapa · Quedan 18 disponibles",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TMtDS",
+                      "name": "Btn Cerrar Modal",
+                      "width": 34,
+                      "height": 34,
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$bg-arena",
+                      "cornerRadius": 99,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "LDk8J",
+                          "name": "Close X",
+                          "width": 16,
+                          "height": 16,
+                          "library": "lucide",
+                          "icon": "x",
+                          "fill": "$text-tinta"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rsf3A",
+                  "name": "Selector Monto",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Xlgx8",
+                      "name": "Paso 1 Label",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "content": "1. Elige cuántos juguetes quieres sumar"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v4mVx",
+                      "name": "Opcion 1 juguete ($30.000)",
+                      "width": "fill_container",
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal",
+                      "cornerRadius": 14,
+                      "padding": [
+                        13,
+                        14
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "W10s2",
+                          "name": "Left 1 juguete ($30.000)",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "J6ovP",
+                              "name": "IcBox 1 juguete ($30.000)",
+                              "width": 34,
+                              "height": 34,
+                              "fill": "$bg-arena",
+                              "cornerRadius": 10,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "ZJIde",
+                                  "name": "Ic 1 juguete ($30.000)",
+                                  "width": 16,
+                                  "height": 16,
+                                  "library": "lucide",
+                                  "icon": "gift",
+                                  "fill": "$text-sec"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "tKj1r",
+                              "name": "TxtCol 1 juguete ($30.000)",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iW51d",
+                                  "name": "Opt Title 1 juguete ($30.000)",
+                                  "fill": "$text-tinta",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 15,
+                                  "fontWeight": "700",
+                                  "content": "1 juguete ($30.000)"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "S6Nd5",
+                                  "name": "Opt Sub 1 juguete ($30.000)",
+                                  "fill": "$text-sec",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "Un regalo completo en Villa Olímpica"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "dCu7Z",
+                          "name": "Unselected Radio",
+                          "width": 20,
+                          "height": 20,
+                          "stroke": "$border-arena",
+                          "strokeWidth": 1.5
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ofpm3",
+                      "name": "Opcion 2 juguetes ($60.000)",
+                      "width": "fill_container",
+                      "stroke": "$accent-cayena",
+                      "strokeWidth": 2,
+                      "fill": "#FDF2EE",
+                      "cornerRadius": 14,
+                      "padding": [
+                        13,
+                        14
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "SnPbs",
+                          "name": "Left 2 juguetes ($60.000)",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "KOq3F",
+                              "name": "IcBox 2 juguetes ($60.000)",
+                              "width": 34,
+                              "height": 34,
+                              "fill": "$accent-cayena",
+                              "cornerRadius": 10,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "K5WBj7",
+                                  "name": "Ic 2 juguetes ($60.000)",
+                                  "width": 16,
+                                  "height": 16,
+                                  "library": "lucide",
+                                  "icon": "sparkles",
+                                  "fill": "$card-cal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aTd4K",
+                              "name": "TxtCol 2 juguetes ($60.000)",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "F3Yput",
+                                  "name": "Opt Title 2 juguetes ($60.000)",
+                                  "fill": "$text-tinta",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 15,
+                                  "fontWeight": "700",
+                                  "content": "2 juguetes ($60.000)"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "iUImE",
+                                  "name": "Opt Sub 2 juguetes ($60.000)",
+                                  "fill": "$text-sec",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "Aporte más elegido en Galapa"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m3PvuD",
+                          "name": "Selected Radio",
+                          "width": 22,
+                          "height": 22,
+                          "fill": "$accent-cayena",
+                          "cornerRadius": 99,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "G1MC3",
+                              "name": "Chk Icon",
+                              "width": 13,
+                              "height": 13,
+                              "library": "lucide",
+                              "icon": "check",
+                              "fill": "$card-cal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WzWVv",
+                      "name": "Opcion Otro valor",
+                      "width": "fill_container",
+                      "stroke": "$border-arena",
+                      "strokeWidth": 1,
+                      "fill": "$card-cal",
+                      "cornerRadius": 14,
+                      "padding": [
+                        13,
+                        14
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Z30KJB",
+                          "name": "Left Otro valor",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "CLD9o",
+                              "name": "IcBox Otro valor",
+                              "width": 34,
+                              "height": 34,
+                              "fill": "$bg-arena",
+                              "cornerRadius": 10,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "Jm2yx",
+                                  "name": "Ic Otro valor",
+                                  "width": 16,
+                                  "height": 16,
+                                  "library": "lucide",
+                                  "icon": "pencil",
+                                  "fill": "$text-sec"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "A8KWQ",
+                              "name": "TxtCol Otro valor",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "yiGAd",
+                                  "name": "Opt Title Otro valor",
+                                  "fill": "$text-tinta",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 15,
+                                  "fontWeight": "700",
+                                  "content": "Otro valor"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "z8xWfE",
+                                  "name": "Opt Sub Otro valor",
+                                  "fill": "$text-sec",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "Ingresa el monto en COP que prefieras"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "eXKQy",
+                          "name": "Unselected Radio",
+                          "width": 20,
+                          "height": 20,
+                          "stroke": "$border-arena",
+                          "strokeWidth": 1.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Q5sSXK",
+                  "name": "Desglose Aporte y Propina",
+                  "width": "fill_container",
+                  "stroke": "$border-arena",
+                  "strokeWidth": 1,
+                  "fill": "$bg-arena",
+                  "cornerRadius": 16,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pwnjY",
+                      "name": "Split Title",
+                      "fill": "$text-tinta",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "content": "2. Separación clara de tu aporte"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RXfuG",
+                      "name": "Barra Separadora Aporte",
+                      "width": "fill_container",
+                      "height": 12,
+                      "gap": 3,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "r1O25e",
+                          "name": "Segmento Barrio",
+                          "width": 296,
+                          "height": 12,
+                          "fill": "$status-caja",
+                          "cornerRadius": [
+                            99,
+                            3,
+                            3,
+                            99
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "te1HU",
+                          "name": "Segmento Propina",
+                          "width": 21,
+                          "height": 12,
+                          "fill": "$status-recaudando",
+                          "cornerRadius": [
+                            3,
+                            99,
+                            99,
+                            3
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y4HZX",
+                      "name": "Fila Barrio",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "K1o6rJ",
+                          "name": "Left Barrio",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "L1w3K",
+                              "name": "Dot Barrio",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "$status-caja"
+                            },
+                            {
+                              "type": "text",
+                              "id": "N2dXV",
+                              "name": "Lbl Barrio",
+                              "fill": "$text-tinta",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600",
+                              "content": "Aporte al barrio (100% juguetes)"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "X0xFe",
+                          "name": "Val Barrio",
+                          "fill": "$text-tinta",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "$60.000 COP"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v18sX",
+                      "name": "Fila Propina",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GhKvy",
+                          "name": "Left Propina",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "kpBtB",
+                              "name": "Dot Propina",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "$status-recaudando"
+                            },
+                            {
+                              "type": "text",
+                              "id": "l8igha",
+                              "name": "Lbl Propina",
+                              "fill": "$text-sec",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "500",
+                              "content": "Propina voluntaria Farol (opcional)"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "R7Odzg",
+                          "name": "Val Propina",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600",
+                          "content": "$3.000 COP"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "saXqV",
+                      "name": "Opciones Propina",
+                      "width": "fill_container",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "girdb",
+                          "name": "Tip Sin propina ($0)",
+                          "stroke": "$border-arena",
+                          "strokeWidth": 1,
+                          "fill": "$card-cal",
+                          "cornerRadius": 99,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "g3Ji1x",
+                              "name": "Tip Txt Sin propina ($0)",
+                              "fill": "$text-sec",
+                              "fontFamily": "$font-body",
+                              "fontSize": 11,
+                              "fontWeight": "600",
+                              "content": "Sin propina ($0)"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "smIp9",
+                          "name": "Tip $3.000 (5%)",
+                          "stroke": "$text-tinta",
+                          "strokeWidth": 1,
+                          "fill": "$text-tinta",
+                          "cornerRadius": 99,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "KF804",
+                              "name": "Tip Txt $3.000 (5%)",
+                              "fill": "$card-cal",
+                              "fontFamily": "$font-body",
+                              "fontSize": 11,
+                              "fontWeight": "600",
+                              "content": "$3.000 (5%)"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xjydS",
+                          "name": "Tip $5.000",
+                          "stroke": "$border-arena",
+                          "strokeWidth": 1,
+                          "fill": "$card-cal",
+                          "cornerRadius": 99,
+                          "padding": [
+                            5,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "T8G2kF",
+                              "name": "Tip Txt $5.000",
+                              "fill": "$text-sec",
+                              "fontFamily": "$font-body",
+                              "fontSize": 11,
+                              "fontWeight": "600",
+                              "content": "$5.000"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qnAeW",
+                  "name": "Footer Aporte",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "oIDNF",
+                      "name": "Total Row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bvA3r",
+                          "name": "Total Label",
+                          "fill": "$text-sec",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Total a aportar · Nequi / PSE"
+                        },
+                        {
+                          "type": "text",
+                          "id": "I6SGso",
+                          "name": "Total Amount",
+                          "fill": "$text-tinta",
+                          "fontFamily": "$font-display",
+                          "fontSize": 20,
+                          "fontWeight": "700",
+                          "content": "$63.000 COP"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "O1Hrta",
+                      "name": "Btn Cayena Aportar",
+                      "width": "fill_container",
+                      "fill": "$accent-cayena",
+                      "cornerRadius": 14,
+                      "gap": 8,
+                      "padding": [
+                        15,
+                        20
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "yAwOo",
+                          "name": "CTA3 Label",
+                          "fill": "$card-cal",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "content": "Aportar a Galapa"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "BylRM",
+                          "name": "CTA3 Heart",
+                          "width": 16,
+                          "height": 16,
+                          "library": "lucide",
+                          "icon": "heart",
+                          "fill": "$card-cal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "fQNRu",
+                      "name": "Microcopy Confianza",
+                      "width": "fill_container",
+                      "fill": "$text-sec",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "Recibo inmediato · Tu aporte enciende 2 juguetes en el mapa",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg-arena": {
+      "type": "color",
+      "value": "#FAF6EF"
+    },
+    "card-cal": {
+      "type": "color",
+      "value": "#FFFDF9"
+    },
+    "border-arena": {
+      "type": "color",
+      "value": "#E6DDD0"
+    },
+    "text-tinta": {
+      "type": "color",
+      "value": "#1C1917"
+    },
+    "text-sec": {
+      "type": "color",
+      "value": "#61584F"
+    },
+    "accent-cayena": {
+      "type": "color",
+      "value": "#D94E28"
+    },
+    "status-recaudando": {
+      "type": "color",
+      "value": "#E69F00"
+    },
+    "status-caja": {
+      "type": "color",
+      "value": "#0D6E7A"
+    },
+    "status-verificado": {
+      "type": "color",
+      "value": "#1A7F4B"
+    },
+    "font-display": {
+      "type": "string",
+      "value": "Bricolage Grotesque"
+    },
+    "font-body": {
+      "type": "string",
+      "value": "Plus Jakarta Sans"
+    }
+  },
+  "fileToken": "6eccb8ed-b350-4376-8949-e492050bfb78"
+}
