@@ -1,122 +1,144 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useMemo, useState } from 'react'
+import { AtlanticoMap } from './features/map'
+import { CampaignPanel } from './features/campaign-panel'
+import { DonateModal, type DonationPayload } from './features/donate-flow'
+import { RoleActionsPanel, cloneCampaign } from './features/role-actions'
+import { galapaCampaigns } from './shared/mocks/galapa'
+import type { Campaign } from './shared/types/campaign'
+import { releaseEscrowStage, uploadEvidence } from './services'
 
-function App() {
-  const [count, setCount] = useState(0)
+type Screen = 'map' | 'campaign'
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function upsertCampaign(list: Campaign[], next: Campaign): Campaign[] {
+  const exists = list.some((c) => c.id === next.id)
+  if (!exists) return [...list, next]
+  return list.map((c) => (c.id === next.id ? next : c))
 }
 
-export default App
+function applyDonation(campaign: Campaign, payload: DonationPayload): Campaign {
+  const next = cloneCampaign(campaign)
+  next.raisedCop = Math.min(next.goalCop, next.raisedCop + payload.amountCop)
+  next.itemCurrent = Math.min(
+    next.itemTarget,
+    next.itemCurrent + payload.itemsCount,
+  )
+  if (next.raisedCop >= next.goalCop || next.itemCurrent >= next.itemTarget) {
+    // Meta lista; la fundación libera etapa 1 con cotización desde roles.
+  }
+  return next
+}
+
+export default function App() {
+  const [campaigns, setCampaigns] = useState<Campaign[]>(() =>
+    galapaCampaigns.map(cloneCampaign),
+  )
+  const [selectedId, setSelectedId] = useState<string>(
+    galapaCampaigns[0]?.id ?? '',
+  )
+  const [screen, setScreen] = useState<Screen>('map')
+  const [donateOpen, setDonateOpen] = useState(false)
+
+  const selected = useMemo(
+    () => campaigns.find((c) => c.id === selectedId) ?? campaigns[0],
+    [campaigns, selectedId],
+  )
+
+  function selectCampaign(campaign: Campaign) {
+    setSelectedId(campaign.id)
+  }
+
+  function openCampaign(campaign: Campaign) {
+    setSelectedId(campaign.id)
+    setScreen('campaign')
+  }
+
+  function updateSelected(next: Campaign) {
+    setCampaigns((prev) => upsertCampaign(prev, next))
+    setSelectedId(next.id)
+  }
+
+  async function handleConfirmDonation(payload: DonationPayload) {
+    if (!selected) return
+    const next = applyDonation(selected, payload)
+    updateSelected(next)
+
+    // Best-effort: sella un recibo público (fallback mock si no hay Pinata).
+    void uploadEvidence({
+      fileName: `aporte-${payload.campaignId}.json`,
+      content: JSON.stringify(payload),
+      label: 'Recibo de aporte',
+    })
+  }
+
+  async function handleCampaignFromRoles(next: Campaign) {
+    const prev = campaigns.find((c) => c.id === next.id)
+    updateSelected(next)
+
+    if (!prev) return
+
+    if (prev.status === 'recaudando' && next.status === 'resguardo') {
+      void releaseEscrowStage({ campaignId: next.id, stage: 1 })
+      void uploadEvidence({
+        fileName: `cotizacion-${next.id}.json`,
+        content: JSON.stringify({ campaignId: next.id, stage: 1 }),
+        label: 'Cotización del proveedor',
+      })
+    }
+
+    if (prev.status === 'resguardo' && next.status === 'verificado') {
+      void releaseEscrowStage({ campaignId: next.id, stage: 2 })
+      void uploadEvidence({
+        fileName: `entrega-${next.id}.json`,
+        content: JSON.stringify({ campaignId: next.id, stage: 2 }),
+        label: 'Comprobante de entrega',
+      })
+    }
+  }
+
+  if (!selected) {
+    return (
+      <div className="flex min-h-svh items-center justify-center bg-[var(--bg-arena)] text-[var(--ink-cafe)]">
+        No hay campañas para mostrar.
+      </div>
+    )
+  }
+
+  return (
+    <div className="farol-app min-h-svh bg-[var(--bg-arena)] text-[var(--ink-cafe)]">
+      {screen === 'map' ? (
+        <AtlanticoMap
+          campaigns={campaigns}
+          selectedCampaignId={selected.id}
+          onSelectCampaign={selectCampaign}
+          onOpenCampaign={openCampaign}
+        />
+      ) : (
+        <div className="mx-auto flex min-h-svh w-full max-w-md flex-col gap-4 pb-8">
+          <CampaignPanel
+            campaign={selected}
+            onBack={() => setScreen('map')}
+            onDonateClick={() => setDonateOpen(true)}
+            onInspectReceipt={(url) => {
+              window.open(url, '_blank', 'noopener,noreferrer')
+            }}
+          />
+
+          <div className="px-4">
+            <RoleActionsPanel
+              key={`${selected.id}-${selected.status}-${selected.itemCurrent}-${selected.raisedCop}`}
+              campaign={selected}
+              onCampaignChange={handleCampaignFromRoles}
+            />
+          </div>
+        </div>
+      )}
+
+      <DonateModal
+        campaign={selected}
+        isOpen={donateOpen}
+        onClose={() => setDonateOpen(false)}
+        onConfirmDonation={handleConfirmDonation}
+      />
+    </div>
+  )
+}
