@@ -1,0 +1,244 @@
+.farol-roles {
+  --ra-bg: var(--bg-arena, #faf6ef);
+  --ra-surface: var(--surface-cal, #fffdf9);
+  --ra-border: var(--border-piedra, #e6ddd0);
+  --ra-ink: var(--ink-cafe, #1c1917);
+  --ra-muted: var(--ink-barro, #61584f);
+  --ra-cta: var(--brand-cayena, #d94e28);
+  --ra-recaudando: var(--state-recaudando, #e69f00);
+  --ra-resguardo: var(--state-resguardo, #0d6e7a);
+  --ra-verificado: var(--state-verificado, #1a7f4b);
+
+  color: var(--ra-ink);
+  background: var(--ra-bg);
+  border: 1px solid var(--ra-border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem 1.25rem;
+  text-align: left;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.farol-roles__title {
+  font-family: 'Bricolage Grotesque', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+.farol-roles__hint {
+  margin: 0 0 1rem;
+  color: var(--ra-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.farol-roles__switch {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.farol-roles__switch button {
+  flex: 1;
+  min-width: 6.5rem;
+  border: 1px solid var(--ra-border);
+  background: var(--ra-surface);
+  color: var(--ra-muted);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.farol-roles__switch button[aria-pressed='true'] {
+  color: var(--ra-ink);
+  border-color: var(--ra-ink);
+  box-shadow: inset 0 0 0 1px var(--ra-ink);
+}
+
+.farol-roles__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.farol-roles__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.farol-roles__badge--recaudando {
+  background: var(--ra-recaudando);
+}
+
+.farol-roles__badge--resguardo {
+  background: var(--ra-resguardo);
+}
+
+.farol-roles__badge--verificado {
+  background: var(--ra-verificado);
+}
+
+.farol-roles__progress {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  color: var(--ra-muted);
+}
+
+.farol-roles__panel {
+  background: var(--ra-surface);
+  border: 1px solid var(--ra-border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.farol-roles__panel h3 {
+  font-family: 'Bricolage Grotesque', Georgia, serif;
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.farol-roles__panel p {
+  margin: 0 0 0.85rem;
+  color: var(--ra-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.farol-roles__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.farol-roles__btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.farol-roles__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.farol-roles__btn--primary {
+  background: var(--ra-cta);
+  color: #fff;
+}
+
+.farol-roles__btn--secondary {
+  background: transparent;
+  color: var(--ra-ink);
+  border: 1px solid var(--ra-border);
+}
+
+.farol-roles__btn--confirm {
+  background: var(--ra-verificado);
+  color: #fff;
+}
+
+.farol-roles__list {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.farol-roles__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+  background: var(--ra-bg);
+  border: 1px solid var(--ra-border);
+}
+
+.farol-roles__list a {
+  color: var(--ra-resguardo);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.farol-roles__list a:hover {
+  text-decoration: underline;
+}
+
+.farol-roles__toast {
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--ra-border);
+  background: var(--ra-bg);
+  color: var(--ra-ink);
+}
+
+.farol-roles__toast--error {
+  border-color: color-mix(in srgb, var(--ra-cta) 45%, var(--ra-border));
+  color: var(--ra-cta);
+}
+
+.farol-roles__toast--ok {
+  border-color: color-mix(in srgb, var(--ra-verificado) 40%, var(--ra-border));
+  color: var(--ra-verificado);
+}
+
+.farol-roles__stations {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+}
+
+.farol-roles__station {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--ra-border);
+}
+
+.farol-roles__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--ra-border);
+}
+
+.farol-roles__dot.is-done {
+  background: var(--ra-verificado);
+}
+
+.farol-roles__privacy {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ra-muted);
+  line-height: 1.4;
+}
