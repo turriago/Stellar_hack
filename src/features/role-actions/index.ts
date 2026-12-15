@@ -11,5 +11,6 @@ export {
   canApprove,
   cloneCampaign,
   formatCop,
+  reportInconsistency,
   statusLabel,
 } from './campaignActions'

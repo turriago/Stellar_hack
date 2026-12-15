@@ -44,7 +44,7 @@ export const WhatsAppQrModal: React.FC<WhatsAppQrModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-piedra,#e6ddd0)] bg-[var(--bg-arena,#faf6ef)] text-[var(--ink-cafe,#1c1917)]"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border-piedra,#e6ddd0)] bg-[var(--bg-arena,#faf6ef)] text-[var(--ink-cafe,#1c1917)]"
           >
             <X className="h-4 w-4" />
           </button>

@@ -42,13 +42,13 @@ export const GiftGrid: React.FC<GiftGridProps> = ({
               type="button"
               onClick={() => setSelectedIndex(isSelected ? null : idx)}
               title={`${itemLabel} #${idx + 1} · $${unitCop.toLocaleString('es-CO')} COP`}
-              className={`flex h-6 items-center justify-center rounded-[5px] border transition ${
+              className={`flex min-h-9 items-center justify-center rounded-[5px] border transition sm:min-h-11 ${
                 lit
                   ? 'border-[var(--state-recaudando,#e69f00)] bg-[var(--state-recaudando,#e69f00)] text-[var(--surface-cal,#fffdf9)]'
                   : 'border-[#D5CBB8] bg-[var(--surface-cal,#fffdf9)] text-transparent hover:border-[var(--brand-cayena,#d94e28)]'
               } ${isSelected ? 'ring-2 ring-[var(--ink-cafe,#1c1917)] ring-offset-1' : ''}`}
             >
-              {lit && <Gift className="h-3 w-3" />}
+              {lit && <Gift className="h-3.5 w-3.5" />}
             </button>
           )
         })}

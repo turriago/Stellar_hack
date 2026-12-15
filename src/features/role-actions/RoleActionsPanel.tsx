@@ -6,6 +6,7 @@ import {
   attachQuote,
   cloneCampaign,
   formatCop,
+  reportInconsistency,
   statusLabel,
 } from './campaignActions'
 import { CiudadanoPanel } from './CiudadanoPanel'
@@ -23,6 +24,10 @@ export interface RoleActionsPanelProps {
   onCampaignChange?: (campaign: Campaign) => void
   /** Notifica cambio de rol. */
   onRoleChange?: (role: Role) => void
+  /** Ciudadano: abrir flujo de aporte. */
+  onDonate?: () => void
+  /** Ciudadano: abrir afiche QR / WhatsApp. */
+  onShareQr?: () => void
 }
 
 type Toast = { kind: 'ok' | 'error'; message: string } | null
@@ -39,6 +44,8 @@ export function RoleActionsPanel({
   initialRole = 'ciudadano',
   onCampaignChange,
   onRoleChange,
+  onDonate,
+  onShareQr,
 }: RoleActionsPanelProps) {
   const [role, setRole] = useState<Role>(initialRole)
   const [campaign, setCampaign] = useState(() => cloneCampaign(seed))
@@ -60,16 +67,21 @@ export function RoleActionsPanel({
     setToast(null)
   }
 
-  async function run(action: () => Campaign | { campaign: Campaign; ok: boolean; reason?: string }, okMsg: string) {
+  async function run(
+    action: () => Campaign | { campaign: Campaign; ok: boolean; reason?: string },
+    okMsg: string,
+  ) {
     setBusy(true)
     setToast(null)
     try {
-      // Simula latencia de servicio (IPFS / caja segura) sin acoplar a src/services aquí.
       await new Promise((r) => setTimeout(r, 280))
       const result = action()
       if ('ok' in result) {
         if (!result.ok) {
-          setToast({ kind: 'error', message: result.reason ?? 'No se pudo completar la acción.' })
+          setToast({
+            kind: 'error',
+            message: result.reason ?? 'No se pudo completar la acción.',
+          })
           return
         }
         publish(result.campaign)
@@ -88,7 +100,8 @@ export function RoleActionsPanel({
       <h2 className="farol-roles__title">Vista de demo</h2>
       <p className="farol-roles__hint">
         Cambia de rol para recaudar confianza: ciudadano audita, fundación carga
-        comprobantes y el veedor confirma la entrega.
+        comprobantes y el veedor confirma la entrega
+        {campaign.veedorName ? ` (${campaign.veedorName})` : ''}.
       </p>
 
       <RoleSwitcher value={role} onChange={changeRole} />
@@ -101,7 +114,13 @@ export function RoleActionsPanel({
         </span>
       </div>
 
-      {role === 'ciudadano' ? <CiudadanoPanel campaign={campaign} /> : null}
+      {role === 'ciudadano' ? (
+        <CiudadanoPanel
+          campaign={campaign}
+          onDonate={onDonate}
+          onShareQr={onShareQr}
+        />
+      ) : null}
 
       {role === 'fundacion' ? (
         <>
@@ -172,9 +191,13 @@ export function RoleActionsPanel({
           onApprove={() =>
             run(
               () => approveDelivery(campaign),
-              'Entrega confirmada. Se libera el 60% restante de la caja segura.',
+              'Entrega confirmada. Se libera el pago restante de la caja segura.',
             )
           }
+          onReportInconsistency={() => {
+            const result = reportInconsistency(campaign)
+            setToast({ kind: 'error', message: result.message })
+          }}
         />
       ) : null}
 

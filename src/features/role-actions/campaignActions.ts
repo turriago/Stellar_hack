@@ -116,3 +116,15 @@ export function approveDelivery(campaign: Campaign): { campaign: Campaign; ok: b
 export function canApprove(campaign: Campaign): boolean {
   return campaign.status === 'resguardo' && hasDeliveryBundle(campaign)
 }
+
+/** Solo registra el reporte en UI; no altera la caja segura. */
+export function reportInconsistency(campaign: Campaign): {
+  campaign: Campaign
+  message: string
+} {
+  const veedor = campaign.veedorName ?? 'El veedor'
+  return {
+    campaign: cloneCampaign(campaign),
+    message: `${veedor} reportó una inconsistencia. La caja segura permanece retenida hasta nueva revisión.`,
+  }
+}

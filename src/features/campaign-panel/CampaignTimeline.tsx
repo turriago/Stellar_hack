@@ -19,24 +19,24 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
   const stations = [
     {
       id: 'meta',
-      label: 'Meta',
+      label: 'Meta reunida',
       sub: `${campaign.itemTarget} ${campaign.itemLabel}`,
       color: '#1A7F4B',
       done: goalReached || campaign.status !== 'recaudando',
     },
     {
       id: m1?.id ?? 'cotizacion',
-      label: `${m1?.label ?? 'Cotización'} ${m1?.percent ?? 40}%`,
+      label: 'Etapa 1: Cotización (40%)',
       sub: formatCop(Math.round(campaign.goalCop * ((m1?.percent ?? 40) / 100))),
       color: '#0D6E7A',
-      done: Boolean(m1?.completed),
+      done: Boolean(m1?.completed) || campaign.status === 'resguardo' || campaign.status === 'verificado',
     },
     {
       id: m2?.id ?? 'entrega',
-      label: `Entrega con foto ${m2?.percent ?? 60}%`,
+      label: 'Etapa 2: Entrega foto y factura (60%)',
       sub: formatCop(Math.round(campaign.goalCop * ((m2?.percent ?? 60) / 100))),
-      color: '#E69F00',
-      done: Boolean(m2?.completed),
+      color: '#1A7F4B',
+      done: Boolean(m2?.completed) || campaign.status === 'verificado',
     },
   ]
 
@@ -46,7 +46,7 @@ export const CampaignTimeline: React.FC<CampaignTimelineProps> = ({
   return (
     <section className="rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-4">
       <h3 className="text-xs font-bold text-[var(--ink-barro,#61584f)]">
-        Ruta de la entrega
+        Ruta de la entrega · Caja segura por etapas
       </h3>
 
       <div className="relative mt-3">

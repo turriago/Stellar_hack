@@ -50,9 +50,10 @@ export const EvidencePostcard: React.FC<EvidencePostcardProps> = ({
         <button
           type="button"
           onClick={() => onInspectReceipt?.(receiptUrl)}
-          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-[var(--state-resguardo,#0d6e7a)] hover:underline"
+          className="mt-1.5 inline-flex min-h-11 items-center gap-1 text-[11px] font-bold text-[var(--state-resguardo,#0d6e7a)] hover:underline"
+          style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
         >
-          <span>Comprobar recibo público</span>
+          <span>Comprobar recibo público ↗</span>
           <ExternalLink className="h-3 w-3" />
         </button>
       </div>

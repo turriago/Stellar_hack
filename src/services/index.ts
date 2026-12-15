@@ -1,5 +1,11 @@
-export { uploadEvidence, receiptUrl } from './ipfs'
-export { releaseEscrowStage, checkStellarReachable } from './stellar'
+export { uploadEvidence, uploadEvidenceToIpfs, receiptUrl } from './ipfs'
+export {
+  releaseEscrowStage,
+  fundCampaignZone,
+  submitMilestoneEvidence,
+  approveAndReleaseMilestone,
+  checkStellarReachable,
+} from './stellar'
 export { getServicesConfig } from './config'
 export type {
   ServiceMode,

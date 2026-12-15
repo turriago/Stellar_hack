@@ -19,8 +19,12 @@ export interface IpfsUploadInput {
 export interface IpfsUploadResult {
   /** Identificador público estable (CID real o mock). */
   publicId: string
+  /** Alias ciudadano del id público. */
+  cid: string
   /** URL para “Comprobar recibo público”. */
   gatewayUrl: string
+  /** Alias de gatewayUrl. */
+  url: string
   label: string
   uploadedAt: string
 }
@@ -40,5 +44,9 @@ export interface EscrowReleaseResult {
   percentReleased: 40 | 60
   /** Referencia ciudadana del movimiento en la caja segura. */
   receiptRef: string
+  /** Hash / id de movimiento (mock o live). */
+  txHash: string
+  /** Visor público testnet. */
+  explorerUrl: string
   releasedAt: string
 }

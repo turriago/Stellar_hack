@@ -43,6 +43,7 @@
 .farol-roles__switch button {
   flex: 1;
   min-width: 6.5rem;
+  min-height: 44px;
   border: 1px solid var(--ra-border);
   background: var(--ra-surface);
   color: var(--ra-muted);
@@ -128,6 +129,7 @@
 .farol-roles__btn {
   border: none;
   border-radius: 8px;
+  min-height: 44px;
   padding: 0.7rem 0.9rem;
   font: inherit;
   font-size: 0.9rem;

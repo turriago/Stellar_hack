@@ -12,41 +12,22 @@ export const galapaCampaigns: Campaign[] = [
     goalCop: 1_800_000,
     raisedCop: 1_260_000,
     status: 'recaudando',
+    veedorName: 'Doña Rosa',
     coordinates: { lat: 10.8967, lng: -74.8592 },
     milestones: [
       {
         id: 'galapa-m1-cotizacion',
         label: 'Cotización',
         percent: 40,
-        completed: true,
-        evidence: [
-          {
-            id: 'galapa-ev-cotizacion',
-            kind: 'factura',
-            label: 'Cotización de juguetes',
-            url: '/mocks/evidence/galapa-cotizacion.pdf',
-          },
-        ],
+        completed: false,
+        evidence: [],
       },
       {
         id: 'galapa-m2-entrega',
         label: 'Entrega',
         percent: 60,
         completed: false,
-        evidence: [
-          {
-            id: 'galapa-ev-foto-entrega',
-            kind: 'foto',
-            label: 'Foto de entrega',
-            url: '/mocks/evidence/galapa-entrega.jpg',
-          },
-          {
-            id: 'galapa-ev-factura-entrega',
-            kind: 'factura',
-            label: 'Factura de compra',
-            url: '/mocks/evidence/galapa-factura.pdf',
-          },
-        ],
+        evidence: [],
       },
     ],
   },
@@ -61,6 +42,7 @@ export const galapaCampaigns: Campaign[] = [
     goalCop: 2_400_000,
     raisedCop: 2_400_000,
     status: 'resguardo',
+    veedorName: 'Don Eliseo',
     coordinates: { lat: 10.9184, lng: -74.7673 },
     milestones: [
       {
@@ -79,9 +61,9 @@ export const galapaCampaigns: Campaign[] = [
       },
       {
         id: 'soledad-m2-compra',
-        label: 'Compra en caja segura',
+        label: 'Entrega',
         percent: 60,
-        completed: true,
+        completed: false,
         evidence: [
           {
             id: 'soledad-ev-factura',
@@ -104,6 +86,7 @@ export const galapaCampaigns: Campaign[] = [
     goalCop: 3_000_000,
     raisedCop: 3_000_000,
     status: 'verificado',
+    veedorName: 'Doña Carmen',
     coordinates: { lat: 10.9639, lng: -74.7964 },
     milestones: [
       {

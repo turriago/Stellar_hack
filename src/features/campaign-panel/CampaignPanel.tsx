@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { ArrowLeft, QrCode, Share2 } from 'lucide-react'
 import type { Campaign } from '../../shared/types/campaign'
 import { CampaignTimeline } from './CampaignTimeline'
@@ -12,6 +12,8 @@ export interface CampaignPanelProps {
   onBack?: () => void
   onDonateClick?: (campaign: Campaign) => void
   onInspectReceipt?: (url: string) => void
+  /** Incrementar para abrir el modal QR desde fuera (roles ciudadano). */
+  openShareSignal?: number
 }
 
 const formatCop = (value: number): string =>
@@ -25,8 +27,13 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
   onBack,
   onDonateClick,
   onInspectReceipt,
+  openShareSignal = 0,
 }) => {
   const [showQrModal, setShowQrModal] = useState(false)
+
+  useEffect(() => {
+    if (openShareSignal > 0) setShowQrModal(true)
+  }, [openShareSignal])
 
   const pct = Math.min(
     100,
@@ -43,7 +50,7 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
           type="button"
           onClick={onBack}
           aria-label="Volver al mapa"
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] text-[var(--ink-cafe,#1c1917)]"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] text-[var(--ink-cafe,#1c1917)]"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -54,7 +61,7 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
           type="button"
           onClick={() => setShowQrModal(true)}
           aria-label="Compartir campaña"
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] text-[var(--ink-cafe,#1c1917)]"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] text-[var(--ink-cafe,#1c1917)]"
         >
           <Share2 className="h-4 w-4" />
         </button>
@@ -81,6 +88,15 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
         >
           {campaign.title}
         </h1>
+
+        {campaign.veedorName ? (
+          <p className="mt-1.5 text-[12px] text-[var(--ink-barro,#61584f)]">
+            Veeduría comunitaria:{' '}
+            <strong className="text-[var(--ink-cafe,#1c1917)]">
+              {campaign.veedorName}
+            </strong>
+          </p>
+        ) : null}
 
         <div className="mt-3 flex flex-col gap-1.5">
           <div className="h-2 w-full overflow-hidden rounded-full bg-[#EDE6DA]">
@@ -125,7 +141,7 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-4 py-3 text-[13px] font-bold text-[var(--ink-cafe,#1c1917)] transition hover:bg-[#F7F1E5]"
         >
           <QrCode className="h-4 w-4 text-[var(--state-verificado,#1a7f4b)]" />
-          <span>Compartir QR por WhatsApp</span>
+          <span>Compartir QR con vecinos (WhatsApp)</span>
         </button>
 
         <button

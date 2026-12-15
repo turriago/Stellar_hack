@@ -202,17 +202,23 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
         style={{ filter: 'sepia(0.14) saturate(0.92) brightness(1.01)' }}
       />
 
-      <header className="pointer-events-none absolute inset-x-4 top-4 z-10 mx-auto flex max-w-6xl items-center justify-between gap-3">
-        <div className="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-4 py-2.5 shadow-[0_8px_20px_rgba(28,25,23,0.08)]">
-          <FarolLogo />
+      <header className="pointer-events-none absolute inset-x-3 top-3 z-10 mx-auto flex max-w-6xl flex-col gap-2 sm:inset-x-4 sm:top-4">
+        <div className="pointer-events-auto flex w-full flex-col gap-2 rounded-2xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-3 py-2.5 shadow-[0_8px_20px_rgba(28,25,23,0.08)] sm:px-4">
+          <div className="flex items-center justify-between gap-2">
+            <FarolLogo />
+            <div className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-piedra,#e6ddd0)] bg-[var(--bg-arena,#faf6ef)] px-3 text-xs font-semibold text-[var(--ink-barro,#61584f)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--brand-cayena,#d94e28)]" />
+              <span>Atlántico · {filteredCampaigns.length}</span>
+            </div>
+          </div>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
-                { id: 'all', label: `Todas (${campaigns.length})`, dot: null },
-                { id: 'recaudando', label: 'Recaudando', dot: '#E69F00' },
-                { id: 'resguardo', label: 'En caja segura', dot: '#0D6E7A' },
-                { id: 'verificado', label: 'Verificadas', dot: '#1A7F4B' },
+                { id: 'all', label: `Todas (${campaigns.length})`, short: 'Todas', dot: null },
+                { id: 'recaudando', label: 'Recaudando', short: 'Recaudando', dot: '#E69F00' },
+                { id: 'resguardo', label: 'En caja segura', short: 'Caja segura', dot: '#0D6E7A' },
+                { id: 'verificado', label: 'Verificadas', short: 'Verificadas', dot: '#1A7F4B' },
               ] as const
             ).map((chip) => {
               const active = statusFilter === chip.id
@@ -221,7 +227,7 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
                   key={chip.id}
                   type="button"
                   onClick={() => setStatusFilter(chip.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
                     active
                       ? 'border-[#1C1917] bg-[#1C1917] text-[#FFFDF9]'
                       : 'border-[var(--border-piedra,#e6ddd0)] bg-[var(--bg-arena,#faf6ef)] text-[var(--ink-barro,#61584f)] hover:border-[#CBBFA9]'
@@ -233,15 +239,11 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
                       style={{ backgroundColor: chip.dot }}
                     />
                   )}
-                  {chip.label}
+                  <span className="sm:hidden">{chip.short}</span>
+                  <span className="hidden sm:inline">{chip.label}</span>
                 </button>
               )
             })}
-          </div>
-
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-piedra,#e6ddd0)] bg-[var(--bg-arena,#faf6ef)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-barro,#61584f)]">
-            <MapPin className="h-3.5 w-3.5 text-[var(--brand-cayena,#d94e28)]" />
-            <span>Atlántico · {filteredCampaigns.length} activas</span>
           </div>
         </div>
       </header>

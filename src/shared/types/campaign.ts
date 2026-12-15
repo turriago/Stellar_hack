@@ -30,6 +30,8 @@ export interface Campaign {
   goalCop: number
   raisedCop: number
   status: CampaignStatus
+  /** Líder comunitario que valida la entrega (ej. Doña Rosa). */
+  veedorName?: string
   milestones: Milestone[]
   coordinates: {
     lat: number
