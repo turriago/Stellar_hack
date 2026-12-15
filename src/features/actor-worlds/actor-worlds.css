@@ -100,6 +100,52 @@
   border-left: 4px solid var(--state-verificado, #1a7f4b);
 }
 
+.farol-gate__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.farol-gate__card-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.farol-gate__card-step {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-cafe, #1c1917);
+}
+
+.farol-gate__card-foot {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-piedra, #e6ddd0);
+}
+
+.farol-gate__card-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-barro, #61584f);
+}
+
+.farol-gate__card-cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-cayena, #d94e28);
+}
+
 .farol-world {
   max-width: 28rem;
   margin: 0 auto;

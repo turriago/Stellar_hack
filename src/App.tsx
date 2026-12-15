@@ -5,6 +5,8 @@ import {
   RoleGate,
   VeedorWorld,
 } from './features/actor-worlds'
+import { FarolLogo } from './features/map/FarolLogo'
+import { RotateCcw } from 'lucide-react'
 import { buildLedgerEvent } from './features/ledger/buildLedgerEvent'
 import { cloneCampaign } from './features/role-actions'
 import type { DonationPayload } from './features/donate-flow'
@@ -231,45 +233,67 @@ export default function App() {
     )
   }
 
-  const roleLabel =
-    phase === 'ciudadano'
-      ? 'Ciudadano'
-      : phase === 'fundacion'
-        ? 'Fundación'
-        : phase === 'veedor'
-          ? 'Veedor'
-          : null
+  const storyActors: { id: Role; step: string; label: string; color: string }[] = [
+    { id: 'ciudadano', step: '1', label: 'Ciudadano · Aporta', color: 'var(--brand-cayena)' },
+    { id: 'fundacion', step: '2', label: 'Fundación · Opera', color: 'var(--state-resguardo)' },
+    { id: 'veedor', step: '3', label: 'Veedor · Confirma', color: 'var(--state-verificado)' },
+  ]
 
   return (
     <div className="farol-app min-h-svh bg-[var(--bg-arena)] text-[var(--ink-cafe)]">
-      <div
-        className="h-1 w-full"
-        style={{
-          background:
-            'linear-gradient(90deg, var(--brand-cayena) 0%, var(--state-resguardo) 50%, var(--state-verificado) 100%)',
-        }}
-        aria-hidden
-      />
+      <header className="sticky top-0 z-[60] border-b border-[var(--border-piedra)] bg-[var(--surface-cal)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
+          <button
+            type="button"
+            onClick={() => setPhase('gate')}
+            className="inline-flex min-h-[40px] items-center gap-2 text-left"
+            title="Volver al inicio de la historia"
+          >
+            <FarolLogo />
+          </button>
 
-      <div className="sticky top-0 z-[60] flex items-center justify-between gap-2 border-b border-[var(--border-piedra)] bg-[var(--surface-cal)]/95 px-3 py-2 backdrop-blur-sm">
-        <span
-          className="text-[11px] font-semibold tracking-wide text-[var(--ink-barro)]"
-          style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
-        >
-          Modo Demo — Stellar Testnet
-          {roleLabel ? ` · ${roleLabel}` : ''}
-        </span>
-        <button
-          type="button"
-          onClick={resetDemo}
-          className="min-h-11 rounded-lg border border-[var(--border-piedra)] bg-[var(--bg-arena)] px-3 text-[12px] font-bold text-[var(--ink-cafe)]"
-        >
-          Reiniciar demo
-        </button>
-      </div>
+          <nav
+            aria-label="Historia de 3 actos"
+            className="order-3 flex w-full items-center gap-1.5 overflow-x-auto pb-1 sm:order-2 sm:w-auto sm:pb-0"
+          >
+            {storyActors.map((actor) => {
+              const active = phase === actor.id
+              return (
+                <button
+                  key={actor.id}
+                  type="button"
+                  onClick={() => setPhase(actor.id)}
+                  className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition ${
+                    active
+                      ? 'border-[var(--ink-cafe)] bg-[var(--ink-cafe)] text-[var(--surface-cal)]'
+                      : 'border-[var(--border-piedra)] bg-[var(--bg-arena)] text-[var(--ink-barro)] hover:border-[var(--ink-cafe)] hover:text-[var(--ink-cafe)]'
+                  }`}
+                >
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: actor.color }}
+                  />
+                  <span>
+                    {actor.step}. {actor.label}
+                  </span>
+                </button>
+              )
+            })}
+          </nav>
+
+          <button
+            type="button"
+            onClick={resetDemo}
+            className="order-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-piedra)] bg-[var(--bg-arena)] px-2.5 text-xs font-bold text-[var(--ink-cafe)] transition hover:border-[var(--ink-cafe)] sm:order-3"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Reiniciar</span>
+          </button>
+        </div>
+      </header>
 
       {phase === 'gate' ? (
-        <RoleGate onSelect={(role) => setPhase(role)} />
+        <RoleGate campaigns={campaigns} onSelect={(role) => setPhase(role)} />
       ) : null}
 
       {phase === 'ciudadano' ? (
@@ -286,9 +310,12 @@ export default function App() {
       {phase === 'fundacion' ? (
         <FundacionWorld
           campaigns={campaigns}
+          selectedId={selected?.id ?? ''}
           ledger={ledger}
+          onSelectCampaign={(c) => setSelectedId(c.id)}
           onUpdateCampaign={updateCampaign}
           onChangeActor={() => setPhase('gate')}
+          onGoToActor={(role) => setPhase(role)}
           onAfterStageChange={handleStageChange}
         />
       ) : null}
@@ -296,9 +323,12 @@ export default function App() {
       {phase === 'veedor' ? (
         <VeedorWorld
           campaigns={campaigns}
+          selectedId={selected?.id ?? ''}
           ledger={ledger}
+          onSelectCampaign={(c) => setSelectedId(c.id)}
           onUpdateCampaign={updateCampaign}
           onChangeActor={() => setPhase('gate')}
+          onGoToActor={(role) => setPhase(role)}
           onAfterStageChange={handleStageChange}
           onReportInconsistency={handleInconsistency}
         />
