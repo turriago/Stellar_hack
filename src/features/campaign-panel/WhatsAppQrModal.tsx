@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { MessageCircle, X } from 'lucide-react'
 import type { Campaign } from '../../shared/types/campaign'
@@ -19,8 +20,24 @@ export const WhatsAppQrModal: React.FC<WhatsAppQrModalProps> = ({
   )
   const whatsappHref = `https://wa.me/?text=${message}`
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C1917]/40 sm:items-center sm:p-4">
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onClose])
+
+  const modal = (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Compartir con vecinos"
+      className="fixed inset-0 z-[9999] flex items-end justify-center bg-[#1C1917]/45 sm:items-center sm:p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
       <div className="w-full max-w-sm rounded-t-3xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] p-5 shadow-xl sm:rounded-3xl">
         <div className="flex items-start justify-between gap-2">
           <div>
@@ -71,4 +88,8 @@ export const WhatsAppQrModal: React.FC<WhatsAppQrModalProps> = ({
       </div>
     </div>
   )
+
+  return typeof document !== 'undefined'
+    ? createPortal(modal, document.body)
+    : modal
 }

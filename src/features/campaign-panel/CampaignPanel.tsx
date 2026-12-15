@@ -43,16 +43,33 @@ export const CampaignPanel: React.FC<CampaignPanelProps> = ({
         : { text: `RECAUDANDO · ${pct}% COMPLETADO`, color: '#996600' }
 
   useEffect(() => {
-    if (!headlineMarkRef.current) return
-    const annotation = annotate(headlineMarkRef.current, {
+    const el = headlineMarkRef.current
+    if (!el) return
+    let annotation = annotate(el, {
       type: 'underline',
       color: '#E69F00',
       strokeWidth: 3,
       padding: 2,
-      animationDuration: 550,
+      animationDuration: 450,
     })
     annotation.show()
-    return () => annotation.remove()
+
+    const onResize = () => {
+      annotation.remove()
+      annotation = annotate(el, {
+        type: 'underline',
+        color: '#E69F00',
+        strokeWidth: 3,
+        padding: 2,
+        animationDuration: 0,
+      })
+      annotation.show()
+    }
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      annotation.remove()
+    }
   }, [campaign.id])
 
   return (

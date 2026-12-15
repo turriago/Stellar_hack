@@ -5,7 +5,6 @@ import { annotate } from 'rough-notation'
 import { ArrowRight, MapPin } from 'lucide-react'
 import type { Campaign, CampaignStatus } from '../../shared/types/campaign'
 import { galapaCampaigns } from '../../shared/mocks/galapa'
-import { FarolLogo } from './FarolLogo'
 
 export interface AtlanticoMapProps {
   campaigns?: Campaign[]
@@ -134,10 +133,9 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
     })
 
     L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
       {
-        maxZoom: 18,
-        subdomains: 'abcd',
+        maxZoom: 16,
       },
     ).addTo(map)
 
@@ -177,19 +175,44 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
       })
       marker.addTo(layer)
     }
+
+    const map = mapInstanceRef.current
+    if (map && filteredCampaigns.length > 0) {
+      const bounds = L.latLngBounds(
+        filteredCampaigns.map((c) => [c.coordinates.lat, c.coordinates.lng]),
+      )
+      map.fitBounds(bounds, { padding: [52, 92], maxZoom: 12 })
+    }
   }, [filteredCampaigns, selectedCampaign?.id, onSelectCampaign])
 
   useEffect(() => {
-    if (!titleHighlightRef.current) return
-    const annotation = annotate(titleHighlightRef.current, {
+    const el = titleHighlightRef.current
+    if (!el) return
+    let annotation = annotate(el, {
       type: 'underline',
       color: '#D94E28',
       strokeWidth: 2.5,
       padding: 2,
-      animationDuration: 550,
+      animationDuration: 450,
     })
     annotation.show()
-    return () => annotation.remove()
+
+    const onResize = () => {
+      annotation.remove()
+      annotation = annotate(el, {
+        type: 'underline',
+        color: '#D94E28',
+        strokeWidth: 2.5,
+        padding: 2,
+        animationDuration: 0,
+      })
+      annotation.show()
+    }
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      annotation.remove()
+    }
   }, [selectedCampaign?.id])
 
   const selectedPct = selectedCampaign
@@ -211,48 +234,46 @@ export const AtlanticoMap: React.FC<AtlanticoMapProps> = ({
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       <header className="border-b border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <FarolLogo />
-          <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[var(--ink-barro,#61584f)]">
+        <nav
+          aria-label="Filtrar campañas por estado"
+          className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1 sm:px-6"
+        >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {(
+              [
+                { id: 'all', label: 'Todas', dot: null },
+                { id: 'recaudando', label: 'Recaudando', dot: '#E69F00' },
+                { id: 'resguardo', label: 'Caja segura', dot: '#0D6E7A' },
+                { id: 'verificado', label: 'Verificado', dot: '#1A7F4B' },
+              ] as const
+            ).map((tab) => {
+              const active = statusFilter === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 border-b-2 px-1 text-xs transition ${
+                    active
+                      ? 'border-[var(--ink-cafe,#1c1917)] font-bold text-[var(--ink-cafe,#1c1917)]'
+                      : 'border-transparent font-medium text-[var(--ink-barro,#61584f)] hover:text-[var(--ink-cafe,#1c1917)]'
+                  }`}
+                >
+                  {tab.dot && (
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: tab.dot }}
+                    />
+                  )}
+                  <span>{tab.label}</span>
+                </button>
+              )
+            })}
+          </div>
+          <div className="hidden items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-[var(--ink-barro,#61584f)] sm:flex">
             <MapPin className="h-3.5 w-3.5 text-[var(--brand-cayena,#d94e28)]" />
             <span>ATLÁNTICO · {filteredCampaigns.length} ZONAS</span>
           </div>
-        </div>
-
-        <nav
-          aria-label="Filtrar campañas por estado"
-          className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto border-t border-[var(--border-piedra,#e6ddd0)] px-4 sm:px-6"
-        >
-          {(
-            [
-              { id: 'all', label: 'Todas', dot: null },
-              { id: 'recaudando', label: 'Recaudando', dot: '#E69F00' },
-              { id: 'resguardo', label: 'Caja segura', dot: '#0D6E7A' },
-              { id: 'verificado', label: 'Verificado', dot: '#1A7F4B' },
-            ] as const
-          ).map((tab) => {
-            const active = statusFilter === tab.id
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 border-b-2 px-1 text-xs transition ${
-                  active
-                    ? 'border-[var(--ink-cafe,#1c1917)] font-bold text-[var(--ink-cafe,#1c1917)]'
-                    : 'border-transparent font-medium text-[var(--ink-barro,#61584f)] hover:text-[var(--ink-cafe,#1c1917)]'
-                }`}
-              >
-                {tab.dot && (
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: tab.dot }}
-                  />
-                )}
-                <span>{tab.label}</span>
-              </button>
-            )
-          })}
         </nav>
       </header>
 

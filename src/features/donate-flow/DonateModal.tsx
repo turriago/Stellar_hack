@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   Check,
   CheckCircle2,
@@ -31,8 +32,11 @@ const formatCop = (value: number): string =>
   `$${value.toLocaleString('es-CO')} COP`
 
 function singularItem(label: string): string {
-  if (label.endsWith('es') && label.length > 3) return label.slice(0, -2)
-  if (label.endsWith('s') && label.length > 2) return label.slice(0, -1)
+  const lower = label.toLowerCase()
+  if (lower === 'juguetes') return 'juguete'
+  if (lower === 'mercados familiares') return 'mercado familiar'
+  if (lower === 'kits escolares') return 'kit escolar'
+  if (lower.endsWith('s') && label.length > 2) return label.slice(0, -1)
   return label
 }
 
@@ -75,6 +79,15 @@ export const DonateModal: React.FC<DonateModalProps> = ({
     totalCop > 0 ? Math.max(10, Math.round((amountCop / totalCop) * 100)) : 100
   const tipSharePct = Math.max(0, 100 - barrioSharePct)
 
+  useEffect(() => {
+    if (!isOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isOpen, onClose])
+
   if (!isOpen) return null
 
   const handleSubmit = async () => {
@@ -93,12 +106,18 @@ export const DonateModal: React.FC<DonateModalProps> = ({
     }
   }
 
-  return (
+  const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1C1917]/35 sm:items-center sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Aporte en 2 toques"
+      className="fixed inset-0 z-[9999] flex items-end justify-center bg-[#1C1917]/45 sm:items-center sm:p-4"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
     >
-      <div className="max-h-[92svh] w-full max-w-[390px] overflow-y-auto rounded-t-3xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-5 pb-7 pt-3 shadow-[0_-8px_28px_rgba(28,25,23,0.18)] sm:rounded-3xl">
+      <div className="max-h-[92svh] w-full max-w-[420px] overflow-y-auto rounded-t-3xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-5 pb-5 pt-3 shadow-[0_-8px_28px_rgba(28,25,23,0.18)] sm:rounded-3xl">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--border-piedra,#e6ddd0)] sm:hidden" />
 
         <header className="flex items-start justify-between gap-3">
@@ -164,8 +183,8 @@ export const DonateModal: React.FC<DonateModalProps> = ({
             </button>
           </div>
         ) : (
-          <div className="mt-4 flex flex-col gap-4">
-            <div className="flex flex-col gap-2">
+          <div className="mt-3 flex flex-col gap-2.5">
+            <div className="flex flex-col gap-1.5">
               <span className="text-xs font-bold text-[var(--ink-barro,#61584f)]">
                 1. Elige cuántos {campaign.itemLabel} quieres sumar
               </span>
@@ -337,7 +356,7 @@ export const DonateModal: React.FC<DonateModalProps> = ({
               ) : null}
             </div>
 
-            <p className="rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-3 py-2.5 text-[12px] leading-snug text-[var(--ink-barro,#61584f)]">
+            <p className="rounded-xl border border-[var(--border-piedra,#e6ddd0)] bg-[var(--surface-cal,#fffdf9)] px-3 py-2 text-[11px] leading-snug text-[var(--ink-barro,#61584f)]">
               Tu aporte queda en una{' '}
               <strong className="text-[var(--ink-cafe,#1c1917)]">
                 caja segura por etapas
@@ -348,7 +367,7 @@ export const DonateModal: React.FC<DonateModalProps> = ({
               .
             </p>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-2">
               <div
                 className="flex items-center justify-between gap-2"
                 style={{ fontVariantNumeric: 'tabular-nums' }}
@@ -388,4 +407,8 @@ export const DonateModal: React.FC<DonateModalProps> = ({
       </div>
     </div>
   )
+
+  return typeof document !== 'undefined'
+    ? createPortal(modalContent, document.body)
+    : modalContent
 }

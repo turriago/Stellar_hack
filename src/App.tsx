@@ -254,7 +254,7 @@ export default function App() {
 
           <nav
             aria-label="Historia de 3 actos"
-            className="order-3 flex w-full items-center gap-1.5 overflow-x-auto pb-1 sm:order-2 sm:w-auto sm:pb-0"
+            className="order-3 flex w-full flex-wrap items-center gap-1.5 pb-1 sm:order-2 sm:w-auto sm:pb-0"
           >
             {storyActors.map((actor) => {
               const active = phase === actor.id
