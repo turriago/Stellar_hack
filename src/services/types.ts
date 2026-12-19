@@ -50,3 +50,19 @@ export interface EscrowReleaseResult {
   explorerUrl: string
   releasedAt: string
 }
+
+export interface DonationPaymentInput {
+  campaignId: string
+  /** Unidades aportadas (solo para etiqueta / mock). */
+  itemsCount: number
+  amountCop: number
+}
+
+export interface DonationPaymentResult {
+  campaignId: string
+  receiptRef: string
+  txHash: string
+  explorerUrl: string
+  amountXlm: string
+  releasedAt: string
+}

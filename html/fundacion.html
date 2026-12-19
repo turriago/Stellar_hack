@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farol · Fundación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="css/actor.css?v=clean56" />
+  </head>
+  <body class="actor-body" data-actor-flow>
+    <header class="actor-top">
+      <div class="actor-top__bar">
+        <div class="actor-top__brand">
+          Farol<span class="slash">/</span><span class="role">fundación</span>
+        </div>
+        <nav class="actor-top__nav" aria-label="Actores">
+          <a href="vecino.html">Público</a>
+          <a class="is-current" href="fundacion.html">Fundación</a>
+          <a href="veedor.html">Veedor</a>
+        </nav>
+      </div>
+      <div class="actor-steps" role="tablist" aria-label="Pasos de Fundación">
+        <button type="button" data-step="1" data-mission="Meta aún abierta: no hay anticipo." aria-label="01 Espera" aria-pressed="true">
+          <span class="step-tag" aria-hidden="true">Espera</span>
+          <span class="step-label">Espera</span>
+          <span class="step-num" aria-hidden="true">01</span>
+        </button>
+        <button type="button" data-step="2" data-mission="Meta completa: pide cotización." aria-label="02 Meta" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Meta</span>
+          <span class="step-label">Meta</span>
+          <span class="step-num" aria-hidden="true">02</span>
+        </button>
+        <button type="button" data-step="3" data-mission="Adjunta cotización del proveedor." aria-label="03 Cotiza" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Cotiza</span>
+          <span class="step-label">Cotiza</span>
+          <span class="step-num" aria-hidden="true">03</span>
+        </button>
+        <button type="button" data-step="4" data-mission="Anticipo 40% liberado." aria-label="04 Anticipo" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">40%</span>
+          <span class="step-label">Anticipo</span>
+          <span class="step-num" aria-hidden="true">04</span>
+        </button>
+        <button type="button" data-step="5" data-mission="Sube foto (sin rostros) + factura." aria-label="05 Entrega" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Entrega</span>
+          <span class="step-label">Entrega</span>
+          <span class="step-num" aria-hidden="true">05</span>
+        </button>
+        <button type="button" data-step="6" data-mission="Espera la revisión del veedor." aria-label="06 Handoff" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Handoff</span>
+          <span class="step-label">Handoff</span>
+          <span class="step-num" aria-hidden="true">06</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="actor-main">
+      <section class="step-panel scene scene--map scene--espera" data-step="1">
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Espera</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Todavía no puedes operar con la caja. Galapa sigue recaudando.
+          </p>
+          <div class="dossier dossier--gate">
+            <div class="dossier__head">
+              <h2>Campaña en curso</h2>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table dossier__table--gate">
+                <tbody>
+                  <tr>
+                    <th scope="row">Campaña</th>
+                    <td>60 juguetes · Galapa</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Avance</th>
+                    <td>42 de 60 · $1.260.000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Anticipo</th>
+                    <td>Bloqueado hasta completar la meta</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reparto</th>
+                    <td>Coliseo Municipal · Villa Olímpica</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="meta-meter" role="group" aria-label="Avance de la meta">
+                <div class="meta-meter__head">
+                  <span class="meta-meter__label">Avance de la meta</span>
+                  <span class="meta-meter__state">
+                    <span class="status-dot status-dot--recauda" aria-hidden="true"></span>
+                    Recaudando
+                  </span>
+                </div>
+                <div
+                  class="meta-meter__track"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax="60"
+                  aria-valuenow="42"
+                  aria-valuetext="42 de 60 juguetes, 70 por ciento"
+                >
+                  <span class="meta-meter__fill" style="width: 70%"></span>
+                </div>
+                <div class="meta-meter__foot">
+                  <span><strong>42</strong> de <strong>60</strong> juguetes · $1.260.000 / $1.800.000</span>
+                  <span class="meta-meter__pct">70%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button type="button" class="btn btn--cayena btn--gate" data-goto="2">
+              Simular meta completa
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual">
+          <div
+            class="carto carto--leaflet is-street"
+            data-farol-map="fundacion-espera"
+          >
+            <div
+              id="mapa-fundacion"
+              class="carto__leaflet"
+              role="application"
+              aria-label="Mapa de Galapa con punto de entrega en el Coliseo Municipal"
+            ></div>
+            <div class="carto__spine" aria-hidden="true">
+              CARTOGRAFÍA SOCIAL // ESCALA 1:120.000
+            </div>
+            <button
+              type="button"
+              class="map-basemap"
+              data-map-basemap
+              aria-pressed="false"
+            >
+              Satélite
+            </button>
+            <p class="map-attrib">Esri · Street Map</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel scene scene--meta" data-step="2" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Meta</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            La meta de Galapa está completa. Sube la cotización para liberar el
+            40%.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Estado operativo</h2>
+              <p>Galapa · novena · caja segura</p>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Meta</th>
+                    <td>✓ $1.800.000 reunidos (60/60 juguetes)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Cotización</th>
+                    <td>○ Pendiente</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Anticipo 40%</th>
+                    <td>○ Bloqueado</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button type="button" class="btn btn--cayena btn--gate" data-goto="3">
+              Adjuntar cotización
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--meta-ops">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Checklist operativo</h2>
+              <p>Lo que ya está y lo que falta para liberar el anticipo.</p>
+            </div>
+            <div class="dossier__body">
+              <ul class="checklist checklist--ops" aria-label="Checklist operativo">
+                <li class="is-done">
+                  <span class="checklist__mark" aria-hidden="true">✓</span>
+                  <span>Meta $1.800.000 reunida</span>
+                </li>
+                <li class="is-done">
+                  <span class="checklist__mark" aria-hidden="true">✓</span>
+                  <span>60/60 juguetes</span>
+                </li>
+                <li>
+                  <span class="checklist__mark" aria-hidden="true">○</span>
+                  <span>Cotización del proveedor</span>
+                </li>
+                <li>
+                  <span class="checklist__mark" aria-hidden="true">○</span>
+                  <span>Liberación del 40%</span>
+                </li>
+              </ul>
+
+              <p class="ficha-section-label">La cotización debe cubrir</p>
+              <ul class="checklist checklist--cover">
+                <li>60 juguetes</li>
+                <li>Entrega en Galapa / Coliseo Municipal</li>
+                <li>Monto alineado a la campaña</li>
+              </ul>
+
+              <p class="meta-ops-note">
+                Con la cotización, la caja puede liberar el 40% de anticipo sin
+                que adelantes de tu bolsillo.
+              </p>
+
+              <p class="ficha-section-label">Qué sigue</p>
+              <ol class="lib-path" aria-label="Qué sigue">
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">1</span>
+                  <div class="lib-path__copy">
+                    <strong>Adjunta cotización</strong>
+                    <span>Del proveedor, alineada a la campaña</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">2</span>
+                  <div class="lib-path__copy">
+                    <strong>Pide la liberación del 40%</strong>
+                    <span>Sin adelantar de tu bolsillo</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">3</span>
+                  <div class="lib-path__copy">
+                    <strong>Prepara la entrega</strong>
+                    <span>Separa el pedido para Galapa</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="step-panel scene scene--cotiza"
+        data-step="3"
+        data-cotiza-state="sin_archivo"
+        hidden
+      >
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Cotiza</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Adjunta la cotización del proveedor. Debe cubrir 60 juguetes y la
+            entrega en Galapa.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Adjuntar cotización</h2>
+              <p>
+                PDF o foto legible. La cotización se revisa antes de liberar el
+                anticipo.
+              </p>
+            </div>
+            <div class="dossier__body">
+              <label class="upload upload--file" for="cotiza-file">
+                <span data-cotiza-upload-label>Elegir PDF o foto</span>
+                <input
+                  id="cotiza-file"
+                  class="upload__input"
+                  type="file"
+                  accept="image/*,.pdf,application/pdf"
+                  data-cotiza-file
+                />
+              </label>
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Meta</th>
+                    <td>✓ Completa</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Archivo</th>
+                    <td data-cotiza-file-status>○ Pendiente</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Revisión</th>
+                    <td data-cotiza-review-status>○ Pendiente</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Anticipo 40%</th>
+                    <td data-cotiza-anticipo-status>○ Bloqueado hasta revisión aprobada</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button
+              type="button"
+              class="btn btn--cayena btn--gate"
+              data-cotiza-primary
+              disabled
+              aria-disabled="true"
+            >
+              <span data-cotiza-primary-label>Adjunta la cotización</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn--ghost"
+              data-cotiza-change
+              hidden
+            >
+              Cambiar archivo
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--cotiza-preview">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Vista previa</h2>
+              <p>Revisa el adjunto antes de enviarlo a revisión.</p>
+            </div>
+            <div class="dossier__body">
+              <p class="cotiza-banner" role="status">
+                Subir un archivo no libera plata. Primero revisión, después el
+                anticipo.
+              </p>
+
+              <div class="cotiza-preview" data-cotiza-preview>
+                <p class="cotiza-preview__empty" data-cotiza-empty>
+                  Aún no hay archivo. Sube un PDF o una foto legible.
+                </p>
+                <img
+                  class="cotiza-preview__img"
+                  data-cotiza-img
+                  alt="Vista previa de la cotización"
+                  hidden
+                />
+                <div class="cotiza-preview__pdf" data-cotiza-pdf hidden>
+                  <p class="cotiza-preview__pdf-name" data-cotiza-name>—</p>
+                  <p class="cotiza-preview__pdf-meta">PDF listo para revisión</p>
+                </div>
+              </div>
+
+              <p class="ficha-section-label">La cotización debe cubrir</p>
+              <ul class="checklist checklist--cover">
+                <li>60 juguetes</li>
+                <li>Entrega en Galapa / Coliseo Municipal</li>
+                <li>Monto alineado a la campaña ($1.800.000)</li>
+              </ul>
+
+              <p class="ficha-section-label">Cómo se comprueba</p>
+              <ul class="checklist checklist--cover checklist--verify">
+                <li>Se revisa que coincida cantidad, lugar y monto</li>
+                <li>Se confirma proveedor (NIT / contacto) cuando aplique</li>
+                <li>El anticipo 40% solo se libera con revisión OK</li>
+                <li>El 60% restante exige entrega + factura + veedor</li>
+              </ul>
+
+              <button
+                type="button"
+                class="btn btn--ghost cotiza-approve-demo"
+                data-cotiza-approve
+                hidden
+              >
+                Aprobar cotización (demo)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel scene scene--anticipo" data-step="4" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Anticipo</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Ya puedes separar el pedido. El 60% se libera con evidencia de
+            entrega y veedor.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Estado de la caja</h2>
+              <p>Galapa · meta $1.800.000 · novena</p>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Liberado</th>
+                    <td>✓ $720.000 COP (40%)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">En caja segura</th>
+                    <td>
+                      <span class="status-dot status-dot--resguardo" aria-hidden="true"></span>
+                      $1.080.000 COP (60%)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Base</th>
+                    <td>Cotización aprobada</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pendiente</th>
+                    <td>Foto + factura + OK veedor</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button type="button" class="btn btn--cayena btn--gate" data-goto="5">
+              Registrar entrega
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--anticipo-proof">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Comprobante del anticipo</h2>
+              <p>Registro de la liberación del 40%.</p>
+            </div>
+            <div class="dossier__body">
+              <p class="anticipo-banner" role="status">
+                El anticipo ya salió de la caja. Lo que falta se libera al
+                comprobar la entrega.
+              </p>
+
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Fecha</th>
+                    <td>17 dic 2025 · demo</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Monto</th>
+                    <td>$720.000 COP</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estado</th>
+                    <td>✓ Liberado</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Cotización</th>
+                    <td data-anticipo-cotiza>Revisión OK</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p class="ficha-section-label">Camino hasta aquí</p>
+              <ol class="lib-path" aria-label="Línea de tiempo del anticipo">
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Meta</strong>
+                    <span>$1.800.000 reunidos</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Cotización aprobada</strong>
+                    <span>Revisión OK</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Anticipo 40%</strong>
+                    <span>$720.000 liberados</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-next">
+                  <span class="lib-path__mark" aria-hidden="true">4</span>
+                  <div class="lib-path__copy">
+                    <strong>Entrega</strong>
+                    <span>Siguiente · foto + factura</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">5</span>
+                  <div class="lib-path__copy">
+                    <strong>60% restante</strong>
+                    <span>$1.080.000 tras OK veedor</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel scene scene--entrega" data-step="5" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Entrega</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Sube la foto de la entrega (sin rostros) y la factura. El veedor las
+            revisa antes de liberar el 60%.
+          </p>
+          <p class="entrega-ley" role="note">
+            Ley 1581: no subas fotos con rostros identificables de niños.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Evidencia de entrega</h2>
+              <p>Foto + factura · el 60% no se libera aquí.</p>
+            </div>
+            <div class="dossier__body">
+              <div class="evidence-grid">
+                <label class="upload upload--file" for="entrega-foto">
+                  <span data-entrega-foto-label>Foto de entrega</span>
+                  <input
+                    id="entrega-foto"
+                    class="upload__input"
+                    type="file"
+                    accept="image/*"
+                    data-entrega-foto
+                  />
+                </label>
+                <label class="upload upload--file" for="entrega-factura">
+                  <span data-entrega-factura-label>Factura</span>
+                  <input
+                    id="entrega-factura"
+                    class="upload__input"
+                    type="file"
+                    accept="image/*,.pdf,application/pdf"
+                    data-entrega-factura
+                  />
+                </label>
+              </div>
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Destino</th>
+                    <td>Veedor · territorio</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Remanente</th>
+                    <td>
+                      <span class="status-dot status-dot--resguardo" aria-hidden="true"></span>
+                      60% retenido hasta acta ($1.080.000)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Foto</th>
+                    <td data-entrega-foto-status>○ Pendiente</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Factura</th>
+                    <td data-entrega-factura-status>○ Pendiente</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="entrega-note">
+                La factura debe alinearse a la cotización aprobada.
+              </p>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button
+              type="button"
+              class="btn btn--cayena btn--gate"
+              data-entrega-submit
+              data-goto="6"
+              disabled
+              aria-disabled="true"
+            >
+              Enviar a veedor
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--entrega-preview">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Vista previa</h2>
+              <p>
+                <span class="carto__badge carto__badge--inline">Galapa · Coliseo Municipal</span>
+              </p>
+            </div>
+            <div class="dossier__body">
+              <p class="entrega-banner" role="status">
+                Enviar no libera el 60%. El veedor confirma y recién ahí se
+                suelta el remanente.
+              </p>
+
+              <p class="ficha-section-label">Foto de entrega</p>
+              <div class="cotiza-preview entrega-preview-slot" data-entrega-foto-preview>
+                <p class="cotiza-preview__empty" data-entrega-foto-empty>
+                  Aún no hay foto.
+                </p>
+                <img
+                  class="cotiza-preview__img"
+                  data-entrega-foto-img
+                  alt="Vista previa de la foto de entrega"
+                  hidden
+                />
+              </div>
+
+              <p class="ficha-section-label">Factura</p>
+              <div class="cotiza-preview entrega-preview-slot" data-entrega-factura-preview>
+                <p class="cotiza-preview__empty" data-entrega-factura-empty>
+                  Aún no hay factura.
+                </p>
+                <img
+                  class="cotiza-preview__img"
+                  data-entrega-factura-img
+                  alt="Vista previa de la factura"
+                  hidden
+                />
+                <div class="cotiza-preview__pdf" data-entrega-factura-pdf hidden>
+                  <p class="cotiza-preview__pdf-name" data-entrega-factura-name>—</p>
+                  <p class="cotiza-preview__pdf-meta">PDF listo para el veedor</p>
+                </div>
+              </div>
+
+              <p class="ficha-section-label">Checklist para el veedor</p>
+              <ul class="checklist checklist--cover checklist--verify">
+                <li>Foto sin rostros de niños</li>
+                <li>Factura legible</li>
+                <li>Cantidad / lugar coherentes con la campaña</li>
+                <li>Monto alineado a cotización / meta</li>
+              </ul>
+
+              <p class="ficha-section-label">Qué sigue</p>
+              <ol class="lib-path" aria-label="Qué sigue tras enviar">
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">1</span>
+                  <div class="lib-path__copy">
+                    <strong>Revisión veedor</strong>
+                    <span>El veedor revisa foto y factura</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">2</span>
+                  <div class="lib-path__copy">
+                    <strong>Acta</strong>
+                    <span>Confirma entrega en territorio</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">3</span>
+                  <div class="lib-path__copy">
+                    <strong>60%</strong>
+                    <span>$1.080.000 del remanente</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">4</span>
+                  <div class="lib-path__copy">
+                    <strong>Cierre</strong>
+                    <span>Campaña cerrada en bitácora</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel scene scene--handoff" data-step="6" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Handoff</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Evidencia enviada al veedor. El 60% se libera solo con su revisión.
+            Tú no puedes liberarlo sola.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>En manos del veedor</h2>
+              <p>Espera territorial · Galapa</p>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Evidencia</th>
+                    <td>✓ Enviada al veedor</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estado</th>
+                    <td>
+                      <span class="status-dot status-dot--resguardo" aria-hidden="true"></span>
+                      En revisión
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Actor</th>
+                    <td>Veedor · territorio</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Remanente</th>
+                    <td>60% retenido ($1.080.000)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <a class="btn btn--cayena btn--gate" href="veedor.html">
+              Ir a veedor
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href="vecino.html">Volver a público</a>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--handoff-ops">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Resumen enviado</h2>
+              <p>Lo que espera revisión en territorio.</p>
+            </div>
+            <div class="dossier__body">
+              <p class="handoff-banner" role="status">
+                Sin OK del veedor no se suelta el remanente.
+              </p>
+
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Foto de entrega</th>
+                    <td>✓ Adjunta</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Factura</th>
+                    <td>✓ Adjunta</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p class="ficha-section-label">Qué revisa el veedor</p>
+              <ul class="checklist checklist--cover checklist--verify">
+                <li>Foto sin rostros (Ley 1581)</li>
+                <li>Factura legible</li>
+                <li>
+                  Alineación con cotización / campaña (60 juguetes, Galapa,
+                  monto)
+                </li>
+              </ul>
+
+              <p class="ficha-section-label">Camino</p>
+              <ol class="lib-path" aria-label="Línea de tiempo hasta el 60%">
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Meta</strong>
+                    <span>Completa</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Cotiza</strong>
+                    <span>Aprobada</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Anticipo 40%</strong>
+                    <span>$720.000 liberados</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Entrega enviada</strong>
+                    <span>Foto + factura</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-next">
+                  <span class="lib-path__mark" aria-hidden="true">●</span>
+                  <div class="lib-path__copy">
+                    <strong>Veedor</strong>
+                    <span>Ahora · en revisión</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">6</span>
+                  <div class="lib-path__copy">
+                    <strong>60%</strong>
+                    <span>$1.080.000 tras OK</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="actor-footer" data-chrome>
+      <div class="actor-footer__inner">
+        <p class="actor-footer__brand">
+          Farol<span class="slash">/</span><span class="role">fundación</span>
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Fundación Luz de Barrio
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Atlántico · Colombia
+        </p>
+        <nav class="actor-footer__social" aria-label="Redes">
+          <a
+            class="actor-footer__social-link"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+              />
+            </svg>
+          </a>
+          <a
+            class="actor-footer__social-link"
+            href="https://wa.me/?text=Mira%20Farol%20%E2%80%94%20confianza%20c%C3%ADvica%20en%20el%20Atl%C3%A1ntico"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+          </a>
+          <a
+            class="actor-footer__social-link"
+            href="https://x.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+              />
+            </svg>
+          </a>
+        </nav>
+        <p class="actor-footer__meta">
+          Demo territorial · confianza cívica
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Bitácora pública
+        </p>
+      </div>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="js/mapa-fundacion.js?v=espera48"></script>
+    <script src="js/actor.js?v=clean56"></script>
+  </body>
+</html>

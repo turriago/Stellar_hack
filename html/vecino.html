@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farol · Público</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/actor.css?v=clean56" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body class="actor-body" data-actor-flow>
+    <header class="actor-top">
+      <div class="actor-top__bar">
+        <div class="actor-top__brand">
+          Farol<span class="slash">/</span><span class="role">público</span>
+        </div>
+        <nav class="actor-top__nav" aria-label="Actores">
+          <a class="is-current" href="vecino.html">Público</a>
+          <a href="fundacion.html">Fundación</a>
+          <a href="veedor.html">Veedor</a>
+        </nav>
+      </div>
+      <div class="actor-steps" role="tablist" aria-label="Pasos del Público">
+        <button type="button" data-step="1" data-mission="Tu aporte queda en caja segura hasta la entrega en el sector." aria-label="01 Inicio" aria-pressed="true">
+          <span class="step-tag" aria-hidden="true">Inicio</span>
+          <span class="step-label">Inicio</span>
+          <span class="step-num" aria-hidden="true">01</span>
+        </button>
+        <button type="button" data-step="2" data-mission="Localiza Galapa en el mapa." aria-label="02 Mapa" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Mapa</span>
+          <span class="step-label">Mapa</span>
+          <span class="step-num" aria-hidden="true">02</span>
+        </button>
+        <button type="button" data-step="3" data-mission="Revisa meta, etapas y unidades." aria-label="03 Ficha" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Ficha</span>
+          <span class="step-label">Ficha</span>
+          <span class="step-num" aria-hidden="true">03</span>
+        </button>
+        <button type="button" data-step="4" data-mission="Elige 1 o 2 juguetes y confirma." aria-label="04 Aporte" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Aporte</span>
+          <span class="step-label">Aporte</span>
+          <span class="step-num" aria-hidden="true">04</span>
+        </button>
+        <button type="button" data-step="5" data-mission="Tu aporte quedó en la bitácora." aria-label="05 Recibo" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Recibo</span>
+          <span class="step-label">Recibo</span>
+          <span class="step-num" aria-hidden="true">05</span>
+        </button>
+        <button type="button" data-step="6" data-mission="Invita a alguien de Galapa a sumar un juguete." aria-label="06 Comunidad" aria-pressed="false">
+          <span class="step-tag" aria-hidden="true">Comunidad</span>
+          <span class="step-label">Comunidad</span>
+          <span class="step-num" aria-hidden="true">06</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="actor-main">
+      <!-- 01 GATE — copy/estructura de Público, identidad dossier, foto real -->
+      <section class="step-panel scene scene--map scene--gate" data-step="1">
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Juguetes para la novena de Galapa</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Tu aporte queda en caja segura hasta la entrega en el sector.
+          </p>
+          <div class="dossier dossier--gate">
+            <div class="dossier__head dossier__head--with-stamp">
+              <h2>Meta anclada</h2>
+              <div class="stamp stamp--inline" aria-hidden="true"><span>Compromiso cívico</span></div>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table dossier__table--gate">
+                <tbody>
+                  <tr>
+                    <th scope="row">Objetivo</th>
+                    <td>60 juguetes</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fundación</th>
+                    <td>Fundación Luz de Barrio</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Misión</th>
+                    <td>Trabajar con el barrio para que los niños de Galapa vivan una novena digna y alegre</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Visión</th>
+                    <td>Una fundación del territorio, hecha con la gente y para la gente</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ubicación</th>
+                    <td>Galapa · Villa Olímpica (Atlántico)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="meta-meter" role="group" aria-label="Avance de la meta">
+                <div class="meta-meter__head">
+                  <span class="meta-meter__label">Avance de la meta</span>
+                  <span class="meta-meter__state">
+                    <span class="status-dot status-dot--recauda" aria-hidden="true"></span>
+                    Recaudando
+                  </span>
+                </div>
+                <div
+                  class="meta-meter__track"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax="60"
+                  aria-valuenow="42"
+                  aria-valuetext="42 de 60 juguetes, 70 por ciento"
+                >
+                  <span class="meta-meter__fill" style="width: 70%"></span>
+                </div>
+                <div class="meta-meter__foot">
+                  <span><strong>42</strong> de <strong>60</strong> juguetes</span>
+                  <span class="meta-meter__pct">70%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button type="button" class="btn btn--cayena btn--gate" data-goto="2">
+              Mira donde estamos actuando
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual">
+          <div class="carto carto--photo">
+            <img
+              class="carto__photo"
+              src="assets/gate-novena.jpg?v=real"
+              alt="Vecino entrega un juguete a un niño en el barrio durante la novena"
+            />
+            <div class="carto__badge">Galapa · Villa Olímpica · Novena</div>
+            <div class="carto__spine" aria-hidden="true">COMPROMISO CÍVICO // ENTREGA EN EL SECTOR</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 MAPA -->
+      <section class="step-panel scene scene--map" data-step="2" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Mapa</h1>
+          </div>
+          <aside class="map-place is-delivery" id="map-place">
+            <div class="map-place__media">
+              <div class="map-place__photos" data-place-photos></div>
+            </div>
+            <div class="map-place__dossier">
+              <div class="dossier__head">
+                <h2>Coliseo Municipal de Galapa</h2>
+                <p>Aquí se repartirán los juguetes de la novena cuando se cumpla la meta.</p>
+              </div>
+              <div class="dossier__body">
+                <table class="dossier__table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Barrio</th>
+                      <td>Villa Olímpica</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Dirección</th>
+                      <td>Cra. 26 #13-122</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Avance</th>
+                      <td><span class="status-dot status-dot--recauda"></span>42/60 juguetes</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Estado</th>
+                      <td>Recaudando</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </aside>
+          <div class="actor-actions">
+            <button type="button" class="btn btn--cayena btn--gate" data-goto="3">
+              Abrir ficha Galapa
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual">
+          <div class="carto carto--leaflet is-street">
+            <div
+              id="mapa"
+              class="carto__leaflet"
+              role="application"
+              aria-label="Mapa de Galapa con punto de entrega en el Coliseo Municipal"
+            ></div>
+            <div class="carto__spine" aria-hidden="true">CARTOGRAFÍA SOCIAL // ESCALA 1:120.000</div>
+            <button type="button" class="map-basemap" data-map-basemap aria-pressed="false">
+              Satélite
+            </button>
+            <p class="map-attrib">Esri · Street Map</p>
+          </div>
+          <div
+            class="map-lightbox"
+            id="map-lightbox"
+            hidden
+            aria-hidden="true"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Foto del polideportivo"
+          >
+            <button type="button" class="map-lightbox__close" data-lightbox-close aria-label="Cerrar">
+              ×
+            </button>
+            <button type="button" class="map-lightbox__nav map-lightbox__nav--prev" data-lightbox-prev aria-label="Anterior">
+              ‹
+            </button>
+            <figure class="map-lightbox__figure">
+              <img data-lightbox-img src="" alt="" />
+              <figcaption data-lightbox-cap></figcaption>
+            </figure>
+            <button type="button" class="map-lightbox__nav map-lightbox__nav--next" data-lightbox-next aria-label="Siguiente">
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 FICHA -->
+      <section class="step-panel scene scene--ficha" data-step="3" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Ficha</h1>
+          </div>
+          <p class="scene__lead">Así se junta y se libera el dinero de la novena en Galapa.</p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Ficha de campaña</h2>
+              <p>60 juguetes para la novena · el dinero viaja en dos tramos.</p>
+            </div>
+            <div class="dossier__body">
+              <div class="ficha-facts" aria-label="Datos de la campaña">
+                <div class="ficha-facts__item">
+                  <span class="ficha-facts__k">Meta</span>
+                  <strong class="ficha-facts__v">60</strong>
+                  <span class="ficha-facts__u">juguetes</span>
+                </div>
+                <div class="ficha-facts__item">
+                  <span class="ficha-facts__k">Unidad</span>
+                  <strong class="ficha-facts__v">$30k</strong>
+                  <span class="ficha-facts__u">por juguete</span>
+                </div>
+                <div class="ficha-facts__item">
+                  <span class="ficha-facts__k">Total</span>
+                  <strong class="ficha-facts__v">$1.8M</strong>
+                  <span class="ficha-facts__u">a recaudar</span>
+                </div>
+              </div>
+
+              <p class="ficha-section-label">Camino del dinero</p>
+              <ol class="lib-path" aria-label="Etapas de la campaña">
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">1</span>
+                  <div class="lib-path__copy">
+                    <strong>Recaudo</strong>
+                    <span>Cualquier persona puede donar</span>
+                  </div>
+                </li>
+                <li class="lib-path__step" aria-current="false">
+                  <span class="lib-path__mark" aria-hidden="true">2</span>
+                  <div class="lib-path__copy">
+                    <strong>Caja 40%</strong>
+                    <span>Entra a la caja segura</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">3</span>
+                  <div class="lib-path__copy">
+                    <strong>Entrega 60%</strong>
+                    <span>Veedor verifica y se libera</span>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="meta-meter" role="group" aria-label="Avance de la meta">
+                <div class="meta-meter__head">
+                  <span class="meta-meter__label">Avance de la meta</span>
+                  <span class="meta-meter__state">
+                    <span class="status-dot status-dot--recauda" aria-hidden="true"></span>
+                    Recaudando
+                  </span>
+                </div>
+                <div
+                  class="meta-meter__track"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax="60"
+                  aria-valuenow="42"
+                  aria-valuetext="42 de 60 juguetes, 70 por ciento"
+                >
+                  <span class="meta-meter__fill" style="width: 70%"></span>
+                </div>
+                <div class="meta-meter__foot">
+                  <span><strong>42</strong> de <strong>60</strong> juguetes</span>
+                  <span class="meta-meter__pct">70%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button type="button" class="btn btn--cayena btn--gate" data-goto="4">
+              Aportar juguetes
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Bitácora pública</h2>
+              <p>Últimos aportes registrados en la caja segura de Galapa.</p>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Aporte #01</th>
+                    <td>10 juguetes · $300.000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Aporte #02</th>
+                    <td>5 juguetes · $150.000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Aporte #03</th>
+                    <td>2 juguetes · $60.000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Aporte #04</th>
+                    <td>4 juguetes · $120.000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 APORTE -->
+      <section
+        class="step-panel scene scene--aporte"
+        data-step="4"
+        data-aporte-mode="plata"
+        hidden
+      >
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Aporte</h1>
+          </div>
+          <p class="scene__lead" data-aporte-lead>
+            Elige tus juguetes y confirma. El dinero entra a la caja segura en dos
+            toques.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Elige tu aporte</h2>
+              <p>Puedes aportar con plata o llevar el juguete al punto de entrega.</p>
+            </div>
+            <div class="dossier__body">
+              <div
+                class="aporte-mode"
+                role="tablist"
+                aria-label="Tipo de aporte"
+              >
+                <button
+                  type="button"
+                  class="aporte-mode__btn is-on"
+                  role="tab"
+                  aria-selected="true"
+                  data-aporte-mode-btn="plata"
+                >
+                  Con plata
+                </button>
+                <button
+                  type="button"
+                  class="aporte-mode__btn"
+                  role="tab"
+                  aria-selected="false"
+                  data-aporte-mode-btn="fisico"
+                >
+                  Juguete físico
+                </button>
+              </div>
+
+              <div class="aporte-panel" data-aporte-panel="plata">
+                <div
+                  class="chip-row"
+                  data-chip-group="plata"
+                  role="group"
+                  aria-label="Cantidad con plata"
+                >
+                  <button type="button" class="chip" data-toys="1" data-amount="30000">
+                    <strong>1 juguete · $30.000</strong>
+                  </button>
+                  <button
+                    type="button"
+                    class="chip is-on"
+                    data-toys="2"
+                    data-amount="60000"
+                  >
+                    <strong>2 juguetes · $60.000</strong>
+                  </button>
+                  <button type="button" class="chip" data-toys="3" data-amount="90000">
+                    <strong>3 juguetes · $90.000</strong>
+                  </button>
+                </div>
+                <label class="aporte-custom">
+                  <span class="aporte-custom__k">Otro monto</span>
+                  <span class="aporte-custom__field">
+                    <span class="aporte-custom__prefix" aria-hidden="true">$</span>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      name="aporte-monto"
+                      data-aporte-custom
+                      placeholder="Ej. 5.000"
+                      aria-describedby="aporte-custom-hint"
+                    />
+                  </span>
+                  <span class="aporte-custom__hint" id="aporte-custom-hint">
+                    Escribe cuánto quieres aportar (mín. $2.000). Los chips de arriba
+                    son atajos.
+                  </span>
+                </label>
+                <!-- farol:stellar-slot — simulador entra aquí sin exponer jargon -->
+                <div
+                  class="aporte-slot"
+                  data-stellar-slot
+                  aria-label="Confirmación a la caja segura"
+                >
+                  <p class="aporte-slot__k">Caja segura</p>
+                  <p class="aporte-slot__v">
+                    Al confirmar, tu aporte entra a la bitácora de Galapa. La
+                    confirmación técnica corre por detrás.
+                  </p>
+                </div>
+              </div>
+
+              <div class="aporte-panel" data-aporte-panel="fisico" hidden>
+                <div
+                  class="chip-row"
+                  data-chip-group="fisico"
+                  role="group"
+                  aria-label="Cantidad de juguetes físicos"
+                >
+                  <button type="button" class="chip is-on" data-toys="1">
+                    <strong>1 juguete</strong>
+                    <span>Sin pago</span>
+                  </button>
+                  <button type="button" class="chip" data-toys="2">
+                    <strong>2 juguetes</strong>
+                    <span>Sin pago</span>
+                  </button>
+                  <button type="button" class="chip" data-toys="3">
+                    <strong>3 juguetes</strong>
+                    <span>Sin pago</span>
+                  </button>
+                </div>
+                <label class="aporte-custom">
+                  <span class="aporte-custom__k">Otros juguetes</span>
+                  <span class="aporte-custom__field">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      name="aporte-fisico-qty"
+                      data-fisico-custom
+                      placeholder="Ej. 5"
+                      aria-describedby="aporte-fisico-hint"
+                    />
+                  </span>
+                  <span class="aporte-custom__hint" id="aporte-fisico-hint">
+                    Si llevas más de 3, escribe cuántos. Sin pago.
+                  </span>
+                </label>
+                <table class="dossier__table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Entrega</th>
+                      <td>Coliseo Municipal · Cra. 26 #13-122</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Barrio</th>
+                      <td>La Esperanza · Galapa</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Costo</th>
+                      <td>Sin pago · solo llevar el juguete</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="aporte-slot aporte-slot--fisico">
+                  <p class="aporte-slot__k">Punto de entrega</p>
+                  <p class="aporte-slot__v">
+                    Registra cuántos llevas y entrégalos en el Coliseo. Quedan en
+                    bitácora al recibirlos.
+                  </p>
+                </div>
+              </div>
+
+              <div class="aporte-tip" data-tip-block>
+                <button
+                  type="button"
+                  class="tip-toggle"
+                  data-tip-toggle
+                  aria-pressed="false"
+                  aria-controls="aporte-tip-fields"
+                  aria-label="Incluir propina opcional para Farol"
+                >
+                  <span class="tip-toggle__box" aria-hidden="true"></span>
+                  <span class="tip-toggle__label">Incluir propina (opcional)</span>
+                </button>
+                <p class="aporte-tip__explain">
+                  Si quieres, deja una propina para sostener Farol (herramienta y
+                  operación). No va a la caja de juguetes ni es obligatoria: tú
+                  eliges el monto.
+                </p>
+                <div class="aporte-tip__fields" id="aporte-tip-fields" hidden>
+                  <label class="aporte-custom aporte-custom--tip">
+                    <span class="aporte-custom__k">Monto de propina</span>
+                    <span class="aporte-custom__field">
+                      <span class="aporte-custom__prefix" aria-hidden="true">$</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        name="aporte-propina"
+                        data-tip-amount
+                        placeholder="Ej. 1.000"
+                        aria-describedby="aporte-tip-hint"
+                      />
+                    </span>
+                    <span class="aporte-custom__hint" id="aporte-tip-hint">
+                      Cualquier monto sirve. Si no quieres propina, desactiva la
+                      casilla.
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <table class="dossier__table aporte-total-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Total</th>
+                    <td id="aporte-total">$60.000 · Caja segura</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button
+              type="button"
+              class="btn btn--cayena btn--gate"
+              data-confirm-aporte
+              aria-label="Confirmar aporte"
+            >
+              <span data-confirm-label>Confirmar aporte</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--aporte-info">
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Promesa de resguardo</h2>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Etapa 1</th>
+                    <td>
+                      <strong>Depósito:</strong> tu aporte entra a la caja segura y
+                      queda en la bitácora.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Etapa 2</th>
+                    <td>
+                      <strong>Meta completa:</strong> se libera el 40% para compra con
+                      cotización.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Etapa 3</th>
+                    <td>
+                      <strong>El veedor</strong> valida foto y factura; entonces se
+                      libera el 60% final.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Entrega física</h2>
+              <p>Sin pago: llevas el juguete al Coliseo Municipal de Galapa.</p>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Paso 1</th>
+                    <td>Elige cuántos juguetes vas a llevar.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Paso 2</th>
+                    <td>Regístralos aquí (queda el compromiso en bitácora).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Paso 3</th>
+                    <td>
+                      Entrégalos en el Coliseo · Cra. 26 #13-122 · La Esperanza.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 RECIBO -->
+      <section class="step-panel scene scene--recibo" data-step="5" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Recibo</h1>
+          </div>
+          <p class="scene__lead">
+            Tu aporte quedó registrado en la bitácora pública de Galapa.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head dossier__head--with-stamp">
+              <div>
+                <h2>Aporte registrado</h2>
+                <p id="aporte-resumen">2 juguetes · $60.000</p>
+              </div>
+              <div
+                class="stamp stamp--inline stamp--resguardo"
+                data-recibo-stamp
+                aria-hidden="true"
+              >
+                <span data-recibo-stamp-text>En resguardo</span>
+              </div>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Destino</th>
+                    <td id="aporte-destino">Caja segura · Galapa</td>
+                  </tr>
+                  <tr data-recibo-propina hidden>
+                    <th scope="row">Propina Farol</th>
+                    <td id="aporte-propina-recibo">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estado</th>
+                    <td id="aporte-estado">
+                      <span class="status-dot status-dot--resguardo"></span>En resguardo
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <button
+                type="button"
+                class="btn btn--ghost recibo-complete"
+                data-recibo-completar
+                hidden
+              >
+                Confirmar recepción
+              </button>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button type="button" class="btn btn--cayena btn--gate" data-goto="6">
+              Compartir con vecinos
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn btn--ghost" data-goto="2">Volver al mapa</button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--recibo-info">
+          <div class="dossier recibo-cert">
+            <div class="dossier__head">
+              <h2>Tu comprobante</h2>
+              <p>Comprobante de registro en la bitácora pública.</p>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Nº registro</th>
+                    <td id="recibo-id">GAL-042-A07</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fecha</th>
+                    <td id="recibo-fecha">—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Campaña</th>
+                    <td>60 juguetes para la novena · Galapa</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tipo</th>
+                    <td id="recibo-tipo">Con plata</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Destino</th>
+                    <td id="recibo-destino">Caja segura · Galapa</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estado</th>
+                    <td id="recibo-estado">En resguardo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Qué sigue</h2>
+            </div>
+            <div class="dossier__body">
+              <ol class="recibo-next" data-recibo-next="plata">
+                <li>
+                  Tu aporte está en caja segura y visible en bitácora.
+                </li>
+                <li>
+                  Al completar la meta se libera el 40% con cotización.
+                </li>
+                <li>
+                  El veedor valida entrega y se libera el 60% final.
+                </li>
+              </ol>
+              <ol class="recibo-next" data-recibo-next="fisico" hidden>
+                <li>Lleva el juguete al Coliseo Municipal.</li>
+                <li>La fundación confirma recepción.</li>
+                <li>El avance se verá en la bitácora al cerrar la meta.</li>
+              </ol>
+              <button type="button" class="recibo-check" data-recibo-check>
+                Comprobar recibo público
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 BARRIO -->
+      <section class="step-panel scene scene--barrio" data-step="6" hidden>
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Comunidad</h1>
+          </div>
+          <p class="scene__lead">
+            La novena se completa entre todos. Invita a alguien de Galapa a sumar
+            un juguete.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head dossier__head--with-stamp">
+              <div>
+                <h2>Convocatoria vecinal</h2>
+                <p>Un mensaje. Un vecino. Un juguete más en la caja.</p>
+              </div>
+              <div class="stamp stamp--inline" aria-hidden="true">
+                <span>Entre todos</span>
+              </div>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Meta</th>
+                    <td data-barrio-meta>Faltan 18 juguetes para los 60</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Lugar</th>
+                    <td>Galapa · Villa Olímpica</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Idea</th>
+                    <td>Un mensaje. Un vecino. Un juguete más en la caja.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <a
+              class="btn btn--cayena btn--gate"
+              data-invitar-wa
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Invitar por WhatsApp
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual">
+          <div class="qr-block qr-block--barrio">
+            <div
+              class="qr-block__code"
+              role="img"
+              aria-label="Código QR para sumarse a la campaña en Galapa"
+            >
+              <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+                <rect width="21" height="21" fill="#ffffff" />
+                <path fill="#1a1a1a" d="M0,0h7v7h-7z M1,1v5h5v-5z M2,2h3v3h-3z M14,0h7v7h-7z M15,1v5h5v-5z M16,2h3v3h-3z M0,14h7v7h-7z M1,15v5h5v-5z M2,16h3v3h-3z M9,0h2v2h-2z M8,3h1v2h-1z M10,2h2v3h-2z M8,6h5v1h-5z M0,8h2v2h-2z M3,9h3v1h-3z M7,8h2v3h-2z M10,8h3v2h-3z M14,9h2v1h-2z M17,8h4v2h-4z M1,11h4v2h-4z M6,12h3v1h-3z M10,11h2v3h-2z M13,11h3v2h-3z M17,12h3v2h-3z M8,15h2v2h-2z M11,14h3v2h-3z M15,15h2v2h-2z M18,15h3v3h-3z M9,18h3v3h-3z M13,18h2v2h-2z M16,19h4v2h-4z" />
+              </svg>
+            </div>
+            <p class="qr-block__caption">
+              Escanea y súmate desde el barrio · Galapa
+            </p>
+            <p class="qr-block__hint">
+              También puedes mostrarlo en el Coliseo o en la tienda del sector.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="actor-footer" data-chrome>
+      <div class="actor-footer__inner">
+        <p class="actor-footer__brand">
+          Farol<span class="slash">/</span><span class="role">público</span>
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Fundación Luz de Barrio
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Atlántico · Colombia
+        </p>
+        <nav class="actor-footer__social" aria-label="Redes">
+          <a
+            class="actor-footer__social-link"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+              />
+            </svg>
+          </a>
+          <a
+            class="actor-footer__social-link"
+            href="https://wa.me/?text=Mira%20Farol%20%E2%80%94%20confianza%20c%C3%ADvica%20en%20el%20Atl%C3%A1ntico"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+          </a>
+          <a
+            class="actor-footer__social-link"
+            href="https://x.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+              />
+            </svg>
+          </a>
+        </nav>
+        <p class="actor-footer__meta">
+          Demo territorial · confianza cívica
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Bitácora pública
+        </p>
+      </div>
+    </footer>
+
+    <div
+      class="cert-overlay"
+      id="cert-overlay"
+      hidden
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cert-title"
+    >
+      <button
+        type="button"
+        class="cert-overlay__close"
+        data-cert-close
+        aria-label="Cerrar certificado"
+      >
+        ×
+      </button>
+      <article class="cert-sheet" data-cert-sheet>
+        <div class="cert-sheet__frame">
+          <header class="cert-sheet__brand">
+            <p class="cert-sheet__mark">
+              Farol<span class="slash">/</span><em>público</em>
+            </p>
+            <p class="cert-sheet__place">Atlántico · Galapa · Villa Olímpica</p>
+          </header>
+          <p class="cert-sheet__eyebrow">Bitácora pública · Registro de aporte</p>
+          <h2 class="cert-sheet__title" id="cert-title">
+            Certificado de aporte
+          </h2>
+          <p class="cert-sheet__lede">
+            Se hace constar que el siguiente aporte quedó inscrito en la bitácora
+            pública de la campaña territorial.
+          </p>
+          <dl class="cert-sheet__grid">
+            <div>
+              <dt>Nº de registro</dt>
+              <dd data-cert-id>GAL-042-A07</dd>
+            </div>
+            <div>
+              <dt>Fecha y hora</dt>
+              <dd data-cert-fecha>—</dd>
+            </div>
+            <div>
+              <dt>Campaña</dt>
+              <dd>60 juguetes para la novena · Galapa</dd>
+            </div>
+            <div>
+              <dt>Aporte</dt>
+              <dd data-cert-aporte>—</dd>
+            </div>
+            <div>
+              <dt>Tipo</dt>
+              <dd data-cert-tipo>—</dd>
+            </div>
+            <div>
+              <dt>Destino</dt>
+              <dd data-cert-destino>—</dd>
+            </div>
+            <div>
+              <dt>Estado</dt>
+              <dd data-cert-estado>—</dd>
+            </div>
+            <div data-cert-propina-row hidden>
+              <dt>Propina Farol</dt>
+              <dd data-cert-propina>—</dd>
+            </div>
+          </dl>
+          <footer class="cert-sheet__foot">
+            <div class="cert-sheet__sign">
+              <svg
+                class="cert-sheet__signature"
+                viewBox="0 0 220 56"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  class="cert-sheet__signature-path"
+                  d="M8 38 C 18 12, 28 10, 38 28 C 44 40, 52 44, 62 30 C 70 18, 78 14, 88 32 C 94 42, 102 40, 112 24 C 122 8, 138 16, 148 30 C 154 38, 162 42, 174 28 C 182 18, 192 22, 204 34 M 28 40 C 48 46, 78 48, 112 44 C 142 40, 168 36, 198 38"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <p class="cert-sheet__sign-line" aria-hidden="true"></p>
+              <p class="cert-sheet__sign-name">Registro ciudadano · Farol</p>
+              <p class="cert-sheet__sign-role">Bitácora pública · Galapa</p>
+            </div>
+          </footer>
+          <p class="cert-sheet__legal">
+            Documento de evidencia pública. No sustituye factura tributaria. La
+            trazabilidad del aporte permanece en la bitácora de Galapa.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="js/mapa-atlantico.js?v=mapa12"></script>
+    <script src="js/actor.js?v=clean56"></script>
+  </body>
+</html>

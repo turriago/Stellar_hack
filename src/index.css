@@ -2,9 +2,11 @@
 @import "./shared/styles/tokens.css";
 @import "./shared/styles/civic.css";
 @import "./shared/styles/atlas.css";
+@import "./shared/styles/farol.css";
+@import "./shared/styles/actor.css";
 
 :root {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Instrument Sans", "Plus Jakarta Sans", system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

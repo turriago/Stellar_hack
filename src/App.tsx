@@ -2,14 +2,11 @@ import { useMemo, useState } from 'react'
 import {
   CiudadanoWorld,
   FundacionWorld,
-  MissionBar,
   RoleGate,
   VeedorWorld,
 } from './features/actor-worlds'
-import {
-  HERO_CAMPAIGN_ID,
-  deriveDemoMission,
-} from './features/actor-worlds/demoMission'
+import { HERO_CAMPAIGN_ID } from './features/actor-worlds/demoMission'
+import type { LastProof } from './features/actor-worlds/proof'
 import { buildLedgerEvent } from './features/ledger/buildLedgerEvent'
 import { cloneCampaign } from './features/role-actions'
 import type { DonationPayload } from './features/donate-flow'
@@ -18,6 +15,8 @@ import type { LedgerEvent } from './shared/types/ledger'
 import type { Campaign, Role } from './shared/types/campaign'
 import {
   approveAndReleaseMilestone,
+  getCajaNetworkMode,
+  recordDonationPayment,
   releaseEscrowStage,
   submitMilestoneEvidence,
   uploadEvidence,
@@ -50,13 +49,14 @@ export default function App() {
   const [ledger, setLedger] = useState<LedgerEvent[]>([])
   const [phase, setPhase] = useState<Phase>('gate')
   const [selectedId, setSelectedId] = useState<string>(HERO_CAMPAIGN_ID)
+  const [lastProof, setLastProof] = useState<LastProof | null>(null)
 
   const selected = useMemo(
     () => campaigns.find((c) => c.id === selectedId) ?? campaigns[0],
     [campaigns, selectedId],
   )
 
-  const mission = useMemo(() => deriveDemoMission(campaigns), [campaigns])
+  const network = useMemo(() => getCajaNetworkMode(), [])
 
   function pushLedger(...events: LedgerEvent[]) {
     setLedger((prev) => [...events, ...prev])
@@ -75,6 +75,7 @@ export default function App() {
   function resetDemo() {
     setCampaigns(seedCampaigns())
     setLedger([])
+    setLastProof(null)
     setSelectedId(HERO_CAMPAIGN_ID)
     setPhase('gate')
   }
@@ -86,16 +87,25 @@ export default function App() {
 
     updateCampaign(applyDonation(current, payload))
 
+    const payment = await recordDonationPayment({
+      campaignId: payload.campaignId,
+      itemsCount: payload.itemsCount,
+      amountCop: payload.amountCop + payload.tipCop,
+    })
+
     const uploaded = await uploadEvidence({
       fileName: `aporte-${payload.campaignId}.json`,
-      content: JSON.stringify(payload),
+      content: JSON.stringify({ payload, payment: payment.data }),
       label: 'Recibo de aporte',
     })
 
     const receiptRef =
+      payment.data?.receiptRef ??
       uploaded.data?.publicId?.slice(0, 22) ??
       `aporte-${payload.campaignId.slice(0, 12)}`
+
     const publicUrl =
+      payment.data?.explorerUrl ??
       uploaded.data?.gatewayUrl ??
       `https://recibo.farol.demo/comprobar/${receiptRef}`
 
@@ -106,10 +116,23 @@ export default function App() {
         label: `Aporte de ${payload.itemsCount} ${current.itemLabel} quedó en la caja segura`,
         amountCop: payload.amountCop + payload.tipCop,
         receiptRef,
+        txHash: payment.data?.txHash,
+        explorerUrl: payment.data?.explorerUrl,
         publicUrl,
-        mode: uploaded.mode,
+        mode: payment.mode,
       }),
     )
+
+    if (payment.data?.explorerUrl) {
+      setLastProof({
+        title: 'Aporte registrado',
+        detail: payment.mode === 'live'
+          ? 'Tu aporte entró a la caja en la red de pruebas.'
+          : 'Aporte simulado (listo para demo sin red).',
+        explorerUrl: payment.data.explorerUrl,
+        live: payment.mode === 'live',
+      })
+    }
   }
 
   async function handleStageChange(prev: Campaign, next: Campaign) {
@@ -143,10 +166,19 @@ export default function App() {
             receiptRef: released.data.receiptRef,
             txHash: released.data.txHash,
             explorerUrl: released.data.explorerUrl,
-            publicUrl: evidence.data?.url,
+            publicUrl: released.data.explorerUrl,
             mode: released.mode,
           }),
         )
+        setLastProof({
+          title: 'Anticipo 40% liberado',
+          detail:
+            released.mode === 'live'
+              ? 'La caja liberó el anticipo en la red de pruebas.'
+              : 'Anticipo simulado (demo estable).',
+          explorerUrl: released.data.explorerUrl,
+          live: released.mode === 'live',
+        })
       }
       if (evidence.ok && evidence.data) {
         pushLedger(
@@ -198,10 +230,19 @@ export default function App() {
             receiptRef: released.data.receiptRef,
             txHash: released.data.txHash,
             explorerUrl: released.data.explorerUrl,
-            publicUrl: evidence.data?.url ?? released.data.explorerUrl,
+            publicUrl: released.data.explorerUrl,
             mode: released.mode,
           }),
         )
+        setLastProof({
+          title: 'Remanente 60% liberado',
+          detail:
+            released.mode === 'live'
+              ? 'El veedor confirmó y la caja liberó el remanente en la red.'
+              : 'Liberación simulada (demo estable).',
+          explorerUrl: released.data.explorerUrl,
+          live: released.mode === 'live',
+        })
       }
       return
     }
@@ -240,72 +281,17 @@ export default function App() {
     )
   }
 
-  const roleLabel =
-    phase === 'ciudadano'
-      ? 'Ciudadano'
-      : phase === 'fundacion'
-        ? 'Fundación'
-        : phase === 'veedor'
-          ? 'Veedor'
-          : null
-
-  const inWorld = phase !== 'gate'
-
-  const chromeH = inWorld ? '5.5rem' : '2.75rem'
+  const netLive = network.liberacionesLive || network.aportesLive
 
   return (
-    <div
-      className="farol-app min-h-svh bg-[var(--bg-arena)] text-[var(--ink-cafe)]"
-      style={{ ['--atlas-chrome' as string]: chromeH }}
-    >
-      <div className="sticky top-0 z-[60] bg-[var(--bg-arena)]">
-        <div className="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--border-piedra)] px-4">
-          <span
-            className="truncate text-[11px] font-extrabold tracking-[0.14em] uppercase text-[var(--ink-cafe)]"
-            style={{ fontFamily: "'Bricolage Grotesque', Georgia, serif" }}
-          >
-            Farol
-            {roleLabel ? (
-              <span className="font-semibold tracking-normal text-[var(--ink-barro)]">
-                {' '}
-                / {roleLabel}
-              </span>
-            ) : null}
-          </span>
-
-          <div className="flex shrink-0 items-center gap-3">
-            {inWorld ? (
-              <button
-                type="button"
-                onClick={() => setPhase('gate')}
-                className="atlas-link text-[12px]"
-              >
-                Actores
-              </button>
-            ) : null}
-            <button
-              type="button"
-              onClick={resetDemo}
-              className="atlas-link text-[12px]"
-            >
-              Reiniciar
-            </button>
-          </div>
-        </div>
-
-        {inWorld && phase !== 'gate' ? (
-          <MissionBar
-            mission={mission}
-            currentRole={phase}
-            onGoToSuggested={enterRole}
-          />
-        ) : null}
-      </div>
-
+    <div className="farol-app min-h-svh">
       {phase === 'gate' ? (
         <RoleGate
           onSelect={enterRole}
           onStartStory={() => enterRole('ciudadano')}
+          onReset={resetDemo}
+          networkLabel={network.label}
+          networkLive={netLive}
         />
       ) : null}
 
@@ -314,10 +300,13 @@ export default function App() {
           campaigns={campaigns}
           selectedId={selected?.id ?? HERO_CAMPAIGN_ID}
           ledger={ledger}
-          missionHint={mission.now}
+          lastProof={lastProof}
+          networkLabel={network.label}
+          networkLive={netLive}
           onSelectCampaign={(c) => setSelectedId(c.id)}
           onConfirmDonation={handleConfirmDonation}
           onChangeActor={() => setPhase('gate')}
+          onSelectRole={enterRole}
         />
       ) : null}
 
@@ -325,10 +314,13 @@ export default function App() {
         <FundacionWorld
           campaigns={campaigns}
           ledger={ledger}
+          lastProof={lastProof}
+          networkLabel={network.label}
+          networkLive={netLive}
           focusCampaignId={HERO_CAMPAIGN_ID}
-          missionHint={mission.now}
           onUpdateCampaign={updateCampaign}
           onChangeActor={() => setPhase('gate')}
+          onSelectRole={enterRole}
           onAfterStageChange={handleStageChange}
         />
       ) : null}
@@ -337,9 +329,12 @@ export default function App() {
         <VeedorWorld
           campaigns={campaigns}
           ledger={ledger}
-          missionHint={mission.now}
+          lastProof={lastProof}
+          networkLabel={network.label}
+          networkLive={netLive}
           onUpdateCampaign={updateCampaign}
           onChangeActor={() => setPhase('gate')}
+          onSelectRole={enterRole}
           onGoToFundacion={() => enterRole('fundacion')}
           onAfterStageChange={handleStageChange}
           onReportInconsistency={handleInconsistency}

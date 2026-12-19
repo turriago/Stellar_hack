@@ -5,6 +5,10 @@ export {
   submitMilestoneEvidence,
   approveAndReleaseMilestone,
   checkStellarReachable,
+  isTestnetPaymentConfigured,
+  isDonationPaymentConfigured,
+  recordDonationPayment,
+  getCajaNetworkMode,
 } from './stellar'
 export { getServicesConfig } from './config'
 export type {
@@ -15,4 +19,6 @@ export type {
   EscrowStage,
   EscrowReleaseInput,
   EscrowReleaseResult,
+  DonationPaymentInput,
+  DonationPaymentResult,
 } from './types'

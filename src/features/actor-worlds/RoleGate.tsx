@@ -1,83 +1,118 @@
 import type { Role } from '../../shared/types/campaign'
-import '../../shared/styles/atlas.css'
 
 export interface RoleGateProps {
   onSelect: (role: Role) => void
   onStartStory?: () => void
+  onReset?: () => void
+  networkLabel?: string
+  networkLive?: boolean
 }
 
-const CHAPTERS: {
+const ACTORS: {
   role: Role
-  num: string
   title: string
   copy: string
+  cta: string
 }[] = [
   {
     role: 'ciudadano',
-    num: '01',
-    title: 'Vecino',
-    copy: 'Aporta en Galapa y sigue el recibo en la bitácora.',
+    title: 'Público',
+    copy: 'Aporta juguetes a Galapa y sigue el recibo en la bitácora.',
+    cta: 'Entrar como público',
   },
   {
     role: 'fundacion',
-    num: '02',
     title: 'Fundación',
-    copy: 'Cotización 40%, luego foto y factura de entrega.',
+    copy: 'Cotización, anticipo 40% y evidencia de entrega.',
+    cta: 'Entrar como fundación',
   },
   {
     role: 'veedor',
-    num: '03',
-    title: 'Doña Rosa',
-    copy: 'Confirma en el barrio y libera el 60%.',
+    title: 'Veedor',
+    copy: 'Revisa foto y factura; libera o retiene el 60%.',
+    cta: 'Entrar como veedor',
   },
 ]
 
-export function RoleGate({ onSelect, onStartStory }: RoleGateProps) {
+export function RoleGate({
+  onSelect,
+  onStartStory,
+  onReset,
+  networkLabel,
+  networkLive,
+}: RoleGateProps) {
   return (
-    <div className="atlas-gate">
-      <div className="atlas-gate__field" aria-hidden>
-        <div className="atlas-gate__beam" />
-        <div className="atlas-gate__mark">
-          <span />
-        </div>
-        <div className="atlas-gate__coords">
-          <span>10.9° N</span>
-          <span>Atlántico · CO</span>
-          <span>74.8° W</span>
-        </div>
-      </div>
-
-      <div className="atlas-gate__panel">
-        <p className="atlas-kicker">Confianza para donar</p>
-        <h1 className="atlas-gate__brand">Farol</h1>
-        <p className="atlas-gate__lead">
-          Una historia:{' '}
-          <strong>60 juguetes para la novena</strong> en Galapa · Villa
-          Olímpica. El mapa es el escenario; la caja segura, el hilo.
-        </p>
-
-        <button
-          type="button"
-          className="civic-btn civic-btn--block atlas-gate__start"
-          onClick={() => (onStartStory ? onStartStory() : onSelect('ciudadano'))}
-        >
-          Empezar en el mapa
-        </button>
-
-        <ol className="atlas-chapters">
-          {CHAPTERS.map((ch) => (
-            <li key={ch.role}>
-              <button type="button" onClick={() => onSelect(ch.role)}>
-                <span className="atlas-chapters__num">{ch.num}</span>
-                <span>
-                  <p className="atlas-chapters__title">{ch.title}</p>
-                  <p className="atlas-chapters__copy">{ch.copy}</p>
+    <div className="actor-body role-gate">
+      <main className="actor-main role-gate__main">
+        <section className="step-panel scene scene--ficha role-gate__scene">
+          <div className="scene__col">
+            <div className="scene__title">
+              <p className="actor-kicker">Demo territorial · Atlántico</p>
+              <h1>Farol</h1>
+            </div>
+            <p className="scene__lead scene__lead--trust">
+              60 juguetes para la novena en Galapa · Villa Olímpica. Elige un
+              actor y recorre el flujo de la caja segura.
+            </p>
+            {networkLabel ? (
+              <p className="scene__lead" style={{ marginTop: -8 }}>
+                <span
+                  className={`farol-net-badge${networkLive ? ' farol-net-badge--live' : ''}`}
+                >
+                  {networkLive ? 'En red' : 'Demo'}
+                </span>{' '}
+                {networkLabel}
+              </p>
+            ) : null}
+            <div className="actor-actions">
+              <button
+                type="button"
+                className="btn btn--cayena btn--gate"
+                onClick={() =>
+                  onStartStory ? onStartStory() : onSelect('ciudadano')
+                }
+              >
+                Empezar como público
+                <span className="arrow" aria-hidden>
+                  →
                 </span>
               </button>
-            </li>
-          ))}
-        </ol>
-      </div>
+              {onReset ? (
+                <button type="button" className="btn btn--ghost" onClick={onReset}>
+                  Reiniciar demo
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="scene__col scene__col--visual">
+            <div className="dossier dossier--fill">
+              <div className="dossier__head">
+                <h2>Elige actor</h2>
+                <p>Tres caminos, una misma campaña.</p>
+              </div>
+              <div className="dossier__body role-gate__list">
+                {ACTORS.map((actor) => (
+                  <article key={actor.role} className="role-gate__card">
+                    <h3>{actor.title}</h3>
+                    <p>{actor.copy}</p>
+                    <button
+                      type="button"
+                      className="btn btn--ghost"
+                      onClick={() => onSelect(actor.role)}
+                    >
+                      {actor.cta}
+                      <span className="arrow" aria-hidden>
+                        →
+                      </span>
+                    </button>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   )
 }

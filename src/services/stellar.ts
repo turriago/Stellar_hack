@@ -1,30 +1,94 @@
-import { getServicesConfig, shouldUseFallback } from './config'
+import {
+  Asset,
+  BASE_FEE,
+  Horizon,
+  Keypair,
+  Networks,
+  Operation,
+  TransactionBuilder,
+} from '@stellar/stellar-sdk'
+import {
+  canSubmitDonationPayment,
+  canSubmitTestnetPayment,
+  getServicesConfig,
+  shouldUseFallback,
+  type ServicesConfig,
+} from './config'
 import { uploadEvidence } from './ipfs'
-import type { EscrowReleaseInput, EscrowReleaseResult, ServiceResult } from './types'
+import type {
+  DonationPaymentInput,
+  DonationPaymentResult,
+  EscrowReleaseInput,
+  EscrowReleaseResult,
+  ServiceResult,
+} from './types'
 
 function percentForStage(stage: EscrowReleaseInput['stage']): 40 | 60 {
   return stage === 1 ? 40 : 60
 }
 
-function mockTxHash(input: EscrowReleaseInput): string {
-  const stageTag = input.stage === 1 ? 'e1' : 'e2'
-  return `farol${stageTag}${input.campaignId.replace(/[^a-z0-9]/gi, '').slice(0, 12)}${Date.now().toString(36)}`
+function mockTxHash(tag: string, campaignId: string): string {
+  return `farol${tag}${campaignId.replace(/[^a-z0-9]/gi, '').slice(0, 12)}${Date.now().toString(36)}`
 }
 
 function explorerUrlFor(txHash: string): string {
   return `https://stellar.expert/explorer/testnet/tx/${txHash}`
 }
 
-function mockReceiptRef(input: EscrowReleaseInput, txHash: string): string {
-  const stageTag = input.stage === 1 ? 'anticipo' : 'cierre'
-  return `caja-${input.campaignId}-${stageTag}-${txHash.slice(-8)}`
+function mockReceiptRef(kind: string, campaignId: string, txHash: string): string {
+  return `caja-${campaignId}-${kind}-${txHash.slice(-8)}`
+}
+
+async function submitNativePayment(opts: {
+  secret: string
+  destination: string
+  amount: string
+  horizonUrl: string
+}): Promise<{ txHash: string }> {
+  const server = new Horizon.Server(opts.horizonUrl)
+  const sourceKeys = Keypair.fromSecret(opts.secret)
+  const account = await server.loadAccount(sourceKeys.publicKey())
+
+  const tx = new TransactionBuilder(account, {
+    fee: BASE_FEE,
+    networkPassphrase: Networks.TESTNET,
+  })
+    .addOperation(
+      Operation.payment({
+        destination: opts.destination,
+        asset: Asset.native(),
+        amount: String(opts.amount),
+      }),
+    )
+    .setTimeout(180)
+    .build()
+
+  tx.sign(sourceKeys)
+  const submitted = await server.submitTransaction(tx)
+  const txHash =
+    typeof submitted.hash === 'string' && submitted.hash.length > 0
+      ? submitted.hash
+      : mockTxHash('pay', 'x')
+  return { txHash }
+}
+
+function cajaDestination(config: ServicesConfig): string | undefined {
+  if (config.stellarCajaPublic) return config.stellarCajaPublic
+  if (config.stellarCajaSecret) {
+    try {
+      return Keypair.fromSecret(config.stellarCajaSecret).publicKey()
+    } catch {
+      return undefined
+    }
+  }
+  return undefined
 }
 
 async function releaseMock(
   input: EscrowReleaseInput,
 ): Promise<ServiceResult<EscrowReleaseResult>> {
   await new Promise((r) => setTimeout(r, 240))
-  const txHash = mockTxHash(input)
+  const txHash = mockTxHash(input.stage === 1 ? 'e1' : 'e2', input.campaignId)
   return {
     ok: true,
     mode: 'fallback',
@@ -32,7 +96,11 @@ async function releaseMock(
       campaignId: input.campaignId,
       stage: input.stage,
       percentReleased: percentForStage(input.stage),
-      receiptRef: mockReceiptRef(input, txHash),
+      receiptRef: mockReceiptRef(
+        input.stage === 1 ? 'anticipo' : 'cierre',
+        input.campaignId,
+        txHash,
+      ),
       txHash,
       explorerUrl: explorerUrlFor(txHash),
       releasedAt: new Date().toISOString(),
@@ -40,16 +108,64 @@ async function releaseMock(
   }
 }
 
+async function releaseLivePayment(
+  input: EscrowReleaseInput,
+): Promise<ServiceResult<EscrowReleaseResult>> {
+  const config = getServicesConfig()
+  const secret = config.stellarCajaSecret
+  const destination = config.stellarFundacionPublic
+  if (!secret || !destination) {
+    return releaseMock(input)
+  }
+
+  const amount =
+    input.stage === 1 ? config.stellarAmount40 : config.stellarAmount60
+
+  try {
+    const { txHash } = await submitNativePayment({
+      secret,
+      destination,
+      amount,
+      horizonUrl: config.stellarHorizonUrl,
+    })
+
+    return {
+      ok: true,
+      mode: 'live',
+      data: {
+        campaignId: input.campaignId,
+        stage: input.stage,
+        percentReleased: percentForStage(input.stage),
+        receiptRef: mockReceiptRef(
+          input.stage === 1 ? 'anticipo' : 'cierre',
+          input.campaignId,
+          txHash,
+        ),
+        txHash,
+        explorerUrl: explorerUrlFor(txHash),
+        releasedAt: new Date().toISOString(),
+      },
+    }
+  } catch (err) {
+    console.warn('[farol] pago liberación testnet falló → mock', err)
+    return releaseMock(input)
+  }
+}
+
 /**
  * Libera una etapa de la caja segura (40% o 60%).
- * Si hay API Trustless Work / credenciales, intenta live; si no → fallback.
+ * Preferencia: pago testnet Caja→Fundación; si no → Trustless Work; si no → mock.
  */
 export async function releaseEscrowStage(
   input: EscrowReleaseInput,
 ): Promise<ServiceResult<EscrowReleaseResult>> {
   const config = getServicesConfig()
-  const hasLive = Boolean(config.trustlessWorkApi)
 
+  if (canSubmitTestnetPayment(config)) {
+    return releaseLivePayment(input)
+  }
+
+  const hasLive = Boolean(config.trustlessWorkApi)
   if (shouldUseFallback(config, hasLive)) {
     return releaseMock(input)
   }
@@ -76,7 +192,8 @@ export async function releaseEscrowStage(
       txHash?: string
     }
 
-    const txHash = json.txHash ?? json.txId ?? mockTxHash(input)
+    const txHash =
+      json.txHash ?? json.txId ?? mockTxHash('tw', input.campaignId)
 
     return {
       ok: true,
@@ -85,7 +202,9 @@ export async function releaseEscrowStage(
         campaignId: input.campaignId,
         stage: input.stage,
         percentReleased: percentForStage(input.stage),
-        receiptRef: json.receiptRef ?? mockReceiptRef(input, txHash),
+        receiptRef:
+          json.receiptRef ??
+          mockReceiptRef('liberacion', input.campaignId, txHash),
         txHash,
         explorerUrl: explorerUrlFor(txHash),
         releasedAt: new Date().toISOString(),
@@ -96,14 +215,78 @@ export async function releaseEscrowStage(
   }
 }
 
-/** Alias brief: abrir / fondear la zona (etapa 0 conceptual → listo para aportes). */
+async function donationMock(
+  input: DonationPaymentInput,
+  amountXlm: string,
+): Promise<ServiceResult<DonationPaymentResult>> {
+  await new Promise((r) => setTimeout(r, 200))
+  const txHash = mockTxHash('ap', input.campaignId)
+  return {
+    ok: true,
+    mode: 'fallback',
+    data: {
+      campaignId: input.campaignId,
+      receiptRef: mockReceiptRef('aporte', input.campaignId, txHash),
+      txHash,
+      explorerUrl: explorerUrlFor(txHash),
+      amountXlm,
+      releasedAt: new Date().toISOString(),
+    },
+  }
+}
+
+/**
+ * Aporte ciudadano: Público → Caja (XLM de prueba).
+ * Si no hay secreta de público → mock (la UI no se rompe).
+ */
+export async function recordDonationPayment(
+  input: DonationPaymentInput,
+): Promise<ServiceResult<DonationPaymentResult>> {
+  const config = getServicesConfig()
+  const amountXlm = config.stellarAmountAporte
+
+  if (!canSubmitDonationPayment(config)) {
+    return donationMock(input, amountXlm)
+  }
+
+  const secret = config.stellarPublicoSecret!
+  const destination = cajaDestination(config)
+  if (!destination) {
+    return donationMock(input, amountXlm)
+  }
+
+  try {
+    const { txHash } = await submitNativePayment({
+      secret,
+      destination,
+      amount: amountXlm,
+      horizonUrl: config.stellarHorizonUrl,
+    })
+
+    return {
+      ok: true,
+      mode: 'live',
+      data: {
+        campaignId: input.campaignId,
+        receiptRef: mockReceiptRef('aporte', input.campaignId, txHash),
+        txHash,
+        explorerUrl: explorerUrlFor(txHash),
+        amountXlm,
+        releasedAt: new Date().toISOString(),
+      },
+    }
+  } catch (err) {
+    console.warn('[farol] aporte testnet falló → mock', err)
+    return donationMock(input, amountXlm)
+  }
+}
+
 export async function fundCampaignZone(
   campaignId: string,
 ): Promise<ServiceResult<EscrowReleaseResult>> {
   return releaseMock({ campaignId, stage: 1, amountUsdc: 0 })
 }
 
-/** Alias brief: sellar evidencia de hito antes de liberar. */
 export async function submitMilestoneEvidence(input: {
   campaignId: string
   stage: EscrowReleaseInput['stage']
@@ -129,14 +312,12 @@ export async function submitMilestoneEvidence(input: {
   }
 }
 
-/** Alias brief: veedor aprueba y libera etapa. */
 export async function approveAndReleaseMilestone(
   input: EscrowReleaseInput,
 ): Promise<ServiceResult<EscrowReleaseResult>> {
   return releaseEscrowStage(input)
 }
 
-/** Ping liviano a Horizon testnet; no bloquea la demo. */
 export async function checkStellarReachable(): Promise<boolean> {
   const config = getServicesConfig()
   try {
@@ -150,4 +331,28 @@ export async function checkStellarReachable(): Promise<boolean> {
   } catch {
     return false
   }
+}
+
+export function isTestnetPaymentConfigured(): boolean {
+  return canSubmitTestnetPayment(getServicesConfig())
+}
+
+export function isDonationPaymentConfigured(): boolean {
+  return canSubmitDonationPayment(getServicesConfig())
+}
+
+/** Resumen ciudadano del modo de red (sin jerga). */
+export function getCajaNetworkMode(): {
+  liberacionesLive: boolean
+  aportesLive: boolean
+  label: string
+} {
+  const config = getServicesConfig()
+  const liberacionesLive = canSubmitTestnetPayment(config)
+  const aportesLive = canSubmitDonationPayment(config)
+  let label = 'Simulación estable'
+  if (liberacionesLive && aportesLive) label = 'Caja en red de pruebas'
+  else if (liberacionesLive) label = 'Liberaciones en red · aportes simulados'
+  else if (aportesLive) label = 'Aportes en red · liberaciones simuladas'
+  return { liberacionesLive, aportesLive, label }
 }

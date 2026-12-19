@@ -103,12 +103,12 @@ export function CajaSeguraLedger({
                         title={
                           ev.mode === 'fallback'
                             ? 'En simulación el enlace puede no existir aún en la red'
-                            : 'Abrir en explorador Stellar Testnet'
+                            : 'Abrir comprobante público del movimiento'
                         }
                       >
                         {ev.mode === 'fallback'
-                          ? 'Huella de caja (simulación) ↗'
-                          : 'Ver en explorador Stellar ↗'}
+                          ? 'Comprobar (simulación) ↗'
+                          : 'Comprobar movimiento ↗'}
                       </a>
                     ) : checkUrl && !ev.publicUrl ? (
                       <a

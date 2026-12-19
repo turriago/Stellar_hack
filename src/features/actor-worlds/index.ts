@@ -1,5 +1,7 @@
 export { RoleGate } from './RoleGate'
 export type { RoleGateProps } from './RoleGate'
+export { ActorShell } from './ActorShell'
+export type { ActorShellProps, ActorStep } from './ActorShell'
 export { CiudadanoWorld } from './CiudadanoWorld'
 export type { CiudadanoWorldProps } from './CiudadanoWorld'
 export { FundacionWorld } from './FundacionWorld'

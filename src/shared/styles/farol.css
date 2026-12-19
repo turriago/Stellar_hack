@@ -1,0 +1,141 @@
+:root {
+  --bg-arena: #f2ede4;
+  --bg-paper: #efe8dc;
+  --surface-cal: #faf6ef;
+  --border-piedra: #d9cfc0;
+  --border-rule: #c9b8a6;
+  --ink-cafe: #1a1a1a;
+  --ink-barro: #5c534a;
+  --ink-mute: #8a8076;
+  --brand-cayena: #d95339;
+  --brand-cayena-deep: #c4452e;
+  --state-recaudando: #c9892a;
+  --state-resguardo: #0d6e7a;
+  --state-verificado: #1a7f4b;
+  --map-sage: #c2cdb3;
+  --map-sage-deep: #9aab88;
+  --map-land: #b7c4a4;
+  --map-sea: #dfe6d6;
+  --stamp: #d95339;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  color: var(--ink-cafe);
+  background: #1c1917;
+}
+
+.gallery {
+  min-height: 100svh;
+  padding: 24px 16px 48px;
+  background: #1c1917;
+}
+
+.gallery__brand {
+  font-family: "Bricolage Grotesque", Georgia, serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fffdf9;
+  margin: 0 0 4px;
+}
+
+.gallery__lead {
+  margin: 0 0 20px;
+  color: #c9bfb2;
+  font-size: 14px;
+  max-width: 42rem;
+}
+
+.gallery__group {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a7f74;
+}
+
+.gallery__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.gallery__nav a,
+.gallery__nav button {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #2a2522;
+  color: #fffdf9;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #3d3732;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gallery__nav a:hover,
+.gallery__nav a.is-active,
+.gallery__nav button:hover {
+  background: var(--brand-cayena);
+  border-color: var(--brand-cayena);
+}
+
+.gallery__stage {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: #111;
+  border-radius: 12px;
+  border: 1px solid #2a2522;
+}
+
+.gallery__frame {
+  width: 390px;
+  height: 844px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-arena);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.gallery__frame--web {
+  width: min(1280px, 100%);
+  height: 800px;
+}
+
+.gallery__stage--web {
+  overflow: auto;
+}
+
+.screen-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #111;
+}
+
+.screen-page__back {
+  align-self: flex-start;
+  color: #fffdf9;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.screen-page__back:hover {
+  color: var(--brand-cayena);
+}

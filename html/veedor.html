@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farol · Veedor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/actor.css?v=clean56" />
+  </head>
+  <body class="actor-body" data-actor-flow data-actor="veedor">
+    <header class="actor-top">
+      <div class="actor-top__bar">
+        <div class="actor-top__brand">
+          Farol<span class="slash">/</span><span class="role">veedor</span>
+        </div>
+        <nav class="actor-top__nav" aria-label="Actores">
+          <a href="vecino.html">Público</a>
+          <a href="fundacion.html">Fundación</a>
+          <a class="is-current" href="veedor.html">Veedor</a>
+        </nav>
+      </div>
+      <div class="actor-steps" role="tablist" aria-label="Pasos del Veedor">
+        <button
+          type="button"
+          data-step="1"
+          data-mission="Revisa evidencias antes de soltar el 60%."
+          aria-label="01 Acta"
+          aria-pressed="true"
+        >
+          <span class="step-tag" aria-hidden="true">Acta</span>
+          <span class="step-label">Acta</span>
+          <span class="step-num" aria-hidden="true">01</span>
+        </button>
+        <button
+          type="button"
+          data-step="2"
+          data-mission="Confirmaste: se liberó el 60%."
+          data-veedor-outcome="liberar"
+          aria-label="02 Liberar"
+          aria-pressed="false"
+          disabled
+          aria-disabled="true"
+        >
+          <span class="step-tag" aria-hidden="true">Liberar</span>
+          <span class="step-label">Liberar</span>
+          <span class="step-num" aria-hidden="true">02</span>
+        </button>
+        <button
+          type="button"
+          data-step="3"
+          data-mission="Retienes con causa: el 60% no sale."
+          data-veedor-outcome="retener"
+          aria-label="03 Retener"
+          aria-pressed="false"
+          disabled
+          aria-disabled="true"
+        >
+          <span class="step-tag" aria-hidden="true">Retener</span>
+          <span class="step-label">Retener</span>
+          <span class="step-num" aria-hidden="true">03</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="actor-main">
+      <!-- 01 ACTA — trabajo -->
+      <section class="step-panel scene scene--veedor-acta" data-step="1">
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Acta</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            ¿Llegó lo prometido al barrio? Revisa la evidencia y decide: liberar
+            el 60% o retener con motivo.
+          </p>
+          <p class="entrega-ley" role="note">
+            Ley 1581: la foto no debe mostrar rostros identificables de niños.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Evidencia recibida</h2>
+              <p>Galapa · remanente $1.080.000 (60%) retenido</p>
+            </div>
+            <div class="dossier__body">
+              <div class="evidence-grid">
+                <div class="evidence-card">Foto de entrega</div>
+                <div class="evidence-card evidence-card--invoice">
+                  Factura · $1.800.000
+                </div>
+              </div>
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Campaña</th>
+                    <td>60 juguetes · Galapa</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Lugar</th>
+                    <td>Coliseo Municipal · Villa Olímpica</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Anticipo 40%</th>
+                    <td>✓ Ya liberado ($720.000)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Remanente 60%</th>
+                    <td>
+                      <span
+                        class="status-dot status-dot--resguardo"
+                        aria-hidden="true"
+                      ></span>
+                      Retenido hasta tu OK
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button
+              type="button"
+              class="btn btn--cayena btn--gate"
+              data-veedor-confirm
+            >
+              Confirmar y liberar 60%
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn--ghost"
+              data-veedor-inconsistencia
+            >
+              Marcar inconsistencia
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--veedor-ops">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Checklist del veedor</h2>
+              <p>
+                <span class="carto__badge carto__badge--inline"
+                  >Galapa · Coliseo Municipal</span
+                >
+              </p>
+            </div>
+            <div class="dossier__body">
+              <p class="veedor-banner" role="status">
+                Solo el veedor puede liberar el 60%. Sin tu OK el remanente
+                sigue en caja segura.
+              </p>
+
+              <p class="ficha-section-label">Qué debes comprobar</p>
+              <ul class="checklist checklist--cover checklist--verify">
+                <li>Foto sin rostros de niños (Ley 1581)</li>
+                <li>Factura legible</li>
+                <li>Cantidad / lugar coherentes con la campaña</li>
+                <li>Monto alineado a cotización / meta ($1.800.000)</li>
+              </ul>
+
+              <p class="ficha-section-label">Desenlaces</p>
+              <ol class="lib-path" aria-label="Posibles desenlaces">
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">1</span>
+                  <div class="lib-path__copy">
+                    <strong>Confirmar</strong>
+                    <span>Se libera el 60% · campaña verificada</span>
+                  </div>
+                </li>
+                <li class="lib-path__step">
+                  <span class="lib-path__mark" aria-hidden="true">2</span>
+                  <div class="lib-path__copy">
+                    <strong>Retener</strong>
+                    <span>60% sigue en caja · fundación corrige</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 LIBERAR — desenlace OK -->
+      <section
+        class="step-panel scene scene--veedor-liberar"
+        data-step="2"
+        hidden
+      >
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Liberar</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Confirmaste la entrega. Se liberó el 60% restante. Los vecinos
+            pueden verlo en la bitácora pública.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Entrega verificada</h2>
+              <p>Remanente liberado tras acta territorial.</p>
+            </div>
+            <div class="dossier__body">
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Decisión</th>
+                    <td>
+                      <span
+                        class="status-dot status-dot--ok"
+                        aria-hidden="true"
+                      ></span>
+                      Confirmada
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Liberación</th>
+                    <td>✓ 60% · $1.080.000 COP</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estado campaña</th>
+                    <td>Verificado</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bitácora</th>
+                    <td>Visible para vecinos</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <a class="btn btn--cayena btn--gate" href="vecino.html?paso=6">
+              Ver bitácora pública
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href="fundacion.html">Volver a Fundación</a>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--veedor-ops">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Cierre de caja</h2>
+              <p>Resumen de las dos liberaciones.</p>
+            </div>
+            <div class="dossier__body">
+              <p class="anticipo-banner" role="status">
+                Caja completa: anticipo 40% + remanente 60% ya salieron.
+              </p>
+              <ol class="lib-path" aria-label="Camino cerrado">
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Meta</strong>
+                    <span>$1.800.000 reunidos</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Anticipo 40%</strong>
+                    <span>$720.000</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>Acta veedor</strong>
+                    <span>Entrega confirmada</span>
+                  </div>
+                </li>
+                <li class="lib-path__step is-on">
+                  <span class="lib-path__mark" aria-hidden="true">✓</span>
+                  <div class="lib-path__copy">
+                    <strong>60% liberado</strong>
+                    <span>$1.080.000</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 RETENER — desenlace no OK -->
+      <section
+        class="step-panel scene scene--veedor-retener"
+        data-step="3"
+        hidden
+      >
+        <div class="scene__col">
+          <div class="scene__title">
+            <h1>Retener</h1>
+          </div>
+          <p class="scene__lead scene__lead--trust">
+            Marca qué no cuadra. El 60% no sale de la caja segura hasta que se
+            corrija.
+          </p>
+          <div class="dossier">
+            <div class="dossier__head">
+              <h2>Inconsistencia</h2>
+              <p>Describe el motivo con claridad para la fundación.</p>
+            </div>
+            <div class="dossier__body">
+              <label class="veedor-motivo-label" for="motivo">Motivo</label>
+              <textarea
+                id="motivo"
+                class="textarea"
+                rows="4"
+                placeholder="Ej. la factura no coincide con la cantidad entregada…"
+                data-veedor-motivo
+              ></textarea>
+              <table class="dossier__table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Efecto</th>
+                    <td>60% retenido en caja segura ($1.080.000)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Siguiente</th>
+                    <td>Fundación corrige evidencia y vuelve a enviar</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estado</th>
+                    <td data-veedor-reten-status>○ Motivo pendiente</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="actor-actions">
+            <button
+              type="button"
+              class="btn btn--cayena btn--gate"
+              data-veedor-retener
+              disabled
+              aria-disabled="true"
+            >
+              Retener liberación
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn btn--ghost" data-goto="1">
+              Volver al acta
+            </button>
+          </div>
+        </div>
+        <div class="scene__col scene__col--visual scene__col--veedor-ops">
+          <div class="dossier dossier--fill">
+            <div class="dossier__head">
+              <h2>Qué implica retener</h2>
+              <p>El remanente no se mueve sin corrección.</p>
+            </div>
+            <div class="dossier__body">
+              <p class="handoff-banner" role="status">
+                Sin OK del veedor no se suelta el remanente. Retener deja
+                constancia en la bitácora.
+              </p>
+              <ul class="checklist checklist--cover checklist--verify">
+                <li>El 40% ya liberado no se revierte aquí</li>
+                <li>El 60% sigue en caja segura</li>
+                <li>La fundación debe corregir foto / factura</li>
+                <li>Puedes volver al acta cuando haya nueva evidencia</li>
+              </ul>
+              <p class="ficha-section-label" data-veedor-reten-done hidden>
+                Decisión registrada
+              </p>
+              <p class="meta-ops-note" data-veedor-reten-done hidden>
+                Liberación retenida. El 60% permanece en caja segura hasta una
+                nueva acta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="actor-footer" data-chrome>
+      <div class="actor-footer__inner">
+        <p class="actor-footer__brand">
+          Farol<span class="slash">/</span><span class="role">veedor</span>
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Fundación Luz de Barrio
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Atlántico · Colombia
+        </p>
+        <nav class="actor-footer__social" aria-label="Redes">
+          <a
+            class="actor-footer__social-link"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+              />
+            </svg>
+          </a>
+          <a
+            class="actor-footer__social-link"
+            href="https://wa.me/?text=Mira%20Farol%20%E2%80%94%20confianza%20c%C3%ADvica%20en%20el%20Atl%C3%A1ntico"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+          </a>
+          <a
+            class="actor-footer__social-link"
+            href="https://x.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+              />
+            </svg>
+          </a>
+        </nav>
+        <p class="actor-footer__meta">
+          Demo territorial · confianza cívica
+          <span class="actor-footer__sep" aria-hidden="true">·</span>
+          Bitácora pública
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/actor.js?v=clean56"></script>
+  </body>
+</html>
